@@ -79,9 +79,11 @@ header.site{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px s
 .intro-note{margin-top:18px!important;font-family:var(--caps);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
 @media(min-width:700px){
   .banner img{aspect-ratio:16/5;object-position:center 4.5%}
-  .intro{padding-top:28px}
-  .intro h1{font-size:44px;margin:10px auto}
-  .intro p{margin-bottom:18px}
+  .intro{padding-top:6px}
+  .intro h1{font-size:40px;margin:6px auto;max-width:none}
+  .intro p{margin-bottom:8px;line-height:1.55;max-width:88ch}
+  .intro-cta .btn{padding:8px 28px}
+  .intro-note{margin-top:12px!important}
 }
 
 /* Sections */
@@ -280,7 +282,7 @@ footer .fine{font-size:12px;color:rgba(255,255,255,.55);margin-top:26px;border-t
 }
 @media(min-width:1024px){
   .grid{grid-template-columns:repeat(4,1fr);gap:24px}
-  .intro h1{font-size:44px}
+  .intro h1{font-size:40px}
   .card{transition:transform .25s ease,border-color .25s ease}
   .card:hover{transform:translateY(-2px)}
 }
