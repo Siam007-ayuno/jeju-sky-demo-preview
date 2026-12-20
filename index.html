@@ -259,6 +259,37 @@ body.no-sticky .sticky-bar{display:none}
 .summary-line>span:first-child{white-space:nowrap;flex-shrink:0}
 .summary-line.total{font-weight:800;border-top:1px solid var(--line);margin-top:8px;padding-top:12px}
 
+/* Featured — five dresses, fully detailed */
+.feat{border-top:1px solid var(--line);margin-top:72px}
+.feat-item{display:grid;gap:24px;padding:44px 0;border-bottom:1px solid var(--line)}
+.feat-gal .main{overflow:hidden;background:var(--surface)}
+.feat-gal .main img{width:100%;height:auto}
+.feat-thumbs{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.feat-thumbs button{width:64px;height:80px;padding:0;border:1px solid var(--line);overflow:hidden;cursor:pointer;background:var(--paper);border-radius:0}
+.feat-thumbs button.on{border-color:var(--ink);border-width:2px}
+.feat-thumbs img{width:100%;height:100%;object-fit:cover}
+.feat-info .cat{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.feat-info h3{font-size:24px;margin:10px 0;text-transform:none;letter-spacing:-.01em}
+.feat-line{font-size:14px;font-style:italic;color:var(--muted);margin:6px 0 0}
+.feat-price{font-size:20px;font-weight:800;margin:8px 0 4px}
+.demo-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);border:1px solid var(--accent);padding:3px 8px;margin-left:8px;vertical-align:middle}
+.feat-info .desc{color:var(--muted);font-size:14.5px}
+.feat-info .desc b{color:var(--ink)}
+.size-row{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 4px;align-items:center}
+.size-btn{min-width:48px;height:44px;border:1px solid var(--line);background:var(--paper);font-size:13px;font-weight:700;cursor:pointer;padding:0 12px;color:var(--ink)}
+.size-btn.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.size-chart{margin:14px 0;font-size:13.5px;color:var(--muted)}
+.size-chart summary{cursor:pointer;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px;font-size:13px}
+.size-chart table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px;color:var(--ink)}
+.size-chart th,.size-chart td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+.size-chart th{background:var(--surface)}
+.feat-note{font-size:12.5px;color:var(--muted)}
+.feat-note b{color:var(--ink)}
+.cart-note{font-size:12px;color:var(--muted);margin:10px 0 0}
+.pd-gallery .main.tall{aspect-ratio:auto}
+.pd-gallery .main.tall img{height:auto}
+@media(min-width:900px){ .feat-item{grid-template-columns:minmax(0,460px) 1fr;gap:56px} }
+
 /* Desktop */
 @media(min-width:700px){
   .cat-grid{grid-template-columns:repeat(4,1fr)}
@@ -326,6 +357,15 @@ body.no-sticky .sticky-bar{display:none}
       <div class="hero-cap"><span><b>Purple kurti</b> with patterned jacket</span><span>Real photo from the shop</span></div>
     </div>
   </div></div></section>
+
+  <section class="block feat" id="featured"><div class="wrap">
+    <div class="sec-head">
+      <span class="label"><span class="sq"></span>Featured — priced &amp; sized</span>
+      <h2>Five dresses, in full detail</h2>
+      <p>Our five best dresses with a price, sizes, fabric and a close look at the quality. Prices, sizes and specs here are <b>demo samples</b> — the shop confirms the real price and size before delivery. The studio and fabric photos are premium demo photos, to be replaced with the shop's own photos.</p>
+    </div>
+    <div id="featList"></div>
+  </div></section>
 
   <section class="block"><div class="wrap">
     <div class="sec-head"><h2>Shop by category</h2><p>Four categories, one small shop — every piece photographed on the rail at RAK Tower.</p></div>
@@ -479,7 +519,7 @@ body.no-sticky .sticky-bar{display:none}
     </div>
     <div><h4>Visit</h4><p>Shop-108 &amp; 109 (Ground Floor), RAK Tower,<br>Jashim Uddin Road, Sector-3, Uttara, Dhaka<br><a href="tel:01780235990">01780-235990</a></p></div>
   </div>
-  <p class="fine">© 2026 Jeju Sky Shop. Shop-108 &amp; 109, RAK Tower, Jashim Uddin Road, Sector-3, Uttara, Dhaka. Demo concept by Obsidian. All 30 products use the shop's real photos. Prices on enquiry — no prices, ratings or reviews are claimed. Cash on Delivery across Bangladesh.</p>
+  <p class="fine">© 2026 Jeju Sky Shop. Shop-108 &amp; 109, RAK Tower, Jashim Uddin Road, Sector-3, Uttara, Dhaka. Demo concept by Obsidian. All 30 products use the shop's real photos. Prices on enquiry — no prices, ratings or reviews are claimed — except the five featured dresses, whose ৳ prices, sizes and fabric specs are demo samples and whose studio and fabric photos are premium demo photos; real prices, sizes and photos to be confirmed with the shop. Cash on Delivery across Bangladesh.</p>
 </div></footer>
 
 <!-- Sticky bag bar (mobile only — shown at page top and briefly after adding to bag) -->
@@ -565,6 +605,21 @@ const UGC=[
  {img:"assets/real/jeju-23.webp", cap:"Cream kurti, full look"},
  {img:"assets/real/jeju-25.webp", cap:"Cherry-print kurti, full look"}
 ];
+/* Featured — five dresses, fully detailed. Demo prices/sizes/specs are samples to be confirmed with the shop. */
+const FEATURED=[
+ {id:61, price:2450, fabric:"Premium cotton · printed jacket overlay", length:"44\u2033 long", fit:"Relaxed fit", quality:"Hand-finished mirror-work band; pleated front panel; colour-fast print; trims stitched, not glued.", studio:"assets/premium/dress1-purple-studio.jpg", fabricImg:"assets/premium/dress1-purple-fabric.jpg", line:"Purple that doesn't whisper — it arrives."},
+ {id:54, price:1850, fabric:"Premium cotton · geometric block print", length:"42\u2033 long", fit:"Relaxed fit", quality:"Crisp block print that stays sharp after washing; black salwar included; reinforced side seams.", studio:"assets/premium/dress2-teal-studio.jpg", fabricImg:"assets/premium/dress2-teal-fabric.jpg", line:"Green like a monsoon afternoon, soft as cotton should be."},
+ {id:3, price:1650, fabric:"Premium cotton · all-over paisley print", length:"42\u2033 long", fit:"Relaxed fit", quality:"Small all-over paisley, pre-washed so it will not shrink; neat, even stitching throughout.", studio:"assets/premium/dress3-navy-studio.jpg", fabricImg:"assets/premium/dress3-navy-fabric.jpg", line:"Midnight navy — quiet, sharp, everywhere."},
+ {id:40, price:1950, fabric:"Premium georgette · cherry print", length:"45\u2033 long", fit:"Long, straight fit", quality:"Cherry print with a lace-trimmed placket; lightweight georgette that drapes without clinging.", studio:"assets/premium/dress4-cherry-studio.jpg", fabricImg:"assets/premium/dress4-cherry-fabric.jpg", line:"A long kurti that moves before you do."},
+ {id:28, price:1450, fabric:"Premium cotton · all-over floral print", length:"42\u2033 long", fit:"Relaxed fit", quality:"Soft, breathable cotton; subtle print that does not fade; cream salwar included.", studio:"assets/premium/dress5-cream-studio.jpg", fabricImg:"assets/premium/dress5-cream-fabric.jpg", line:"Cream that feels like a slow morning — soft and unhurried."}
+];
+const SIZES=["S","M","L","XL"];
+const SIZE_CHART=[["S","36\u2033","42\u2033"],["M","38\u2033","43\u2033"],["L","40\u2033","44\u2033"],["XL","42\u2033","45\u2033"]];
+const featOf=id=>FEATURED.find(f=>f.id==id);
+const fmt=n=>"\u09F3"+Number(n).toLocaleString("en-IN");
+function sizeTableHTML(){
+  return `<table><tr><th>Size</th><th>Bust</th><th>Length</th></tr>${SIZE_CHART.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</table><p style="margin-top:8px">Sample size guide for the demo — the shop confirms real measurements before delivery.</p>`;
+}
 const BEST=[49,40,1,54,2,51];
 const NEWIDS=[57,56,55,54,53,52,51];
 
@@ -578,7 +633,13 @@ try{ wishlist=JSON.parse(localStorage.getItem("jeju_wish_preview")||"[]")||[]; }
 /* Drop ids that are not in this demo's catalogue (a cart saved by the live demo on the same origin used to leak in here and crash the bag drawer). */
 cart=Object.fromEntries(Object.entries(cart).filter(([id,q])=>byId(id)&&q>0));
 wishlist=wishlist.filter(id=>byId(id));
-function saveState(){ try{ localStorage.setItem("jeju_cart_preview",JSON.stringify(cart)); localStorage.setItem("jeju_wish_preview",JSON.stringify(wishlist)); }catch(e){} }
+let featSize={}; FEATURED.forEach(f=>featSize[f.id]="M");
+let cartSize={};
+try{ cartSize=JSON.parse(localStorage.getItem("jeju_cart_preview_sizes")||"{}")||{}; }catch(e){ cartSize={}; }
+cartSize=Object.fromEntries(Object.entries(cartSize).filter(([id,s])=>byId(id)&&SIZES.includes(s)));
+function saveState(){ try{ localStorage.setItem("jeju_cart_preview",JSON.stringify(cart)); localStorage.setItem("jeju_wish_preview",JSON.stringify(wishlist)); localStorage.setItem("jeju_cart_preview_sizes",JSON.stringify(cartSize)); }catch(e){} }
+function pricedTotal(){ return Object.keys(cart).reduce((a,id)=>{ const f=featOf(id); return f?a+f.price*cart[id]:a; },0); }
+function hasEnquiry(){ return Object.keys(cart).some(id=>!featOf(id)); }
 function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;"); }
 let toastTimer=null;
 function toast(msg){ const t=$("#toast"); if(!t) return; t.textContent=msg; t.classList.add("show"); clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove("show"),2200); }
@@ -607,11 +668,12 @@ function goShop(cat){
 /* ---------- Cards ---------- */
 function cardHTML(p){
   const wished=wishlist.includes(p.id);
+  const f=featOf(p.id);
   return `<article class="card" data-open="${p.id}">
     <div class="ph"><img src="${p.local}" alt="${esc(p.name)}" loading="lazy"${p.pos?` style="object-position:${p.pos}"`:""}>
     <button class="heart-btn${wished?" on":""}" data-wish="${p.id}" aria-label="Save to wishlist">${wished?"♥":"♡"}</button></div>
     <div class="bd"><span class="cat">${p.cat}</span><h3>${esc(p.name)}</h3>
-    <p class="price">Price on enquiry</p>
+    <p class="price">${f?fmt(f.price)+' <span class="demo-tag">Demo price</span>':"Price on enquiry"}</p>
     <button class="add-btn" data-add="${p.id}">Add to bag</button></div></article>`;
 }
 function renderCats(){
@@ -627,6 +689,37 @@ function renderCats(){
 }
 function renderBest(){ $("#bestGrid").innerHTML=BEST.map(id=>cardHTML(byId(id))).join(""); }
 function renderNew(){ $("#newGrid").innerHTML=NEWIDS.map(id=>cardHTML(byId(id))).join(""); }
+function featCardHTML(f){
+  const p=byId(f.id); if(!p) return "";
+  const sel=featSize[f.id]||"M";
+  const gal=[{src:f.studio,alt:p.name+" — premium studio photo (demo)"},{src:f.fabricImg,alt:p.name+" — fabric close-up (demo)"},{src:p.local,alt:p.name+" — real photo from the shop"}];
+  return `<article class="feat-item" data-feat="${f.id}">
+    <div class="feat-gal">
+      <div class="main"><img data-fmain="${f.id}" src="${gal[0].src}" alt="${esc(gal[0].alt)}" loading="lazy"></div>
+      <div class="feat-thumbs">${gal.map((g,i)=>`<button class="${i===0?"on":""}" data-fthumb="${f.id}:${i}" aria-label="View photo ${i+1}"><img src="${g.src}" alt="${esc(g.alt)}"></button>`).join("")}</div>
+      <p class="feat-note">Studio + fabric photos are premium demo photos. The third photo is the shop's real photo.</p>
+    </div>
+    <div class="feat-info">
+      <span class="cat">Featured · ${p.cat}</span>
+      <h3>${esc(p.name)}</h3>
+      <p class="feat-line">“${esc(f.line)}”</p>
+      <p class="feat-price">${fmt(f.price)} <span class="demo-tag">Demo price</span></p>
+      <p class="desc">${esc(p.benefit)}</p>
+      <p class="desc"><b>Fabric:</b> ${esc(f.fabric)} · <b>Length:</b> ${f.length} · <b>Fit:</b> ${f.fit}</p>
+      <p class="desc"><b>Why this is quality:</b> ${esc(f.quality)}</p>
+      <div class="size-row"><span style="font-size:13px;font-weight:700">Size</span>
+        ${SIZES.map(s=>`<button class="size-btn${s===sel?" on":""}" data-size="${f.id}:${s}" aria-pressed="${s===sel}">${s}</button>`).join("")}
+      </div>
+      <details class="size-chart"><summary>Size chart — sample measurements (demo)</summary>${sizeTableHTML()}</details>
+      <div class="pd-actions" style="margin-top:16px">
+        <button class="btn" data-feat-add="${f.id}">Add to bag — ${fmt(f.price)}</button>
+        <button class="btn ghost" data-open="${f.id}">Full details</button>
+      </div>
+      <p class="feat-note" style="margin-top:12px">Size <b data-size-note="${f.id}">${sel}</b> selected · Cash on Delivery · Easy exchange in store</p>
+    </div>
+  </article>`;
+}
+function renderFeatured(){ const el=$("#featList"); if(el) el.innerHTML=FEATURED.map(featCardHTML).join(""); }
 function renderUGC(){
   $("#ugcGrid").innerHTML=UGC.map(u=>`<figure><img src="${u.img}" alt="${esc(u.cap)} — real photo from Jeju Sky Shop" loading="lazy"><figcaption>${esc(u.cap)}</figcaption></figure>`).join("");
 }
@@ -655,8 +748,10 @@ function renderGrid(){
 
 /* ---------- Product detail ---------- */
 function galleryFor(p){
+  const f=featOf(p.id);
   const key=p.name.split("·")[0].trim();
   const sibs=PRODUCTS.filter(x=>x.id!==p.id && x.name.split("·")[0].trim()===key);
+  if(f) return [{local:f.studio,name:p.name+" — premium studio photo (demo)"},{local:f.fabricImg,name:p.name+" — fabric close-up (demo)"},p,...sibs.slice(0,1)];
   return [p,...sibs.slice(0,3)];
 }
 function openProduct(id){
@@ -664,20 +759,30 @@ function openProduct(id){
   currentProduct=p; pdQty=1;
   const gal=galleryFor(p);
   const wished=wishlist.includes(p.id);
+  const f=featOf(p.id);
   $("#pdCrumbCat").textContent=p.cat;
   $("#pdCrumbName").textContent=p.name;
   $("#pdWrap").innerHTML=`
   <div class="pd">
     <div class="pd-gallery">
-      <div class="main"><img id="pdMainImg" src="${gal[0].local}" alt="${esc(p.name)}"${gal[0].pos?` style="object-position:${gal[0].pos}"`:""}></div>
+      <div class="main${f?" tall":""}"><img id="pdMainImg" src="${gal[0].local}" alt="${esc(p.name)}"${gal[0].pos?` style="object-position:${gal[0].pos}"`:""}></div>
       ${gal.length>1?`<div class="pd-thumbs">${gal.map((g,i)=>`<button class="${i===0?"on":""}" data-thumb="${i}" aria-label="View photo ${i+1}"><img src="${g.local}" alt="${esc(g.name)}"></button>`).join("")}</div>`:""}
     </div>
     <div class="pd-info">
       <span class="cat">${p.cat}</span>
       <h1>${esc(p.name)}</h1>
-      <p class="price">Price on enquiry <span style="font-weight:400;color:var(--muted);font-size:13px">· ask us for today's price</span></p>
+      ${f?`<p class="feat-line">“${esc(f.line)}”</p>`:""}
+      <p class="price">${f?fmt(f.price)+' <span class="demo-tag">Demo price</span>':'Price on enquiry <span style="font-weight:400;color:var(--muted);font-size:13px">· ask us for today\'s price</span>'}</p>
       <span class="photo-note">Real photo from the shop</span>
       <p class="desc">${esc(p.benefit)}</p>
+      ${f?`
+      <p class="desc"><b>Fabric:</b> ${esc(f.fabric)} · <b>Length:</b> ${f.length} · <b>Fit:</b> ${f.fit}</p>
+      <p class="desc"><b>Why this is quality:</b> ${esc(f.quality)}</p>
+      <div class="size-row"><span style="font-size:13px;font-weight:700">Size</span>
+        ${SIZES.map(s=>`<button class="size-btn${s===(featSize[p.id]||"M")?" on":""}" data-size="${p.id}:${s}" aria-pressed="${s===(featSize[p.id]||"M")}">${s}</button>`).join("")}
+      </div>
+      <details class="size-chart"><summary>Size chart — sample measurements (demo)</summary>${sizeTableHTML()}</details>
+      <p class="feat-note">Studio + fabric photos are premium demo photos. Prices, sizes and specs are demo samples — the shop confirms the real ones before delivery.</p>`:""}
       <p class="desc">Available at Jeju Sky Shop, Uttara — or order for Cash on Delivery across Bangladesh. The shop confirms price and availability on enquiry.</p>
       <div class="qty-row"><span style="font-size:13px;font-weight:700">Quantity</span>
         <span class="qty"><button id="pdDec" aria-label="Decrease quantity">−</button><span id="pdQty">1</span><button id="pdInc" aria-label="Increase quantity">+</button></span>
@@ -721,9 +826,11 @@ function renderWishlist(){
 
 /* ---------- Cart ---------- */
 function cartTotal(){ return Object.values(cart).reduce((a,b)=>a+b,0); }
-function addToBag(id,qty){
+function addToBag(id,qty,size){
   id=+id; qty=qty||1;
-  cart[id]=(cart[id]||0)+qty; saveState(); updateCartUI();
+  cart[id]=(cart[id]||0)+qty;
+  if(size) cartSize[id]=size;
+  saveState(); updateCartUI();
   openCart();
   showStickyBarBriefly();
 }
@@ -745,11 +852,12 @@ function updateCartUI(){
   box.innerHTML=ids.map(id=>{
     const p=byId(id);
     if(!p) return "";
+    const f=featOf(id);
     return `<div class="cart-item"><img src="${p.local}" alt="${esc(p.name)}" data-open="${p.id}">
-      <div class="ci-bd"><b>${esc(p.name)}</b><span>${p.cat} · Price on enquiry</span>
+      <div class="ci-bd"><b>${esc(p.name)}</b><span>${p.cat}${f?` · Size ${cartSize[id]||"M"}`:""} · ${f?fmt(f.price)+" × "+cart[id]+" = "+fmt(f.price*cart[id]):"Price on enquiry"}</span>
       <div class="qty-sm"><button data-dec="${id}" aria-label="Decrease">−</button><span>${cart[id]}</span><button data-inc="${id}" aria-label="Increase">+</button></div>
       <button class="ci-remove" data-rem="${id}">Remove</button></div></div>`;
-  }).join("");
+  }).join("")+(pricedTotal()?`<div class="summary-line total"><span>Featured subtotal</span><span>${fmt(pricedTotal())}</span></div>`:"")+(pricedTotal()&&hasEnquiry()?`<p class="cart-note">Plus items on enquiry — the shop confirms those prices before delivery.</p>`:"");
 }
 function openCart(){ $("#cartDrawer").classList.add("open"); $("#cartOverlay").classList.add("open"); updateCartUI(); }
 function closeCart(){ $("#cartDrawer").classList.remove("open"); $("#cartOverlay").classList.remove("open"); }
@@ -762,8 +870,9 @@ function renderCheckoutSummary(){
   const box=$("#coSummary");
   if(!ids.length){ box.innerHTML=`<p style="color:var(--muted)">Your bag is empty.</p>`; return; }
   box.innerHTML=ids.map(id=>{ const p=byId(id); if(!p) return "";
-    return `<div class="co-item"><img src="${p.local}" alt="${esc(p.name)}"><div><b>${esc(p.name)}</b><span>${p.cat} · Qty ${cart[id]} · Price on enquiry</span></div></div>`;
-  }).join("")+`<div class="summary-line"><span>Items</span><span>${cartTotal()}</span></div><div class="summary-line"><span>Delivery charge</span><span>On enquiry</span></div>`;
+    const f=featOf(id);
+    return `<div class="co-item"><img src="${p.local}" alt="${esc(p.name)}"><div><b>${esc(p.name)}</b><span>${p.cat} · Qty ${cart[id]}${f?` · Size ${cartSize[id]||"M"}`:""} · ${f?fmt(f.price)+" each = "+fmt(f.price*cart[id]):"Price on enquiry"}</span></div></div>`;
+  }).join("")+`<div class="summary-line"><span>Items</span><span>${cartTotal()}</span></div>`+(pricedTotal()?`<div class="summary-line"><span>Featured items subtotal</span><span>${fmt(pricedTotal())}</span></div>`:"")+`<div class="summary-line"><span>Delivery charge</span><span>On enquiry</span></div><div class="summary-line total"><span>Total</span><span>${pricedTotal()?fmt(pricedTotal())+(hasEnquiry()?" + enquiry items":""):"Total on enquiry"}</span></div>`;
 }
 function startCheckout(){
   if(!Object.keys(cart).length){ toast("Your bag is empty — add a piece first"); return; }
@@ -782,14 +891,14 @@ $("#checkoutForm").addEventListener("submit",e=>{
   const pay=(document.querySelector('input[name="pay"]:checked')||{}).value||"Cash on Delivery";
   const d=new Date();
   const orderNo="JS-"+String(d.getFullYear()).slice(2)+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0")+"-"+String(Math.floor(1000+Math.random()*9000));
-  const items=Object.keys(cart).map(id=>{ const p=byId(id); if(!p) return ""; return `<div class="summary-line"><span>${esc(p.name)} × ${cart[id]}</span><span>Price on enquiry</span></div>`; }).join("");
+  const items=Object.keys(cart).map(id=>{ const p=byId(id); if(!p) return ""; const f=featOf(id); return `<div class="summary-line"><span>${esc(p.name)} × ${cart[id]}${f?` · Size ${cartSize[id]||"M"}`:""}</span><span>${f?fmt(f.price*cart[id]):"Price on enquiry"}</span></div>`; }).join("");
   $("#orderNo").textContent=orderNo;
   $("#confirmSummary").innerHTML=items+
     `<div class="summary-line"><span>Deliver to</span><span style="text-align:right">${esc(name)}<br>${esc(addr)} (${esc(area)})</span></div>`+
     `<div class="summary-line"><span>Phone</span><span>${esc($("#coPhone").value.trim())}</span></div>`+
     `<div class="summary-line"><span>Payment</span><span>${esc(pay)}</span></div>`+
-    `<div class="summary-line total"><span>Total</span><span>Total on enquiry</span></div>`;
-  cart={}; saveState(); updateCartUI();
+    `<div class="summary-line total"><span>Total</span><span>${pricedTotal()?fmt(pricedTotal())+(hasEnquiry()?" + enquiry items":""):"Total on enquiry"}</span></div>`;
+  cart={}; cartSize={}; saveState(); updateCartUI();
   showView("confirm");
 });
 
@@ -811,6 +920,15 @@ document.addEventListener("click",e=>{
   if(wish){ e.stopPropagation(); toggleWish(wish.dataset.wish); return; }
   const add=e.target.closest("[data-add]");
   if(add){ e.stopPropagation(); addToBag(add.dataset.add,1); return; }
+  const fadd=e.target.closest("[data-feat-add]");
+  if(fadd){ e.stopPropagation(); const id=+fadd.dataset.featAdd; addToBag(id,1,featSize[id]||"M"); return; }
+  const sz=e.target.closest("[data-size]");
+  if(sz){ const parts=sz.dataset.size.split(":"); const id=+parts[0], s=parts[1]; featSize[id]=s;
+    $$(`[data-size^="${id}:"]`).forEach(b=>{ const on=b.dataset.size===id+":"+s; b.classList.toggle("on",on); b.setAttribute("aria-pressed",on); });
+    const note=document.querySelector(`[data-size-note="${id}"]`); if(note) note.textContent=s;
+    return; }
+  const ft=e.target.closest("[data-fthumb]");
+  if(ft){ const parts=ft.dataset.fthumb.split(":"); const id=+parts[0], i=+parts[1]; const f=featOf(id); if(f){ const gal=[f.studio,f.fabricImg,byId(id).local]; const img=document.querySelector(`[data-fmain="${id}"]`); if(img) img.src=gal[i]; $$(`[data-fthumb^="${id}:"]`).forEach(b=>b.classList.toggle("on",b.dataset.fthumb===id+":"+i)); } return; }
   const open=e.target.closest("[data-open]");
   if(open){ closeCart(); openProduct(open.dataset.open); return; }
   const f=e.target.closest("[data-filter]");
@@ -823,8 +941,8 @@ document.addEventListener("click",e=>{
     $$("#pdWrap [data-thumb]").forEach(b=>b.classList.remove("on")); th.classList.add("on"); return; }
   if(e.target.closest("#pdInc")){ setPdQty(pdQty+1); return; }
   if(e.target.closest("#pdDec")){ setPdQty(pdQty-1); return; }
-  if(e.target.closest("#pdAdd")){ addToBag(currentProduct.id,pdQty); openCart(); return; }
-  if(e.target.closest("#pdBuy")){ addToBag(currentProduct.id,pdQty); startCheckout(); return; }
+  if(e.target.closest("#pdAdd")){ addToBag(currentProduct.id,pdQty,featOf(currentProduct.id)?(featSize[currentProduct.id]||"M"):null); openCart(); return; }
+  if(e.target.closest("#pdBuy")){ addToBag(currentProduct.id,pdQty,featOf(currentProduct.id)?(featSize[currentProduct.id]||"M"):null); startCheckout(); return; }
   if(e.target.closest("#pdWish")){ toggleWish(currentProduct.id); return; }
   if(e.target.closest("#pdCrumbCat")){ goShop(currentProduct?currentProduct.cat:"All"); renderCats(); return; }
 });
@@ -854,7 +972,7 @@ window.addEventListener("scroll",()=>{
   if(bar){ if(y<=140) bar.classList.remove("bar-hidden"); else bar.classList.add("bar-hidden"); }
 },{passive:true});
 document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ closeMenu(); closeCart(); }});
-renderCats(); renderBest(); renderNew(); renderUGC(); renderChips(); renderGrid(); updateCartUI();
+renderCats(); renderFeatured(); renderBest(); renderNew(); renderUGC(); renderChips(); renderGrid(); updateCartUI();
 </script>
 </body>
 </html>
