@@ -31,6 +31,10 @@ button{font-family:var(--sans)}
 html[lang="bn"] body,html[lang="bn"] button,html[lang="bn"] input,html[lang="bn"] select,html[lang="bn"] textarea{font-family:var(--bn)}
 html[lang="bn"] .label{letter-spacing:.02em}
 .lang-btn{font-family:var(--bn)}
+.lang-btn{display:inline-flex;align-items:center;gap:6px;padding:0 10px;min-width:0}
+.lang-btn .lang-seg{opacity:.45}
+.lang-btn .lang-seg.on{opacity:1}
+.lang-btn .lang-sep{opacity:.4;font-weight:400}
 .sb-lang{background:none;border:1px solid var(--line);font-size:12px;font-weight:700;padding:10px 12px;cursor:pointer;flex-shrink:0}
 .hero-trust{border-top:1px solid var(--line);margin-top:28px;padding-top:16px;display:grid;gap:8px}
 .hero-trust div{font-size:13px;color:var(--muted)}
@@ -151,7 +155,7 @@ section.block{padding:72px 0 8px;scroll-margin-top:76px}
 .visit-copy .row b{font-weight:700}
 .visit-copy .row a{font-weight:700}
 .bangla{font-size:15px;color:var(--ink);border-top:1px solid var(--line);padding-top:16px;margin-top:20px}
-.visit-img img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.visit-img img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center 8%}
 
 /* Footer — ink, bookends the story band */
 footer{background:var(--ink);color:#fff;margin-top:72px;padding:48px 0 120px}
@@ -176,19 +180,21 @@ body.no-sticky .sticky-bar{display:none}
 /* Cart drawer + overlays — flat, no blur */
 .overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:60;opacity:0;pointer-events:none;transition:opacity .25s ease}
 .overlay.open{opacity:1;pointer-events:auto}
-.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,92vw);background:var(--paper);z-index:70;transform:translateX(102%);transition:transform .3s ease;display:flex;flex-direction:column;border-left:1px solid var(--line)}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:420px;max-width:100vw;background:var(--paper);z-index:70;transform:translateX(102%);transition:transform .3s ease;display:flex;flex-direction:column;border-left:1px solid var(--line);box-sizing:border-box}
 .drawer.open{transform:translateX(0)}
 .drawer-head{display:flex;align-items:center;justify-content:space-between;padding:20px;border-bottom:1px solid var(--line)}
 .drawer-head h3{font-size:18px}
-.drawer-head button,.menu-head button{background:none;border:none;font-size:20px;cursor:pointer;width:44px;height:44px;color:var(--ink)}
+.drawer-head button,.menu-head button{background:none;border:none;font-size:20px;cursor:pointer;width:44px;height:44px;color:var(--ink);flex-shrink:0}
 .drawer-body{flex:1;overflow-y:auto;padding:20px}
 .drawer-foot{border-top:1px solid var(--line);padding:20px}
 .drawer-foot p{font-size:12px;color:var(--muted);margin:12px 0 0;text-align:center}
 .cart-empty{color:var(--muted);text-align:center;padding:40px 10px;line-height:1.7}
-.cart-item{display:grid;grid-template-columns:72px 1fr;gap:14px;padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid var(--line)}
+.cart-item{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid var(--line);min-width:0}
 .cart-item img{width:72px;height:90px;object-fit:cover;cursor:pointer}
 .ci-bd b{display:block;font-size:13px;font-weight:600;line-height:1.35}
-.ci-bd span{font-size:12px;color:var(--muted);display:block;margin:3px 0 8px}
+.ci-bd{min-width:0}
+.ci-bd span{font-size:12px;color:var(--muted);display:block;margin:3px 0 8px;overflow-wrap:break-word}
+.ci-bd b{overflow-wrap:break-word}
 .qty-sm{display:inline-flex;align-items:center;gap:0;border:1px solid var(--line)}
 .qty-sm button{width:36px;height:36px;border:none;background:none;cursor:pointer;font-size:16px}
 .qty-sm span{min-width:28px;text-align:center;font-weight:700;font-size:13px}
@@ -242,6 +248,8 @@ body.no-sticky .sticky-bar{display:none}
 .qty span{min-width:40px;text-align:center;font-weight:700}
 .pd-actions{display:flex;gap:10px;flex-wrap:wrap}
 .pd-actions .btn{flex:1;min-width:150px}
+.feat-add{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+@media(max-width:899px){.feat-add{flex-direction:column;gap:0;line-height:1.45;padding:12px 20px}.feat-add-price{font-size:11px;letter-spacing:.1em;opacity:.85}}
 .pd-meta{margin-top:18px;border-top:1px solid var(--line);padding-top:14px;font-size:13.5px;color:var(--muted)}
 .pd-meta div{margin-bottom:6px}
 .pd-meta b{color:var(--ink)}
@@ -267,8 +275,9 @@ body.no-sticky .sticky-bar{display:none}
 .co-item img{width:64px;height:80px;object-fit:cover}
 .co-item b{display:block;font-size:13px;font-weight:600}
 .co-item span{font-size:12px;color:var(--muted)}
-.summary-line{display:flex;justify-content:space-between;gap:12px;font-size:13.5px;padding:6px 0}
+.summary-line{display:flex;justify-content:space-between;gap:12px;font-size:13.5px;padding:6px 0;min-width:0}
 .summary-line>span:first-child{white-space:nowrap;flex-shrink:0}
+.summary-line>span:last-child{white-space:nowrap;flex-shrink:0;text-align:right}
 .summary-line.total{font-weight:800;border-top:1px solid var(--line);margin-top:8px;padding-top:12px}
 
 /* Featured — five dresses, fully detailed */
@@ -292,11 +301,16 @@ section.block.feat{padding-top:44px}
 .size-row{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 4px;align-items:center}
 .size-btn{min-width:48px;height:44px;border:1px solid var(--line);background:var(--paper);font-size:13px;font-weight:700;cursor:pointer;padding:0 12px;color:var(--ink)}
 .size-btn.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.size-chart{margin:14px 0;font-size:13.5px;color:var(--muted)}
-.size-chart summary{cursor:pointer;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px;font-size:13px}
-.size-chart table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px;color:var(--ink)}
-.size-chart th,.size-chart td{border:1px solid var(--line);padding:8px 10px;text-align:left}
-.size-chart th{background:var(--surface)}
+.size-chart-btn{background:none;border:none;cursor:pointer;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px;font-size:13px;padding:0;margin:14px 0;font-family:var(--sans)}
+/* Size chart modal — centered dialog, never expands the card */
+.chart-modal{display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:430px;max-width:92vw;max-height:86vh;overflow:auto;background:var(--paper);z-index:80;padding:24px;border:1px solid var(--line);box-sizing:border-box}
+.chart-modal.open{display:block}
+.chart-modal h3{font-size:18px;margin:0 0 4px;padding-right:48px}
+.chart-modal .chart-close{position:absolute;top:8px;right:8px;background:none;border:none;font-size:20px;cursor:pointer;width:44px;height:44px;color:var(--ink);flex-shrink:0}
+.chart-modal table{width:100%;border-collapse:collapse;margin-top:14px;font-size:13px;color:var(--ink)}
+.chart-modal th,.chart-modal td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+.chart-modal th{background:var(--surface)}
+.chart-modal p{font-size:13px;color:var(--muted);margin-top:10px}
 .feat-note{font-size:12.5px;color:var(--muted)}
 .feat-fabric{margin:16px 0 0}
 .feat-fabric img{width:100%;height:170px;object-fit:cover;object-position:center 30%}
@@ -340,14 +354,14 @@ section.block.feat{padding-top:44px}
 </head>
 <body>
 
-<div class="announce">Prices on enquiry. <span class="ann-sep" aria-hidden="true">·</span> <span>ক্যাশ অন ডেলিভারি সারা দেশে</span></div>
+<div class="announce" data-i18n-html="announce">Prices on enquiry. <span class="ann-sep" aria-hidden="true">·</span> <span>ক্যাশ অন ডেলিভারি সারা দেশে</span></div>
 
 <header class="site"><div class="wrap">
   <button class="burger" id="burger" aria-label="Open menu"><span></span><span></span><span></span></button>
   <a class="wordmark" href="#" data-nav="home">Jeju Sky Shop<small>Uttara · Dhaka</small></a>
   <nav class="main" id="catNav"></nav>
   <div class="hdr-icons">
-    <button class="icon-btn lang-btn" data-lang-toggle aria-label="Switch language: বাংলা"><b>বাংলা</b></button>
+    <button class="icon-btn lang-btn" data-lang-toggle aria-label="Switch language: বাংলা"><span class="lang-seg on" data-seg="en">EN</span><span class="lang-sep" aria-hidden="true">|</span><span class="lang-seg" data-seg="bn">বাংলা</span></button>
     <button class="icon-btn" id="headerSearchBtn" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg></button>
     <button class="icon-btn" id="wishOpen" aria-label="Wishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7.5-4.7-9.5-9C1 8.5 3 5 6.5 5c2 0 3.5 1 4.5 2.5l1 1.3 1-1.3C14 6 15.5 5 17.5 5 21 5 23 8.5 21.5 12c-2 4.3-9.5 9-9.5 9z"/></svg><span class="count-badge hidden" id="wishCount">0</span></button>
     <button class="icon-btn" id="cartOpen" aria-label="Shopping bag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg><span class="count-badge" id="cartCount">0</span></button>
@@ -438,8 +452,8 @@ section.block.feat{padding-top:44px}
       <div class="row" data-i18n-html="visitCall">Call <b><a href="tel:01780235990" style="text-decoration:none">01780-235990</a></b></div>
       <div class="row" data-i18n-html="visitFb">Message us on <b><a href="https://www.facebook.com/jejuskyshop" target="_blank" rel="noopener">Facebook</a></b> for today's price and availability</div>
       <div class="row" data-i18n="visitCod">Cash on Delivery across Bangladesh</div>
-      <div class="row"><span data-i18n="visitHoursL">Open every day</span> · <b>10 am – 10 pm</b></div>
-      <p class="bangla">দোকানে এসে দেখে কিনুন — অথবা অনলাইনে অর্ডার করুন, ক্যাশ অন ডেলিভারি।</p>
+      <div class="row"><span data-i18n="visitHoursL">Open every day</span> · <b data-i18n="visitHours">10 am – 10 pm</b></div>
+      <p class="bangla" data-i18n="visitLine">Visit the shop and buy in person — or order online, Cash on Delivery.</p>
       <p style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="https://www.facebook.com/jejuskyshop" target="_blank" rel="noopener" data-i18n="visitFbBtn">Message on Facebook</a><a class="btn ghost" href="https://maps.google.com/?q=RAK+Tower,+Jashim+Uddin+Road,+Sector-3,+Uttara,+Dhaka" target="_blank" rel="noopener" data-i18n="visitDirections">Get directions</a></p>
     </div>
     <div class="visit-img"><img src="assets/real/pdf-02.jpg" alt="Teal printed kurti with black salwar — real photo from Jeju Sky Shop" loading="lazy"></div>
@@ -513,7 +527,8 @@ section.block.feat{padding-top:44px}
 <!-- ============ CONFIRM VIEW ============ -->
 <div class="view" id="view-confirm">
   <section class="block" style="padding-top:44px"><div class="wrap" style="max-width:720px">
-    <div class="sec-head"><h2 data-i18n="cfH2">Order placed — demo</h2><p><span data-i18n="cfNo1">Your demo order number is</span> <b id="orderNo"></b>. <span data-i18n="cfNo2">This was a demonstration only — no real order was placed and no payment was taken.</span></p></div>
+    <div class="sec-head"><h2 data-i18n="cfH2">Order placed — demo</h2><p><span data-i18n="cfNo1">Your demo order number is</span> <b id="orderNo"></b>.</p>
+<p style="margin-top:8px"><span data-i18n="cfNo2">This was a demonstration only — no real order was placed and no payment was taken.</span></p></div>
     <div class="steps"><div class="step on" data-i18n="step1">1 · Your bag</div><div class="step on" data-i18n="step2">2 · Delivery details</div><div class="step on" data-i18n="step3">3 · Confirmation</div></div>
     <div class="co-card"><div id="confirmSummary"></div>
       <p style="margin-top:16px;color:var(--muted);font-size:14px" data-i18n-html="cfNote">The shop will confirm today's price and availability on enquiry — message us on <a href="https://www.facebook.com/jejuskyshop" target="_blank" rel="noopener" style="color:var(--ink);font-weight:700">Facebook</a> or call <a href="tel:01780235990" style="color:var(--ink);font-weight:700">01780-235990</a>.</p>
@@ -558,10 +573,19 @@ section.block.feat{padding-top:44px}
   <div class="drawer-head"><h3 data-i18n="bagH3">Your bag</h3><button id="cartClose" aria-label="Close bag">✕</button></div>
   <div class="drawer-body" id="cartItems"></div>
   <div class="drawer-foot">
+    <div id="cartSubtotal"></div>
     <button class="btn block" id="checkoutBtn"><span data-i18n="checkoutBtn">Checkout</span> (<span id="cartFootCount">0</span> <span id="cartFootWord">items</span>)</button>
     <p data-i18n="drawerFootNote">Price on enquiry — the shop confirms today's price before delivery.</p>
   </div>
 </aside>
+
+<!-- Size chart modal -->
+<div class="overlay" id="chartOverlay"></div>
+<div class="chart-modal" id="chartModal" role="dialog" aria-modal="true" aria-labelledby="chartModalTitle">
+  <button class="chart-close" id="chartClose" aria-label="Close size chart">✕</button>
+  <h3 id="chartModalTitle"></h3>
+  <div id="chartModalBody"></div>
+</div>
 
 <!-- Slide menu -->
 <div class="overlay" id="menuOverlay"></div>
@@ -709,6 +733,8 @@ visitCall:"Call <b><a href=\"tel:01780235990\" style=\"text-decoration:none\">01
 visitFb:"Message us on <b><a href=\"https://www.facebook.com/jejuskyshop\" target=\"_blank\" rel=\"noopener\">Facebook</a></b> for today's price and availability",
 visitCod:"Cash on Delivery across Bangladesh",
 visitHoursL:"Open every day",
+visitHours:"10 am – 10 pm",
+visitLine:"Visit the shop and buy in person — or order online, Cash on Delivery.",
 visitFbBtn:"Message on Facebook",
 visitDirections:"Get directions",
 searchPh:"Search dresses, kurtis, shoes, bags",
@@ -739,6 +765,9 @@ coPayment:"Payment",
 payCod:"Cash on Delivery",
 payCodSub:"Pay when your order arrives — no advance needed.",
 payDemoSub:"Demo option — the shop shares its number on enquiry.",
+payBkash:"bKash (demo)",
+payNagad:"Nagad (demo)",
+payBank:"Bank Transfer (demo)",
 coPlace:"Place order — demo",
 coSummary:"Order summary",
 cfH2:"Order placed — demo",
@@ -761,6 +790,7 @@ drawerFootNote:"Price on enquiry — the shop confirms today's price before deli
 menuH3:"Menu",
 menuHome:"Home",
 shopAllTitle:"Shop all",
+announce:"Prices on enquiry. <span class=\"ann-sep\" aria-hidden=\"true\">·</span> <span>ক্যাশ অন ডেলিভারি সারা দেশে</span>",
 shopSubAll:"All 30 pieces with the shop's real photos — five featured dresses show a demo price; for the rest, ask us for today's price and availability.",
 shopSubCat:"Shop {cat} — real photos from the shop; featured dresses show a demo price, the rest are on enquiry.",
 allProducts:"All products",
@@ -816,6 +846,7 @@ sumDelivery:"Delivery charge",
 onEnquiry:"On enquiry",
 sumTotal:"Total",
 sumTotalEnquiry:"Total on enquiry",
+each:"each",
 plusEnquiry:"+ enquiry items",
 cfDeliverTo:"Deliver to",
 cfPhone:"Phone",
@@ -872,6 +903,8 @@ visitCall:"কল করুন <b><a href=\"tel:01780235990\" style=\"text-decor
 visitFb:"আজকের দাম ও অ্যাভেইলাবিলিটি জানতে <b><a href=\"https://www.facebook.com/jejuskyshop\" target=\"_blank\" rel=\"noopener\">ফেসবুকে</a></b> মেসেজ করুন",
 visitCod:"সারা দেশে ক্যাশ অন ডেলিভারি",
 visitHoursL:"প্রতিদিন খোলা",
+visitHours:"সকাল ১০টা – রাত ১০টা",
+visitLine:"দোকানে এসে দেখে কিনুন — অথবা অনলাইনে অর্ডার করুন, ক্যাশ অন ডেলিভারি।",
 visitFbBtn:"ফেসবুকে মেসেজ করুন",
 visitDirections:"রাস্তা দেখুন",
 searchPh:"ড্রেস, কুর্তি, জুতা, ব্যাগ খুঁজুন",
@@ -902,6 +935,9 @@ coPayment:"পেমেন্ট",
 payCod:"ক্যাশ অন ডেলিভারি",
 payCodSub:"অর্ডার পৌঁছালে টাকা দিন — অগ্রিম লাগে না।",
 payDemoSub:"ডেমো অপশন — দোকান জিজ্ঞেস করলে নম্বর জানিয়ে দেবে।",
+payBkash:"bKash (ডেমো)",
+payNagad:"Nagad (ডেমো)",
+payBank:"ব্যাংক ট্রান্সফার (ডেমো)",
 coPlace:"অর্ডার করুন — ডেমো",
 coSummary:"অর্ডারের সারাংশ",
 cfH2:"অর্ডার হয়েছে — ডেমো",
@@ -924,6 +960,7 @@ drawerFootNote:"দাম জানতে জিজ্ঞেস করুন —
 menuH3:"মেনু",
 menuHome:"হোম",
 shopAllTitle:"সব দেখুন",
+announce:"দাম জানতে জিজ্ঞেস করুন <span class=\"ann-sep\" aria-hidden=\"true\">·</span> <span>ক্যাশ অন ডেলিভারি সারা দেশে</span>",
 shopSubAll:"দোকানের আসল ছবি সহ সব ৩০টি পিস — পাঁচটি ফিচার্ড ড্রেসে ডেমো দাম আছে; বাকিগুলোর আজকের দাম জানতে জিজ্ঞেস করুন।",
 shopSubCat:"{cat} দেখুন — দোকানের আসল ছবি; ফিচার্ড ড্রেসে ডেমো দাম আছে, বাকিগুলো জানতে জিজ্ঞেস করুন।",
 allProducts:"সব পণ্য",
@@ -979,6 +1016,7 @@ sumDelivery:"ডেলিভারি চার্জ",
 onEnquiry:"জানতে জিজ্ঞেস করুন",
 sumTotal:"মোট",
 sumTotalEnquiry:"মোট দাম জানতে জিজ্ঞেস করুন",
+each:"প্রতিটি",
 plusEnquiry:"+ জানতে জিজ্ঞেস করার পিস",
 cfDeliverTo:"ডেলিভারি ঠিকানা",
 cfPhone:"ফোন",
@@ -994,9 +1032,15 @@ const NAME_BN=[
 ["With Black Salwar","কালো সালোয়ার সহ"],
 ["With Patterned Jacket","প্রিন্টেড জ্যাকেট সহ"],
 ["With Palazzo","পালাজ্জো সহ"],
+["with black salwar","কালো সালোয়ার সহ"],
 ["Dark Navy","গাঢ় নেভি"],
 ["Printed Kurti","প্রিন্টেড কুর্তি"],
+["Printed kurti","প্রিন্টেড কুর্তি"],
 ["Long Kurti","লম্বা কুর্তি"],
+["Black floral kurti","কালো ফুলেল কুর্তি"],
+["Teal kurti with black salwar","কালো সালোয়ার সহ টিল কুর্তি"],
+["Cream kurti, full look","ক্রিম কুর্তি, ফুল লুক"],
+["Cherry-print kurti, full look","চেরি-প্রিন্ট কুর্তি, ফুল লুক"],
 ["Cherry-Print","চেরি-প্রিন্ট"],
 ["Black Floral","কালো ফুলেল"],
 ["Colourful Striped Bow","রঙিন ডোরাকাটা বো"],
@@ -1011,6 +1055,11 @@ const NAME_BN=[
 ["Neckline Detail","গলার ডিটেইল"],
 ["Side View","সাইড ভিউ"],
 ["Detail","ডিটেইল"],
+["floral","ফ্লোরাল"],
+["kurti","কুর্তি"],
+["green","সবুজ"],
+["cream","ক্রিম"],
+["full look","ফুল লুক"],
 ["Green","সবুজ"],
 ["Purple","বেগুনি"],
 ["Teal","টিল"],
@@ -1031,16 +1080,41 @@ const NAME_BN=[
 ["Salwar","সালোয়ার"],
 ["Palazzo","পালাজ্জো"],
 ["Handbag Set","হ্যান্ডব্যাগ সেট"],
-[" & "," ও "],
-["Printed kurti","প্রিন্টেড কুর্তি"],
-["Black floral kurti","কালো ফুলেল কুর্তি"],
-["Teal kurti with black salwar","কালো সালোয়ার সহ টিল কুর্তি"],
-["Cream kurti, full look","ক্রিম কুর্তি, ফুল লুক"],
-["Cherry-print kurti, full look","চেরি-প্রিন্ট কুর্তি, ফুল লুক"],
-["green","সবুজ"],
-["cream","ক্রিম"],
-["full look","ফুল লুক"]
+[" & "," ও "]
 ];
+const BENEFIT_BN={
+1:"টিল-সবুজ প্রিন্টেড কুর্তি, নরম আর সারাদিন পরতে আরামদায়ক।",
+2:"ল্যাভেন্ডার-বেগুনি প্রিন্টেড কুর্তি, হালকা আর বাতাস চলাচল করে এমন।",
+3:"গাঢ় নেভি পেইজলি-প্রিন্ট কুর্তি, পরতে আরামদায়ক ফিট।",
+4:"ফুলেল প্যানেল আর বেগুনি হাতা সহ ল্যাভেন্ডার লম্বা কুর্তি।",
+28:"ক্রিম সালোয়ার সহ বেইজ প্রিন্টেড কুর্তি সেট।",
+32:"সরু চেইনে ঝকঝকে ক্রিস্টাল।",
+35:"ল্যাভেন্ডার-বেগুনি জ্যামিতিক প্রিন্টের ক্লোজ-আপ।",
+36:"গাঢ় নেভি পেইজলি কুর্তি, ফুল লুক।",
+37:"কালো সালোয়ার দিয়ে সাজানো টিল-সবুজ কুর্তি।",
+38:"সবুজ প্রিন্টেড কুর্তির নিচের অংশের ডিটেইল।",
+39:"সবুজ কুর্তির হাতা আর চুড়ির ক্লোজ-আপ।",
+40:"গোলাপি আর নেভি চেরি-প্রিন্ট লম্বা কুর্তি।",
+41:"কালো সালোয়ার দিয়ে সাজানো ল্যাভেন্ডার-বেগুনি কুর্তি।",
+42:"গাঢ় নেভি পেইজলি কুর্তির গলার ক্লোজ-আপ।",
+43:"গাঢ় নেভি পেইজলি কুর্তির সাইড ভিউ।",
+44:"বেগুনি প্রিন্টেড কুর্তির গলার ক্লোজ-আপ।",
+45:"ল্যাভেন্ডার কুর্তির ফুলেল প্যানেলের ক্লোজ-আপ।",
+46:"কালো পালাজ্জো দিয়ে সাজানো গাঢ় নেভি কুর্তি।",
+47:"ল্যাভেন্ডার লম্বা কুর্তির সাইড ভিউ।",
+48:"বেইজ প্রিন্টেড কুর্তির হাতা আর ব্রেসলেটের ক্লোজ-আপ।",
+49:"বেইজ প্রিন্টেড কুর্তি সেট, ফুল লুক।",
+50:"চেরি-প্রিন্ট হাতার ক্লোজ-আপ।",
+51:"চেরি-প্রিন্ট লম্বা কুর্তি, ফুল লুক।",
+52:"বেইজ প্রিন্টেড কুর্তি সেট, বাগানে তোলা ছবি।",
+53:"গাঢ় ফুলেল-প্রিন্ট কুর্তি, পুরো লম্বা।",
+54:"কালো সালোয়ার দিয়ে সাজানো টিল-সবুজ প্রিন্টেড কুর্তি।",
+55:"উজ্জ্বল ডোরাকাটা বো স্যান্ডেল, ফ্ল্যাট আর আরামদায়ক।",
+56:"ক্রিম আর বেইজ পেইজলি কুর্তি, ক্লোজ-আপ ডিটেইল।",
+57:"মিলে যাওয়া পাউচ সহ লাল হ্যান্ডব্যাগ সেট।",
+61:"প্রিন্টেড জ্যাকেট ওভারলে সহ বেগুনি কুর্তি।"
+};
+const benefitOf=p=>LANG==="bn"?(BENEFIT_BN[p.id]||bnName(p.benefit)):p.benefit;
 function bnName(name){ let s=name; for(let i=0;i<NAME_BN.length;i++){ const a=NAME_BN[i][0],b=NAME_BN[i][1]; if(s.indexOf(a)>=0) s=s.split(a).join(b); } return s; }
 const displayName=p=>LANG==="bn"?bnName(p.name):p.name;
 const displayCap=c=>LANG==="bn"?bnName(c):c;
@@ -1050,11 +1124,18 @@ function applyLang(){
   document.querySelectorAll("[data-i18n]").forEach(el=>{ el.textContent=t(el.getAttribute("data-i18n")); });
   document.querySelectorAll("[data-i18n-html]").forEach(el=>{ el.innerHTML=t(el.getAttribute("data-i18n-html")); });
   document.querySelectorAll("[data-i18n-ph]").forEach(el=>{ el.placeholder=t(el.getAttribute("data-i18n-ph")); });
-  document.querySelectorAll("[data-lang-toggle]:not(.menu-lang)").forEach(b=>{ b.innerHTML=LANG==="bn"?"EN":"<b>বাংলা</b>"; b.setAttribute("aria-label",LANG==="bn"?"Switch language: English":"Switch language: বাংলা"); });
+  document.querySelectorAll("[data-lang-toggle].menu-lang, [data-lang-toggle].sb-lang").forEach(b=>{ b.innerHTML=LANG==="bn"?"EN":"<b>বাংলা</b>"; b.setAttribute("aria-label",LANG==="bn"?"Switch language: English":"Switch language: বাংলা"); });
+  document.querySelectorAll("[data-lang-toggle]:not(.menu-lang):not(.sb-lang)").forEach(b=>{ const en=b.querySelector('[data-seg="en"]'), bn=b.querySelector('[data-seg="bn"]'); if(en&&bn){ en.classList.toggle("on",LANG==="en"); bn.classList.toggle("on",LANG==="bn"); } b.setAttribute("aria-label",LANG==="bn"?"Switch language: English":"Switch language: বাংলা"); });
   renderCats(); renderFeatured(); renderBest(); renderNew(); renderUGC(); renderChips(); renderGrid(); updateCartUI();
+  /* Shop header (title/crumb/sub) is set by goShop(), not by data-i18n — re-apply it on toggle. */
+  $("#shopTitle").textContent = activeFilter==="All" ? t("shopAllTitle") : displayCat(activeFilter);
+  $("#shopCrumb").textContent = activeFilter==="All" ? t("shopAllTitle") : displayCat(activeFilter);
+  $("#shopSub").textContent = activeFilter==="All" ? t("shopSubAll") : t("shopSubCat").replace("{cat}", displayCat(activeFilter));
   if(activeView==="product"&&currentProduct) openProduct(currentProduct.id);
   else if(activeView==="wishlist") renderWishlist();
   else if(activeView==="checkout") renderCheckoutSummary();
+  else if(activeView==="confirm") renderConfirmation();
+  if(chartModalOpen) renderChartModal();
   try{ localStorage.setItem("jeju_lang_preview",LANG); }catch(e){}
 }
 function setLang(l){ if(l!==LANG){ LANG=l; applyLang(); } }
@@ -1071,14 +1152,13 @@ const $$=s=>document.querySelectorAll(s);
 const byId=id=>PRODUCTS.find(p=>p.id==id);
 let activeFilter="All", activeView="home", currentProduct=null, pdQty=1;
 let cart={}, wishlist=[];
+let lastOrder=null; /* Last placed demo order, so the confirmation view can re-render on language toggle. */
 try{ cart=JSON.parse(localStorage.getItem("jeju_cart_preview")||"{}")||{}; }catch(e){ cart={}; }
 try{ wishlist=JSON.parse(localStorage.getItem("jeju_wish_preview")||"[]")||[]; }catch(e){ wishlist=[]; }
 /* Drop ids that are not in this demo's catalogue (a cart saved by the live demo on the same origin used to leak in here and crash the bag drawer). */
 cart=Object.fromEntries(Object.entries(cart).filter(([id,q])=>byId(id)&&q>0));
 wishlist=wishlist.filter(id=>byId(id));
 let featSize={}; FEATURED.forEach(f=>featSize[f.id]="M");
-/* Size-chart open state, keyed by featured garment id — shared by the featured card and the product detail page. */
-let featChartOpen={};
 /* Gallery photo selected when an item was added to the bag (id -> image path), so the drawer thumbnail matches. */
 let cartImg={};
 try{ cartImg=JSON.parse(localStorage.getItem("jeju_cart_preview_imgs")||"{}")||{}; }catch(e){ cartImg={}; }
@@ -1103,7 +1183,7 @@ function showView(name){
   window.scrollTo({top:0,behavior:"instant" in window?"instant":"auto"});
   if(name==="wishlist") renderWishlist();
   if(name==="checkout") renderCheckoutSummary();
-  closeMenu(); closeCart();
+  closeMenu(); closeCart(); closeSizeChart();
 }
 function goShop(cat){
   if(cat){ activeFilter=cat; }
@@ -1128,7 +1208,7 @@ function renderCats(){
   $("#catGrid").innerHTML=CATS.map(c=>{
     const n=PRODUCTS.filter(p=>p.cat===c.name).length;
     return `<a class="cat-tile" href="#" data-catlink="${c.name}">
-      <img src="${c.img}" alt="${esc(displayCat(c.name))}" loading="lazy">
+      <img src="${c.img}" alt="">
       <span class="cl"><b>${displayCat(c.name)}</b><span>${qn(n)} ${LANG==="bn"?"টি পিস":(n===1?"piece":"pieces")}</span></span></a>`;
   }).join("");
   $("#catNav").innerHTML=`<button data-catnav="All" class="${activeFilter==="All"?"active":""}">${t('allProducts')}</button>`+
@@ -1152,16 +1232,16 @@ function featCardHTML(f){
       <h3>${esc(displayName(p))}</h3>
       <p class="feat-line">“${esc(F(f,'line'))}”</p>
       <p class="feat-price">${fmt(f.price)} <span class="demo-tag">${t('demoPrice')}</span></p>
-      <p class="desc">${esc(F(f,'benefit')||p.benefit)}</p>
+      <p class="desc">${esc(F(f,'benefit')||benefitOf(p))}</p>
       <p class="desc"><b>${t('fabricL')}</b> ${esc(F(f,'fabric'))} · <b>${t('lengthL')}</b> ${F(f,'length')} · <b>${t('fitL')}</b> ${F(f,'fit')}</p>
       <p class="desc"><b>${t('qualityL')}</b> ${esc(F(f,'quality'))}</p>
       <figure class="feat-fabric"><img src="${f.fabricImg}" alt="${esc(displayName(p))} — ${t('fabricCloseup')}" loading="lazy"><figcaption>${t('fabricCloseup')} — ${esc(F(f,'fabric'))}</figcaption></figure>
       <div class="size-row"><span style="font-size:13px;font-weight:700">${t('sizeL')}</span>
         ${SIZES.map(s=>`<button class="size-btn${s===sel?" on":""}" data-size="${f.id}:${s}" aria-pressed="${s===sel}">${s}</button>`).join("")}
       </div>
-      <details class="size-chart" data-chart-for="${f.id}"${featChartOpen[f.id]?" open":""}><summary>${t('sizeChart')}</summary>${sizeTableHTML(f.chart)}</details>
+      <button class="size-chart-btn" data-chart="${f.id}">${t('sizeChart')}</button>
       <div class="pd-actions" style="margin-top:16px">
-        <button class="btn" data-feat-add="${f.id}">${t('addToBag')} — ${fmt(f.price)}</button>
+        <button class="btn feat-add" data-feat-add="${f.id}"><span>${t('addToBag')}</span><span class="feat-add-price">${fmt(f.price)}</span></button>
         <button class="btn ghost" data-open="${f.id}">${t('fullDetails')}</button>
       </div>
       <p class="feat-note" style="margin-top:12px"><span>${t('sizeSelPre')}</span> <b data-size-note="${f.id}">${sel}</b> <span>${t('sizeSelPost')}</span></p>
@@ -1226,14 +1306,14 @@ function openProduct(id){
       ${f?`<p class="feat-line">“${esc(F(f,'line'))}”</p>`:""}
       <p class="price">${f?fmt(f.price)+' <span class="demo-tag">'+t('demoPrice')+'</span>':t('priceEnquiry')+' <span style="font-weight:400;color:var(--muted);font-size:13px">'+t('askPrice')+'</span>'}</p>
       <span class="photo-note">${t('realPhoto')}</span>
-      <p class="desc">${esc(f?(F(f,'benefit')||p.benefit):p.benefit)}</p>
+      <p class="desc">${esc(f?(F(f,'benefit')||benefitOf(p)):benefitOf(p))}</p>
       ${f?`
       <p class="desc"><b>${t('fabricL')}</b> ${esc(F(f,'fabric'))} · <b>${t('lengthL')}</b> ${F(f,'length')} · <b>${t('fitL')}</b> ${F(f,'fit')}</p>
       <p class="desc"><b>${t('qualityL')}</b> ${esc(F(f,'quality'))}</p>
       <div class="size-row"><span style="font-size:13px;font-weight:700">${t('sizeL')}</span>
         ${SIZES.map(s=>`<button class="size-btn${s===(featSize[f.id]||"M")?" on":""}" data-size="${f.id}:${s}" aria-pressed="${s===(featSize[f.id]||"M")}">${s}</button>`).join("")}
       </div>
-      <details class="size-chart" data-chart-for="${f.id}"${featChartOpen[f.id]?" open":""}><summary>${t('sizeChart')}</summary>${sizeTableHTML(f.chart)}</details>
+      <button class="size-chart-btn" data-chart="${f.id}">${t('sizeChart')}</button>
       <p class="feat-note">${t('featGalNote2')}</p>`:""}
       <p class="desc">${f?t('availFeat'):t('avail')}</p>
       <div class="qty-row"><span style="font-size:13px;font-weight:700">${t('qty')}</span>
@@ -1302,7 +1382,7 @@ function updateCartUI(){
   const box=$("#cartItems");
   const ids=Object.keys(cart);
   const foot=document.querySelector(".drawer-foot"); if(foot) foot.style.display=ids.length?"":"none";
-  if(!ids.length){ box.innerHTML=`<p class="cart-empty">${t('cartEmpty')}</p>`; return; }
+  if(!ids.length){ box.innerHTML=`<p class="cart-empty">${t('cartEmpty')}</p>`; const s0=$("#cartSubtotal"); if(s0) s0.innerHTML=""; return; }
   box.innerHTML=ids.map(id=>{
     const p=byId(id);
     if(!p) return "";
@@ -1311,7 +1391,9 @@ function updateCartUI(){
       <div class="ci-bd"><b>${esc(displayName(p))}</b><span>${displayCat(p.cat)}${f?` · ${t('sizeL')} ${cartSize[id]||"M"}`:""} · ${f?fmt(f.price)+" × "+qn(cart[id])+" = "+fmt(f.price*cart[id]):t('priceEnquiry')}</span>
       <div class="qty-sm"><button data-dec="${id}" aria-label="Decrease">−</button><span>${qn(cart[id])}</span><button data-inc="${id}" aria-label="Increase">+</button></div>
       <button class="ci-remove" data-rem="${id}">${t('remove')}</button></div></div>`;
-  }).join("")+(pricedTotal()?`<div class="summary-line total"><span>${t('featSubtotal')}</span><span>${fmt(pricedTotal())}</span></div>`:"")+(pricedTotal()&&hasEnquiry()?`<p class="cart-note">${t('cartNoteEnquiry')}</p>`:"");
+  }).join("");
+  const sub=$("#cartSubtotal");
+  if(sub) sub.innerHTML=(pricedTotal()?`<div class="summary-line total"><span>${t('featSubtotal')}</span><span>${fmt(pricedTotal())}</span></div>`:"")+(pricedTotal()&&hasEnquiry()?`<p class="cart-note">${t('cartNoteEnquiry')}</p>`:"");
 }
 function openCart(){ $("#cartDrawer").classList.add("open"); $("#cartOverlay").classList.add("open"); updateCartUI(); }
 function closeCart(){ $("#cartDrawer").classList.remove("open"); $("#cartOverlay").classList.remove("open"); }
@@ -1319,13 +1401,25 @@ function openMenu(){ $("#slideMenu").classList.add("open"); $("#menuOverlay").cl
 function closeMenu(){ $("#slideMenu").classList.remove("open"); $("#menuOverlay").classList.remove("open"); }
 
 /* ---------- Checkout ---------- */
+const payDisplay=pay=>{ if(!pay) return t('payCod'); if(pay.indexOf("Cash on Delivery")===0) return t('payCod'); if(pay.indexOf("bKash")===0) return t('payBkash'); if(pay.indexOf("Nagad")===0) return t('payNagad'); if(pay.indexOf("Bank")===0) return t('payBank'); return pay; };
+function renderConfirmation(){
+  if(!lastOrder) return;
+  const o=lastOrder;
+  const items=o.items.map(it=>{ const p=byId(it.id); if(!p) return ""; const f=featOf(it.id); return `<div class="summary-line"><span>${esc(displayName(p))} × ${qn(it.qty)}${f?` · ${t('sizeL')} ${it.size||"M"}`:""}</span><span>${f?fmt(f.price*it.qty):t('priceEnquiry')}</span></div>`; }).join("");
+  $("#orderNo").textContent=o.no;
+  $("#confirmSummary").innerHTML=items+
+    `<div class="summary-line"><span>${t('cfDeliverTo')}</span><span style="text-align:right">${esc(o.name)}<br>${esc(o.addr)} (${esc(t(o.areaIdx===1?'coInDhaka':'coOutDhaka'))})</span></div>`+
+    `<div class="summary-line"><span>${t('cfPhone')}</span><span>${esc(o.phone)}</span></div>`+
+    `<div class="summary-line"><span>${t('cfPayment')}</span><span>${esc(payDisplay(o.pay))}</span></div>`+
+    `<div class="summary-line total"><span>${t('sumTotal')}</span><span>${o.priced?fmt(o.priced)+(o.hasEnquiry?" "+t('plusEnquiry'):""):t('sumTotalEnquiry')}</span></div>`;
+}
 function renderCheckoutSummary(){
   const ids=Object.keys(cart);
   const box=$("#coSummary");
   if(!ids.length){ box.innerHTML=`<p style="color:var(--muted)">${t('bagEmptyP')}</p>`; return; }
   box.innerHTML=ids.map(id=>{ const p=byId(id); if(!p) return "";
     const f=featOf(id);
-    return `<div class="co-item"><img src="${cartImg[id]||p.local}" alt="${esc(displayName(p))}"><div><b>${esc(displayName(p))}</b><span>${displayCat(p.cat)} · ${t('qtyShort')} ${qn(cart[id])}${f?` · ${t('sizeL')} ${cartSize[id]||"M"}`:""} · ${f?fmt(f.price)+" each = "+fmt(f.price*cart[id]):t('priceEnquiry')}</span></div></div>`;
+    return `<div class="co-item"><img src="${cartImg[id]||p.local}" alt="${esc(displayName(p))}"><div><b>${esc(displayName(p))}</b><span>${displayCat(p.cat)} · ${t('qtyShort')} ${qn(cart[id])}${f?` · ${t('sizeL')} ${cartSize[id]||"M"}`:""} · ${f?fmt(f.price)+" "+t('each')+" = "+fmt(f.price*cart[id]):t('priceEnquiry')}</span></div></div>`;
   }).join("")+`<div class="summary-line"><span>${t('sumItems')}</span><span>${qn(cartTotal())}</span></div>`+(pricedTotal()?`<div class="summary-line"><span>${t('sumFeatSubtotal')}</span><span>${fmt(pricedTotal())}</span></div>`:"")+`<div class="summary-line"><span>${t('sumDelivery')}</span><span>${t('onEnquiry')}</span></div><div class="summary-line total"><span>${t('sumTotal')}</span><span>${pricedTotal()?fmt(pricedTotal())+(hasEnquiry()?" "+t('plusEnquiry'):""):t('sumTotalEnquiry')}</span></div>`;
 }
 function startCheckout(){
@@ -1345,13 +1439,8 @@ $("#checkoutForm").addEventListener("submit",e=>{
   const pay=(document.querySelector('input[name="pay"]:checked')||{}).value||"Cash on Delivery";
   const d=new Date();
   const orderNo="JS-"+String(d.getDate()).padStart(2,"0")+String(d.getMonth()+1).padStart(2,"0")+String(d.getFullYear()).slice(2)+"-"+String(Math.floor(1000+Math.random()*9000));
-  const items=Object.keys(cart).map(id=>{ const p=byId(id); if(!p) return ""; const f=featOf(id); return `<div class="summary-line"><span>${esc(displayName(p))} × ${qn(cart[id])}${f?` · ${t('sizeL')} ${cartSize[id]||"M"}`:""}</span><span>${f?fmt(f.price*cart[id]):t('priceEnquiry')}</span></div>`; }).join("");
-  $("#orderNo").textContent=orderNo;
-  $("#confirmSummary").innerHTML=items+
-    `<div class="summary-line"><span>${t('cfDeliverTo')}</span><span style="text-align:right">${esc(name)}<br>${esc(addr)} (${esc(area)})</span></div>`+
-    `<div class="summary-line"><span>${t('cfPhone')}</span><span>${esc($("#coPhone").value.trim())}</span></div>`+
-    `<div class="summary-line"><span>${t('cfPayment')}</span><span>${esc(pay)}</span></div>`+
-    `<div class="summary-line total"><span>${t('sumTotal')}</span><span>${pricedTotal()?fmt(pricedTotal())+(hasEnquiry()?" "+t('plusEnquiry'):""):t('sumTotalEnquiry')}</span></div>`;
+  lastOrder={no:orderNo, name, phone:$("#coPhone").value.trim(), addr, areaIdx:$("#coArea").selectedIndex, pay, items:Object.keys(cart).map(id=>({id:+id, qty:cart[id], size:cartSize[id]||null})), priced:pricedTotal(), hasEnquiry:hasEnquiry()};
+  renderConfirmation();
   cart={}; cartSize={}; cartImg={}; saveState(); updateCartUI();
   showView("confirm");
 });
@@ -1383,6 +1472,9 @@ document.addEventListener("click",e=>{
     $$(`[data-size^="${id}:"]`).forEach(b=>{ const on=b.dataset.size===id+":"+s; b.classList.toggle("on",on); b.setAttribute("aria-pressed",on); });
     const note=document.querySelector(`[data-size-note="${id}"]`); if(note) note.textContent=s;
     return; }
+  const ch=e.target.closest("[data-chart]");
+  if(ch){ openSizeChart(ch.dataset.chart); return; }
+  if(e.target.closest("#chartClose")||e.target.closest("#chartOverlay")){ closeSizeChart(); return; }
   const ft=e.target.closest("[data-fthumb]");
   if(ft){ const parts=ft.dataset.fthumb.split(":"); const id=+parts[0], i=+parts[1]; const f=featOf(id); if(f){ const gal=[f.studio,f.fabricImg,byId(id).local]; const img=document.querySelector(`[data-fmain="${id}"]`); if(img){ img.src=gal[i]; const main=img.closest(".main"); if(main) main.dataset.gal=["studio","fabric","real"][i]; } $$(`[data-fthumb^="${id}:"]`).forEach(b=>b.classList.toggle("on",b.dataset.fthumb===id+":"+i)); } return; }
   const open=e.target.closest("[data-open]");
@@ -1427,20 +1519,24 @@ window.addEventListener("scroll",()=>{
   const y=window.scrollY||0, bar=$("#stickyBar");
   if(bar){ if(y<=140) bar.classList.remove("bar-hidden"); else bar.classList.add("bar-hidden"); }
 },{passive:true});
-document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ closeMenu(); closeCart(); }});
-/* Size-chart open state follows the garment between the featured card and the product detail page. */
-function syncChartState(fid,open){
-  const el=document.querySelector('[data-feat="'+fid+'"] details.size-chart');
-  if(el && el.open!==open) el.open=open;
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ closeSizeChart(); closeMenu(); closeCart(); }});
+/* Size chart opens as a centered modal — the featured-card layout never changes. */
+let chartModalFid=null, chartModalOpen=false;
+function renderChartModal(){
+  if(!chartModalOpen||chartModalFid==null) return;
+  const f=featOf(chartModalFid); if(!f){ closeSizeChart(); return; }
+  const p=byId(f.id);
+  $("#chartModalTitle").textContent=t('sizeChart')+" — "+displayName(p);
+  $("#chartModalBody").innerHTML=sizeTableHTML(f.chart);
 }
-document.addEventListener("toggle",e=>{
-  const d=e.target; if(!d||!d.matches||!d.matches("details.size-chart")) return;
-  const card=d.closest("[data-feat]");
-  const fid=card?+card.dataset.feat:(d.dataset.chartFor?+d.dataset.chartFor:null);
-  if(fid==null) return;
-  featChartOpen[fid]=d.open;
-  syncChartState(fid,d.open);
-},true);
+function openSizeChart(fid){
+  chartModalFid=+fid; chartModalOpen=true; renderChartModal();
+  $("#chartModal").classList.add("open"); $("#chartOverlay").classList.add("open");
+}
+function closeSizeChart(){
+  chartModalOpen=false; chartModalFid=null;
+  $("#chartModal").classList.remove("open"); $("#chartOverlay").classList.remove("open");
+}
 applyLang();
 </script>
 </body>
