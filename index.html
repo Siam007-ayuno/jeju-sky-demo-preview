@@ -77,6 +77,19 @@ nav.main a:hover,nav.main button:hover{color:var(--accent)}
 .burger{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:44px;height:44px;background:none;border:1px solid var(--line);border-radius:0;cursor:pointer;padding:0;flex-shrink:0}
 .burger span{display:block;width:18px;height:2px;background:var(--ink)}
 
+/* Header — narrow phones (<=499px): shrink the row so heart + bag stay visible.
+   Measured budget (Liberation Bold proxy, wider than Archivo): at 360px the row
+   needs ~328px vs 336px available; at 390px ~328px vs 366px. Search moves to
+   the slide menu; wordmark 15px, tighter gaps, 40px icon buttons. */
+@media(max-width:499px){
+  header.site .wrap{gap:10px;padding:0 12px}
+  .wordmark{font-size:15px}
+  .burger{width:40px}
+  .hdr-icons{gap:0}
+  .hdr-icons .icon-btn{min-width:40px;padding:0 6px}
+  #headerSearchBtn{display:none}
+}
+
 /* Hero — split editorial: copy left, tall portrait right */
 .hero{padding:32px 0 0}
 .hero-grid{display:flex;flex-direction:column;gap:28px}
@@ -189,6 +202,10 @@ body.no-sticky .sticky-bar{display:none}
 .drawer-body{flex:1;min-height:0;overflow-y:auto;padding:20px 20px 4px}
 .drawer-foot{border-top:1px solid var(--line);padding:8px 20px 20px}
 .drawer-foot p{font-size:12px;color:var(--muted);margin:12px 0 0;text-align:center}
+/* Drawer foot subtotal: the foot's own border-top is the single divider — drop
+   the total's second border + its 12px padding-top, so the visual item→subtotal
+   gap is 6 (item margin) + 4 (body pad) + 1 (foot border) + 8 (foot pad) + 2 = 21px. */
+.drawer-foot .summary-line.total{border-top:none;margin-top:0;padding-top:2px}
 .cart-empty{color:var(--muted);text-align:center;padding:40px 10px;line-height:1.7}
 .cart-item{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;padding-bottom:12px;margin-bottom:6px;border-bottom:1px solid var(--line);min-width:0}
 .cart-item img{width:72px;height:90px;object-fit:cover;cursor:pointer}
@@ -316,6 +333,15 @@ section.block.feat{padding-top:44px}
 .feat-fabric{margin:16px 0 0}
 .feat-fabric img{width:100%;height:170px;object-fit:cover;object-position:center 30%}
 .feat-fabric figcaption{font-size:12px;color:var(--muted);padding-top:8px}
+.fabric-note{font-size:13px;color:var(--muted);margin:4px 0 0}
+.fabric-block{margin:16px 0 0;border-top:1px solid var(--line);padding-top:14px}
+.fabric-block h4{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin:0}
+.fabric-block .feat-fabric{margin:12px 0 0}
+.fabric-block dl{margin:12px 0 0;display:grid;gap:8px}
+.fabric-block dl>div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px}
+.fabric-block dt{font-size:13px;font-weight:700}
+.fabric-block dd{margin:0;font-size:13.5px;color:var(--muted);line-height:1.55}
+.fabric-demo{font-size:12.5px;color:var(--muted);margin:12px 0 0}
 .feat-note b{color:var(--ink)}
 .cart-note{font-size:12px;color:var(--muted);margin:10px 0 0}
 .pd-gallery .main.tall{aspect-ratio:auto}
@@ -399,7 +425,7 @@ section.block.feat{padding-top:44px}
     <div class="sec-head">
       <span class="label"><span class="sq"></span><span data-i18n="featLabel">Featured — priced &amp; sized</span></span>
       <h2 data-i18n="featH2">Five dresses, in full detail</h2>
-      <p data-i18n-html="featIntro">Our five best dresses with a price, sizes, fabric and a close look at the quality. Prices, sizes and specs here are <b>demo samples</b> — the shop confirms the real price and size before delivery. The studio and fabric photos are premium demo photos, to be replaced with the shop's own photos.</p>
+      <p data-i18n-html="featIntro">Our five best dresses with a price, sizes, fabric and a close look at the quality. Prices, sizes and fabric details here are <b>demo samples</b> — the shop confirms the real price and size before delivery. The studio and fabric photos are premium demo photos, to be replaced with the shop's own photos.</p>
     </div>
     <div id="featList"></div>
   </div></section>
@@ -559,7 +585,7 @@ section.block.feat{padding-top:44px}
     </div>
     <div><h4 data-i18n="footVisit">Visit</h4><p data-i18n-html="footVisitAddr">Shop-108 &amp; 109 (Ground Floor), RAK Tower,<br>Jashim Uddin Road, Sector-3, Uttara, Dhaka<br><a href="tel:01780235990">01780-235990</a></p></div>
   </div>
-  <p class="fine" data-i18n-html="footFine">© 2026 Jeju Sky Shop. Shop-108 &amp; 109, RAK Tower, Jashim Uddin Road, Sector-3, Uttara, Dhaka. Demo concept by Obsidian. All 30 products use the shop's real photos. Prices on enquiry — no prices, ratings or reviews are claimed — except the five featured dresses, whose ৳ prices, sizes and fabric specs are demo samples and whose studio and fabric photos are premium demo photos; real prices, sizes and photos to be confirmed with the shop. Cash on Delivery across Bangladesh.</p>
+  <p class="fine" data-i18n-html="footFine">© 2026 Jeju Sky Shop. Shop-108 &amp; 109, RAK Tower, Jashim Uddin Road, Sector-3, Uttara, Dhaka. Demo concept by Obsidian. All 30 products use the shop's real photos. Prices on enquiry — no prices, ratings or reviews are claimed — except the five featured dresses, whose ৳ prices, sizes and fabric details are demo samples and whose studio and fabric photos are premium demo photos; real prices, sizes and photos to be confirmed with the shop. Cash on Delivery across Bangladesh.</p>
 </div></footer>
 
 <!-- Sticky bag bar (mobile only — shown at page top and briefly after adding to bag) -->
@@ -602,6 +628,7 @@ section.block.feat{padding-top:44px}
     <button data-catlink="Accessories" data-i18n="catAcc">Accessories</button>
     <a href="#" data-nav="wishlist" data-i18n="wishlistH2">Wishlist</a>
     <a href="#" data-nav="visit" data-i18n="visitShop">Visit the shop</a>
+    <button id="menuSearchBtn" data-i18n="menuSearch">Search</button>
     <a href="https://www.facebook.com/jejuskyshop" target="_blank" rel="noopener" data-i18n="menuFb">Facebook</a>
     <button class="lang-btn menu-lang" data-lang-toggle aria-label="Switch language: বাংলা"><b>বাংলা</b> / English</button>
   </nav>
@@ -658,11 +685,11 @@ const UGC=[
 ];
 /* Featured — five dresses, fully detailed. Demo prices/sizes/specs are samples to be confirmed with the shop. */
 const FEATURED=[
- {id:61, price:2450, fabric:"Premium cotton · printed jacket overlay", length:"44\u2033 long", fit:"Relaxed fit", chart:[["S","36\u2033","42\u2033"],["M","38\u2033","44\u2033"],["L","40\u2033","45\u2033"],["XL","42\u2033","46\u2033"]], quality:"Hand-finished mirror-work band; pleated front panel; colour-fast print; trims stitched, not glued.", studio:"assets/premium/dress1-purple-studio.jpg", fabricImg:"assets/premium/dress1-purple-fabric.jpg", line:"Purple that doesn't whisper — it arrives.",bn:{line:"বেগুনি ফিসফিস করে না — সে এসে হাজির হয়।",fabric:"প্রিমিয়াম কটন · প্রিন্টেড জ্যাকেট ওভারলে",length:"44″ লম্বা",fit:"আরামদায়ক ফিট",quality:"হাতে শেষ করা মিরর-ওয়ার্ক ব্যান্ড; প্লিটেড সামনের প্যানেল; রং ওঠে না এমন প্রিন্ট; ট্রিম সেলাই করা, আঠা দিয়ে লাগানো নয়।",benefit:"প্রিন্টেড জ্যাকেট ওভারলে সহ বেগুনি কুর্তি।"}},
- {id:54, price:1850, fabric:"Premium cotton · geometric block print", length:"42\u2033 long", fit:"Relaxed fit", chart:[["S","36\u2033","40\u2033"],["M","38\u2033","42\u2033"],["L","40\u2033","43\u2033"],["XL","42\u2033","44\u2033"]], quality:"Crisp block print that stays sharp after washing; black salwar included; reinforced side seams.", studio:"assets/premium/dress2-teal-studio.jpg", fabricImg:"assets/premium/dress2-teal-fabric.jpg", line:"Green like a monsoon afternoon, soft as cotton should be.",bn:{line:"বর্ষার বিকেলের মতো সবুজ, কটন যেমন নরম হওয়া উচিত তেমনই।",fabric:"প্রিমিয়াম কটন · জ্যামিতিক ব্লক প্রিন্ট",length:"42″ লম্বা",fit:"আরামদায়ক ফিট",quality:"ঝকঝকে ব্লক প্রিন্ট, ধোয়ার পরও তীক্ষ্ণ থাকে; কালো সালোয়ার সহ; মজবুত সাইড সেলাই।",benefit:"কালো সালোয়ার সহ টিল-সবুজ প্রিন্টেড কুর্তি।"}},
- {id:3, price:1650, fabric:"Premium cotton · all-over paisley print", length:"42\u2033 long", fit:"Relaxed fit", chart:[["S","36\u2033","40\u2033"],["M","38\u2033","42\u2033"],["L","40\u2033","43\u2033"],["XL","42\u2033","44\u2033"]], quality:"Small all-over paisley, pre-washed so it will not shrink; neat, even stitching throughout.", studio:"assets/premium/dress3-navy-studio.jpg", fabricImg:"assets/premium/dress3-navy-fabric.jpg", line:"Midnight navy — quiet, sharp, everywhere.",bn:{line:"মধ্যরাতের নেভি — শান্ত, ধারালো, সব জায়গায়।",fabric:"প্রিমিয়াম কটন · সারা গায়ে পেইজলি প্রিন্ট",length:"42″ লম্বা",fit:"আরামদায়ক ফিট",quality:"ছোট ছোট সারা-গায়ে পেইজলি, আগে থেকে ধোয়া তাই ছোট হবে না; পরিষ্কার, সমান সেলাই।",benefit:"গাঢ় নেভি পেইজলি-প্রিন্ট কুর্তি, পরতে আরামদায়ক।"}},
- {id:40, price:1950, fabric:"Premium georgette · cherry print", length:"45\u2033 long", fit:"Long, straight fit", chart:[["S","36\u2033","43\u2033"],["M","38\u2033","45\u2033"],["L","40\u2033","46\u2033"],["XL","42\u2033","47\u2033"]], quality:"Cherry print with a lace-trimmed placket; lightweight georgette that drapes without clinging.", studio:"assets/premium/dress4-cherry-studio.jpg", fabricImg:"assets/premium/dress4-cherry-fabric.jpg", line:"A long kurti that moves before you do.",bn:{line:"লম্বা কুর্তি, যা তোমার আগেই চলে।",fabric:"প্রিমিয়াম জর্জেট · চেরি প্রিন্ট",length:"45″ লম্বা",fit:"লম্বা, সোজা ফিট",quality:"লেস-কিনারা দেওয়া প্ল্যাকেট সহ চেরি প্রিন্ট; হালকা জর্জেট, গায়ে লেগে থাকে না।",benefit:"গোলাপি ও নেভি চেরি-প্রিন্ট লম্বা কুর্তি।"}},
- {id:28, price:1450, fabric:"Premium cotton · all-over floral print", length:"42\u2033 long", fit:"Relaxed fit", chart:[["S","36\u2033","40\u2033"],["M","38\u2033","42\u2033"],["L","40\u2033","43\u2033"],["XL","42\u2033","44\u2033"]], quality:"Soft, breathable cotton; subtle print that does not fade; cream salwar included.", studio:"assets/premium/dress5-cream-studio.jpg", fabricImg:"assets/premium/dress5-cream-fabric.jpg", line:"Cream that feels like a slow morning — soft and unhurried.",bn:{line:"ক্রিম, যেন ধীর সকালের অনুভূতি — নরম, নির্ভার।",fabric:"প্রিমিয়াম কটন · সারা গায়ে ফুলেল প্রিন্ট",length:"42″ লম্বা",fit:"আরামদায়ক ফিট",quality:"নরম, শ্বাস নেওয়া যায় এমন কটন; হালকা প্রিন্ট, রং ফিকে হয় না; ক্রিম সালোয়ার সহ।",benefit:"ক্রিম সালোয়ার সহ বেইজ প্রিন্টেড কুর্তি সেট।"}}
+ {id:61, price:2450, fabric:"Premium cotton · printed jacket overlay", length:"44\u2033 long", fit:"Relaxed fit", chart:[["S","36\u2033","42\u2033"],["M","38\u2033","44\u2033"],["L","40\u2033","45\u2033"],["XL","42\u2033","46\u2033"]], quality:"Hand-finished mirror-work band; pleated front panel; colour-fast print; trims stitched, not glued.", studio:"assets/premium/dress1-purple-studio.jpg", fabricImg:"assets/premium/dress1-purple-fabric.jpg", comp:"100% premium cotton — kurti with printed jacket overlay", gsm:"140 GSM", feel:"Soft, smooth hand-feel; holds its shape", lining:"Unlined — breathable on its own", care:"Gentle machine wash cold; dry in shade", note:"Premium cotton · 140 GSM", line:"Purple that doesn't whisper — it arrives.",bn:{line:"বেগুনি ফিসফিস করে না — সে এসে হাজির হয়।",fabric:"প্রিমিয়াম কটন · প্রিন্টেড জ্যাকেট ওভারলে",length:"44″ লম্বা",fit:"আরামদায়ক ফিট",quality:"হাতে শেষ করা মিরর-ওয়ার্ক ব্যান্ড; প্লিটেড সামনের প্যানেল; রং ওঠে না এমন প্রিন্ট; ট্রিম সেলাই করা, আঠা দিয়ে লাগানো নয়।",benefit:"প্রিন্টেড জ্যাকেট ওভারলে সহ বেগুনি কুর্তি।",comp:"১০০% প্রিমিয়াম কটন — প্রিন্টেড জ্যাকেট ওভারলে সহ কুর্তি",feel:"নরম, মসৃণ স্পর্শ; আকৃতি ধরে রাখে",lining:"আস্তর নেই — নিজেই শ্বাস নেওয়া যায়",care:"ঠান্ডা পানিতে মৃদু মেশিন ধোয়া; ছায়ায় শুকান",note:"প্রিমিয়াম কটন · 140 GSM"}},
+ {id:54, price:1850, fabric:"Premium cotton · geometric block print", length:"42\u2033 long", fit:"Relaxed fit", chart:[["S","36\u2033","40\u2033"],["M","38\u2033","42\u2033"],["L","40\u2033","43\u2033"],["XL","42\u2033","44\u2033"]], quality:"Crisp block print that stays sharp after washing; black salwar included; reinforced side seams.", studio:"assets/premium/dress2-teal-studio.jpg", fabricImg:"assets/premium/dress2-teal-fabric.jpg", comp:"100% premium cotton", gsm:"120 GSM", feel:"Crisp, cool hand-feel; breathable", lining:"Unlined", care:"Gentle machine wash cold; dry in shade", note:"Premium cotton · 120 GSM", line:"Green like a monsoon afternoon, soft as cotton should be.",bn:{line:"বর্ষার বিকেলের মতো সবুজ, কটন যেমন নরম হওয়া উচিত তেমনই।",fabric:"প্রিমিয়াম কটন · জ্যামিতিক ব্লক প্রিন্ট",length:"42″ লম্বা",fit:"আরামদায়ক ফিট",quality:"ঝকঝকে ব্লক প্রিন্ট, ধোয়ার পরও তীক্ষ্ণ থাকে; কালো সালোয়ার সহ; মজবুত সাইড সেলাই।",benefit:"কালো সালোয়ার সহ টিল-সবুজ প্রিন্টেড কুর্তি।",comp:"১০০% প্রিমিয়াম কটন",feel:"ঝরঝরে, ঠান্ডা স্পর্শ; শ্বাস নেওয়া যায়",lining:"আস্তর নেই",care:"ঠান্ডা পানিতে মৃদু মেশিন ধোয়া; ছায়ায় শুকান",note:"প্রিমিয়াম কটন · 120 GSM"}},
+ {id:3, price:1650, fabric:"Premium cotton · all-over paisley print", length:"42\u2033 long", fit:"Relaxed fit", chart:[["S","36\u2033","40\u2033"],["M","38\u2033","42\u2033"],["L","40\u2033","43\u2033"],["XL","42\u2033","44\u2033"]], quality:"Small all-over paisley, pre-washed so it will not shrink; neat, even stitching throughout.", studio:"assets/premium/dress3-navy-studio.jpg", fabricImg:"assets/premium/dress3-navy-fabric.jpg", comp:"100% premium cotton, pre-washed", gsm:"120 GSM", feel:"Soft, smooth hand-feel; will not shrink", lining:"Unlined", care:"Gentle machine wash cold; dry in shade", note:"Premium cotton · 120 GSM", line:"Midnight navy — quiet, sharp, everywhere.",bn:{line:"মধ্যরাতের নেভি — শান্ত, ধারালো, সব জায়গায়।",fabric:"প্রিমিয়াম কটন · সারা গায়ে পেইজলি প্রিন্ট",length:"42″ লম্বা",fit:"আরামদায়ক ফিট",quality:"ছোট ছোট সারা-গায়ে পেইজলি, আগে থেকে ধোয়া তাই ছোট হবে না; পরিষ্কার, সমান সেলাই।",benefit:"গাঢ় নেভি পেইজলি-প্রিন্ট কুর্তি, পরতে আরামদায়ক।",comp:"১০০% প্রিমিয়াম কটন, আগে থেকে ধোয়া",feel:"নরম, মসৃণ স্পর্শ; ছোট হবে না",lining:"আস্তর নেই",care:"ঠান্ডা পানিতে মৃদু মেশিন ধোয়া; ছায়ায় শুকান",note:"প্রিমিয়াম কটন · 120 GSM"}},
+ {id:40, price:1950, fabric:"Premium georgette · cherry print", length:"45\u2033 long", fit:"Long, straight fit", chart:[["S","36\u2033","43\u2033"],["M","38\u2033","45\u2033"],["L","40\u2033","46\u2033"],["XL","42\u2033","47\u2033"]], quality:"Cherry print with a lace-trimmed placket; lightweight georgette that drapes without clinging.", studio:"assets/premium/dress4-cherry-studio.jpg", fabricImg:"assets/premium/dress4-cherry-fabric.jpg", comp:"100% premium georgette", gsm:"90 GSM", feel:"Light, flowing drape; soft against skin", lining:"Bodice lined with soft cotton voile", care:"Hand wash or gentle machine wash cold; dry in shade", note:"Premium georgette · 90 GSM", line:"A long kurti that moves before you do.",bn:{line:"লম্বা কুর্তি, যা তোমার আগেই চলে।",fabric:"প্রিমিয়াম জর্জেট · চেরি প্রিন্ট",length:"45″ লম্বা",fit:"লম্বা, সোজা ফিট",quality:"লেস-কিনারা দেওয়া প্ল্যাকেট সহ চেরি প্রিন্ট; হালকা জর্জেট, গায়ে লেগে থাকে না।",benefit:"গোলাপি ও নেভি চেরি-প্রিন্ট লম্বা কুর্তি।",comp:"১০০% প্রিমিয়াম জর্জেট",feel:"হালকা, ঝরে পড়া ভাব; ত্বকে নরম",lining:"বুকের অংশে নরম কটন ভয়েলের আস্তর",care:"হাতে ধোয়া বা ঠান্ডা পানিতে মৃদু মেশিন ধোয়া; ছায়ায় শুকান",note:"প্রিমিয়াম জর্জেট · 90 GSM"}},
+ {id:28, price:1450, fabric:"Premium cotton · all-over floral print", length:"42\u2033 long", fit:"Relaxed fit", chart:[["S","36\u2033","40\u2033"],["M","38\u2033","42\u2033"],["L","40\u2033","43\u2033"],["XL","42\u2033","44\u2033"]], quality:"Soft, breathable cotton; subtle print that does not fade; cream salwar included.", studio:"assets/premium/dress5-cream-studio.jpg", fabricImg:"assets/premium/dress5-cream-fabric.jpg", comp:"100% premium cotton", gsm:"110 GSM", feel:"Soft, breathable; gentle on skin", lining:"Unlined", care:"Gentle machine wash cold; dry in shade", note:"Premium cotton · 110 GSM", line:"Cream that feels like a slow morning — soft and unhurried.",bn:{line:"ক্রিম, যেন ধীর সকালের অনুভূতি — নরম, নির্ভার।",fabric:"প্রিমিয়াম কটন · সারা গায়ে ফুলেল প্রিন্ট",length:"42″ লম্বা",fit:"আরামদায়ক ফিট",quality:"নরম, শ্বাস নেওয়া যায় এমন কটন; হালকা প্রিন্ট, রং ফিকে হয় না; ক্রিম সালোয়ার সহ।",benefit:"ক্রিম সালোয়ার সহ বেইজ প্রিন্টেড কুর্তি সেট।",comp:"১০০% প্রিমিয়াম কটন",feel:"নরম, শ্বাস নেওয়া যায়; ত্বকে কোমল",lining:"আস্তর নেই",care:"ঠান্ডা পানিতে মৃদু মেশিন ধোয়া; ছায়ায় শুকান",note:"প্রিমিয়াম কটন · 110 GSM"}}
 ];
 const SIZES=["S","M","L","XL"];
 const SIZE_CHART=[["S","36\u2033","42\u2033"],["M","38\u2033","43\u2033"],["L","40\u2033","44\u2033"],["XL","42\u2033","45\u2033"]];
@@ -702,7 +729,7 @@ heroCap:"<span><b>Purple kurti</b> with patterned jacket</span><span>Real photo 
 heroTrust:"<div><b>Open every day</b><span>10 am – 10 pm</span></div><div><b>Cash on Delivery</b><span>across Bangladesh</span></div><div><b>Easy exchange</b><span>in store · delivery charge on enquiry</span></div>",
 featLabel:"Featured — priced & sized",
 featH2:"Five dresses, in full detail",
-featIntro:"Our five best dresses with a price, sizes, fabric and a close look at the quality. Prices, sizes and specs here are <b>demo samples</b> — the shop confirms the real price and size before delivery. The studio and fabric photos are premium demo photos, to be replaced with the shop's own photos.",
+featIntro:"Our five best dresses with a price, sizes, fabric and a close look at the quality. Prices, sizes and fabric details here are <b>demo samples</b> — the shop confirms the real price and size before delivery. The studio and fabric photos are premium demo photos, to be replaced with the shop's own photos.",
 catH2:"Shop by category",
 catSub:"Four categories, one small shop — every piece photographed on the rail at RAK Tower.",
 catDresses:"Dresses",
@@ -784,7 +811,7 @@ footEnquiry:"Prices on enquiry",
 footCod:"Cash on Delivery",
 footVisit:"Visit",
 footVisitAddr:"Shop-108 &amp; 109 (Ground Floor), RAK Tower,<br>Jashim Uddin Road, Sector-3, Uttara, Dhaka<br><a href=\"tel:01780235990\">01780-235990</a>",
-footFine:"© 2026 Jeju Sky Shop. Shop-108 &amp; 109, RAK Tower, Jashim Uddin Road, Sector-3, Uttara, Dhaka. Demo concept by Obsidian. All 30 products use the shop's real photos. Prices on enquiry — no prices, ratings or reviews are claimed — except the five featured dresses, whose ৳ prices, sizes and fabric specs are demo samples and whose studio and fabric photos are premium demo photos; real prices, sizes and photos to be confirmed with the shop. Cash on Delivery across Bangladesh.",
+footFine:"© 2026 Jeju Sky Shop. Shop-108 &amp; 109, RAK Tower, Jashim Uddin Road, Sector-3, Uttara, Dhaka. Demo concept by Obsidian. All 30 products use the shop's real photos. Prices on enquiry — no prices, ratings or reviews are claimed — except the five featured dresses, whose ৳ prices, sizes and fabric details are demo samples and whose studio and fabric photos are premium demo photos; real prices, sizes and photos to be confirmed with the shop. Cash on Delivery across Bangladesh.",
 stickySub:"Price on enquiry · Cash on Delivery",
 stickyView:"View bag",
 bagH3:"Your bag",
@@ -793,6 +820,7 @@ drawerFootNote:"Price on enquiry — the shop confirms today's price before deli
 menuH3:"Menu",
 menuHome:"Home",
 menuFb:"Facebook",
+menuSearch:"Search",
 shopAllTitle:"Shop all",
 announce:"Prices on enquiry. <span class=\"ann-sep\" aria-hidden=\"true\">·</span> <span>ক্যাশ অন ডেলিভারি সারা দেশে</span>",
 shopSubAll:"All 30 pieces with the shop's real photos — five featured dresses show a demo price; for the rest, ask us for today's price and availability.",
@@ -809,6 +837,13 @@ lengthL:"Length:",
 fitL:"Fit:",
 qualityL:"Why this is quality:",
 fabricCloseup:"Fabric close-up",
+fabricDetailsH:"Fabric details",
+fabricCompL:"Composition",
+fabricWeightL:"Weight",
+fabricFeelL:"Feel",
+fabricLiningL:"Lining",
+fabricCareL:"Care",
+fabricDemoNote:"Demo fabric details — confirm with the shop.",
 sizeL:"Size",
 sizeChart:"Size chart — sample measurements (demo)",
 thSize:"Size",
@@ -817,7 +852,7 @@ thLength:"Length",
 sizeNote:"Sample size guide for the demo — the shop confirms real measurements before delivery.",
 fullDetails:"Full details",
 featGalNote:"Studio + fabric photos are premium demo photos. The third photo is the shop's real photo.",
-featGalNote2:"Studio + fabric photos are premium demo photos. Prices, sizes and specs are demo samples — the shop confirms the real ones before delivery.",
+featGalNote2:"Studio + fabric photos are premium demo photos. Prices, sizes and fabric details are demo samples — the shop confirms the real ones before delivery.",
 featTrust:"<b>Cash on Delivery</b> across Bangladesh · <b>Easy exchange</b> in store · Delivery charge on enquiry",
 sizeSelPre:"Size",
 sizeSelPost:"selected · Cash on Delivery · Easy exchange in store",
@@ -874,7 +909,7 @@ heroCap:"<span><b>প্রিন্টেড জ্যাকেট সহ ব�
 heroTrust:"<div><b>প্রতিদিন খোলা</b><span>সকাল ১০টা – রাত ১০টা</span></div><div><b>ক্যাশ অন ডেলিভারি</b><span>সারা দেশে</span></div><div><b>সহজে বদলি</b><span>দোকানে · ডেলিভারি চার্জ জানতে জিজ্ঞেস করুন</span></div>",
 featLabel:"ফিচার্ড — দাম ও সাইজ সহ",
 featH2:"পাঁচটি ড্রেস, পুরো বিস্তারিত",
-featIntro:"আমাদের সেরা পাঁচটি ড্রেস — দাম, সাইজ, ফ্যাব্রিক ও কোয়ালিটির কাছ থেকে দেখা। এখানকার দাম, সাইজ ও বিবরণ <b>ডেমো নমুনা</b> — ডেলিভারির আগে দোকান আসল দাম ও সাইজ নিশ্চিত করে। স্টুডিও ও ফ্যাব্রিকের ছবি প্রিমিয়াম ডেমো ছবি, দোকানের নিজের ছবি দিয়ে বদলে দেওয়া হবে।",
+featIntro:"আমাদের সেরা পাঁচটি ড্রেস — দাম, সাইজ, ফ্যাব্রিক ও কোয়ালিটির কাছ থেকে দেখা। এখানকার দাম, সাইজ ও ফ্যাব্রিকের বিবরণ <b>ডেমো নমুনা</b> — ডেলিভারির আগে দোকান আসল দাম ও সাইজ নিশ্চিত করে। স্টুডিও ও ফ্যাব্রিকের ছবি প্রিমিয়াম ডেমো ছবি, দোকানের নিজের ছবি দিয়ে বদলে দেওয়া হবে।",
 catH2:"ক্যাটাগরি অনুযায়ী দেখুন",
 catSub:"চারটি ক্যাটাগরি, একটি ছোট দোকান — প্রতিটি পিস রাক টাওয়ারে র‍্যাকে তোলা।",
 catDresses:"ড্রেস",
@@ -965,6 +1000,7 @@ drawerFootNote:"দাম জানতে জিজ্ঞেস করুন —
 menuH3:"মেনু",
 menuHome:"হোম",
 menuFb:"ফেসবুকে",
+menuSearch:"খুঁজুন",
 shopAllTitle:"সব দেখুন",
 announce:"দাম জানতে জিজ্ঞেস করুন <span class=\"ann-sep\" aria-hidden=\"true\">·</span> <span>ক্যাশ অন ডেলিভারি সারা দেশে</span>",
 shopSubAll:"দোকানের আসল ছবি সহ সব ৩০টি পিস — পাঁচটি ফিচার্ড ড্রেসে ডেমো দাম আছে; বাকিগুলোর আজকের দাম জানতে জিজ্ঞেস করুন।",
@@ -981,6 +1017,13 @@ lengthL:"দৈর্ঘ্য:",
 fitL:"ফিট:",
 qualityL:"কেন এটা মানসম্মত:",
 fabricCloseup:"ফ্যাব্রিকের ক্লোজ-আপ",
+fabricDetailsH:"ফ্যাব্রিকের বিবরণ",
+fabricCompL:"উপাদান",
+fabricWeightL:"ওজন",
+fabricFeelL:"স্পর্শ",
+fabricLiningL:"আস্তর",
+fabricCareL:"যত্ন",
+fabricDemoNote:"ডেমো ফ্যাব্রিকের বিবরণ — দোকানের সঙ্গে নিশ্চিত করুন।",
 sizeL:"সাইজ",
 sizeChart:"সাইজ চার্ট — নমুনা মাপ (ডেমো)",
 thSize:"সাইজ",
@@ -989,7 +1032,7 @@ thLength:"দৈর্ঘ্য",
 sizeNote:"ডেমোর জন্য নমুনা সাইজ গাইড — ডেলিভারির আগে দোকান আসল মাপ নিশ্চিত করে।",
 fullDetails:"পুরো বিবরণ",
 featGalNote:"স্টুডিও ও ফ্যাব্রিকের ছবি প্রিমিয়াম ডেমো ছবি। তৃতীয় ছবিটি দোকানের আসল ছবি।",
-featGalNote2:"স্টুডিও ও ফ্যাব্রিকের ছবি প্রিমিয়াম ডেমো ছবি। দাম, সাইজ ও বিবরণ ডেমো নমুনা — ডেলিভারির আগে দোকান আসলগুলো নিশ্চিত করে।",
+featGalNote2:"স্টুডিও ও ফ্যাব্রিকের ছবি প্রিমিয়াম ডেমো ছবি। দাম, সাইজ ও ফ্যাব্রিকের বিবরণ ডেমো নমুনা — ডেলিভারির আগে দোকান আসলগুলো নিশ্চিত করে।",
 featTrust:"<b>ক্যাশ অন ডেলিভারি</b> সারা দেশে · <b>সহজে বদলি</b> দোকানে · ডেলিভারি চার্জ জানতে জিজ্ঞেস করুন",
 sizeSelPre:"সাইজ",
 sizeSelPost:"বেছে নেওয়া হয়েছে · ক্যাশ অন ডেলিভারি · দোকানে সহজে বদলি",
@@ -1223,6 +1266,11 @@ function renderCats(){
 }
 function renderBest(){ $("#bestGrid").innerHTML=BEST.map(id=>cardHTML(byId(id))).join(""); }
 function renderNew(){ $("#newGrid").innerHTML=NEWIDS.map(id=>cardHTML(byId(id))).join(""); }
+function fabricBlockHTML(f, withPhoto){
+  const p=byId(f.id);
+  const rows=[['fabricCompL',F(f,'comp')],['fabricWeightL',F(f,'gsm')],['fabricFeelL',F(f,'feel')],['fabricLiningL',F(f,'lining')],['fabricCareL',F(f,'care')]];
+  return `<div class="fabric-block"><h4>${t('fabricDetailsH')}</h4>${withPhoto?`<figure class="feat-fabric"><img src="${f.fabricImg}" alt="${esc(displayName(p))} — ${t('fabricCloseup')}" loading="lazy"><figcaption>${t('fabricCloseup')} — ${esc(F(f,'fabric'))}</figcaption></figure>`:""}<dl>${rows.map(r=>`<div><dt>${t(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join("")}</dl>${withPhoto?`<p class="fabric-demo">${t('fabricDemoNote')}</p>`:""}</div>`;
+}
 function featCardHTML(f){
   const p=byId(f.id); if(!p) return "";
   const sel=featSize[f.id]||"M";
@@ -1238,10 +1286,11 @@ function featCardHTML(f){
       <h3>${esc(displayName(p))}</h3>
       <p class="feat-line">“${esc(F(f,'line'))}”</p>
       <p class="feat-price">${fmt(f.price)} <span class="demo-tag">${t('demoPrice')}</span></p>
+      <p class="fabric-note">${esc(F(f,'note'))}</p>
       <p class="desc">${esc(F(f,'benefit')||benefitOf(p))}</p>
       <p class="desc"><b>${t('fabricL')}</b> ${esc(F(f,'fabric'))} · <b>${t('lengthL')}</b> ${F(f,'length')} · <b>${t('fitL')}</b> ${F(f,'fit')}</p>
       <p class="desc"><b>${t('qualityL')}</b> ${esc(F(f,'quality'))}</p>
-      <figure class="feat-fabric"><img src="${f.fabricImg}" alt="${esc(displayName(p))} — ${t('fabricCloseup')}" loading="lazy"><figcaption>${t('fabricCloseup')} — ${esc(F(f,'fabric'))}</figcaption></figure>
+      ${fabricBlockHTML(f,true)}
       <div class="size-row"><span style="font-size:13px;font-weight:700">${t('sizeL')}</span>
         ${SIZES.map(s=>`<button class="size-btn${s===sel?" on":""}" data-size="${f.id}:${s}" aria-pressed="${s===sel}">${s}</button>`).join("")}
       </div>
@@ -1316,6 +1365,7 @@ function openProduct(id){
       ${f?`
       <p class="desc"><b>${t('fabricL')}</b> ${esc(F(f,'fabric'))} · <b>${t('lengthL')}</b> ${F(f,'length')} · <b>${t('fitL')}</b> ${F(f,'fit')}</p>
       <p class="desc"><b>${t('qualityL')}</b> ${esc(F(f,'quality'))}</p>
+      ${fabricBlockHTML(f,false)}
       <div class="size-row"><span style="font-size:13px;font-weight:700">${t('sizeL')}</span>
         ${SIZES.map(s=>`<button class="size-btn${s===(featSize[f.id]||"M")?" on":""}" data-size="${f.id}:${s}" aria-pressed="${s===(featSize[f.id]||"M")}">${s}</button>`).join("")}
       </div>
@@ -1502,7 +1552,9 @@ document.addEventListener("click",e=>{
 });
 $("#shopSearch").addEventListener("input",()=>{ if(activeView!=="shop"){ goShop("All"); } else renderGrid(); });
 $("#sortSelect").addEventListener("change",renderGrid);
-$("#headerSearchBtn").addEventListener("click",()=>{ goShop("All"); setTimeout(()=>{ const s=$("#shopSearch"); if(s) s.focus(); },80); });
+const doSearch=()=>{ closeMenu(); goShop("All"); setTimeout(()=>{ const s=$("#shopSearch"); if(s) s.focus(); },80); };
+$("#headerSearchBtn").addEventListener("click",doSearch);
+$("#menuSearchBtn").addEventListener("click",doSearch);
 $("#burger").addEventListener("click",openMenu);
 $("#menuClose").addEventListener("click",closeMenu);
 $("#menuOverlay").addEventListener("click",closeMenu);
