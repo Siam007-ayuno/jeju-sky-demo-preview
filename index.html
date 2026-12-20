@@ -150,12 +150,13 @@ section.block{padding:72px 0 8px;scroll-margin-top:76px}
 .visit{padding:72px 0 8px;scroll-margin-top:76px}
 .visit-grid{display:grid;gap:28px}
 .visit-copy h2{font-size:clamp(28px,4.5vw,40px);margin:14px 0 18px}
+.visit-copy .visit-feel{font-size:17px;line-height:1.6;font-weight:600;margin:0 0 20px}
 .visit-copy address{font-style:normal;color:var(--muted);font-size:15px;line-height:1.7;margin-bottom:16px}
 .visit-copy .row{margin-bottom:10px;font-size:15px}
 .visit-copy .row b{font-weight:700}
 .visit-copy .row a{font-weight:700}
 .bangla{font-size:15px;color:var(--ink);border-top:1px solid var(--line);padding-top:16px;margin-top:20px}
-.visit-img img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center 8%}
+.visit-img img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 0%}
 
 /* Footer — ink, bookends the story band */
 footer{background:var(--ink);color:#fff;margin-top:72px;padding:48px 0 120px}
@@ -340,8 +341,8 @@ section.block.feat{padding-top:44px}
   .prow,.grid{grid-template-columns:repeat(4,1fr);gap:28px 24px}
   .story .wrap{grid-template-columns:1fr 1fr;align-items:center;padding-top:96px;padding-bottom:96px}
   .visit-grid{grid-template-columns:1fr 1fr;gap:64px;align-items:stretch}
-  .visit-img{position:relative;min-height:0}
-  .visit-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 0%}
+  .visit-img{position:relative;min-height:0;display:flex;align-items:center}
+  .visit-img img{position:static;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
   .pd{grid-template-columns:minmax(0,460px) 1fr;gap:56px}
   .co-grid{grid-template-columns:1fr minmax(0,380px);align-items:start}
   .foot-grid{grid-template-columns:2fr 1fr 1fr 1fr}
@@ -448,6 +449,7 @@ section.block.feat{padding-top:44px}
     <div class="visit-copy">
       <span class="label"><span class="sq"></span><span data-i18n="visitLabel">Come say hello</span></span>
       <h2 data-i18n="visitH2">Visit the shop</h2>
+      <p class="visit-feel" data-i18n="visitFeel">Want to feel the real quality? Visit our shop — touch the fabric and see the premiumness up close.</p>
       <address data-i18n-html="visitAddr">Jeju Sky Shop<br>Shop-108 &amp; 109 (Ground Floor), RAK Tower,<br>Jashim Uddin Road, Sector-3, Uttara, Dhaka</address>
       <div class="row" data-i18n-html="visitCall">Call <b><a href="tel:01780235990" style="text-decoration:none">01780-235990</a></b></div>
       <div class="row" data-i18n-html="visitFb">Message us on <b><a href="https://www.facebook.com/jejuskyshop" target="_blank" rel="noopener">Facebook</a></b> for today's price and availability</div>
@@ -456,7 +458,7 @@ section.block.feat{padding-top:44px}
       <p class="bangla" data-i18n="visitLine">Visit the shop and buy in person — or order online, Cash on Delivery.</p>
       <p style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="https://www.facebook.com/jejuskyshop" target="_blank" rel="noopener" data-i18n="visitFbBtn">Message on Facebook</a><a class="btn ghost" href="https://maps.google.com/?q=RAK+Tower,+Jashim+Uddin+Road,+Sector-3,+Uttara,+Dhaka" target="_blank" rel="noopener" data-i18n="visitDirections">Get directions</a></p>
     </div>
-    <div class="visit-img"><img src="assets/real/pdf-02.jpg" alt="Teal printed kurti with black salwar — real photo from Jeju Sky Shop" loading="lazy"></div>
+    <div class="visit-img"><img src="assets/real/shop-storefront.jpg" alt="The Jeju Sky shop storefront at RAK Tower, Uttara — real photo from the shop's Facebook page" loading="lazy"></div>
   </div></div></section>
 </div>
 
@@ -728,6 +730,7 @@ trust4b:"Visit the shop",
 trust4:"RAK Tower, Shop 108 & 109, Sector 3, Uttara.",
 visitLabel:"Come say hello",
 visitH2:"Visit the shop",
+visitFeel:"Want to feel the real quality? Visit our shop — touch the fabric and see the premiumness up close.",
 visitAddr:"Jeju Sky Shop<br>Shop-108 &amp; 109 (Ground Floor), RAK Tower,<br>Jashim Uddin Road, Sector-3, Uttara, Dhaka",
 visitCall:"Call <b><a href=\"tel:01780235990\" style=\"text-decoration:none\">01780-235990</a></b>",
 visitFb:"Message us on <b><a href=\"https://www.facebook.com/jejuskyshop\" target=\"_blank\" rel=\"noopener\">Facebook</a></b> for today's price and availability",
@@ -899,6 +902,7 @@ trust4b:"দোকানে আসুন",
 trust4:"রাক টাওয়ার, দোকান ১০৮ ও ১০৯, সেক্টর ৩, উত্তরা।",
 visitLabel:"এসে হ্যালো বলুন",
 visitH2:"দোকানে আসুন",
+visitFeel:"আসল মানটা হাতে ধরে দেখতে চান? দোকানে আসুন — কাপড় ছুঁয়ে দেখুন, প্রিমিয়াম মানটা নিজে যাচাই করুন।",
 visitAddr:"জেজু স্কাই শপ<br>দোকান-১০৮ ও ১০৯ (নিচতলা), রাক টাওয়ার,<br>জসিম উদ্দিন রোড, সেক্টর-৩, উত্তরা, ঢাকা",
 visitCall:"কল করুন <b><a href=\"tel:01780235990\" style=\"text-decoration:none\">01780-235990</a></b>",
 visitFb:"আজকের দাম ও অ্যাভেইলাবিলিটি জানতে <b><a href=\"https://www.facebook.com/jejuskyshop\" target=\"_blank\" rel=\"noopener\">ফেসবুকে</a></b> মেসেজ করুন",
