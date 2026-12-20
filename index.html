@@ -180,6 +180,7 @@ body.no-sticky .sticky-bar{display:none}
 .qty-sm{display:inline-flex;align-items:center;gap:0;border:1px solid var(--line)}
 .qty-sm button{width:36px;height:36px;border:none;background:none;cursor:pointer;font-size:16px}
 .qty-sm span{min-width:28px;text-align:center;font-weight:700;font-size:13px}
+.ci-remove{display:block;border:none;background:none;cursor:pointer;color:var(--muted);font-size:12px;padding:0;margin-top:8px;text-align:left;text-decoration:underline;text-underline-offset:2px}
 
 /* Slide menu */
 .menu{position:fixed;top:0;left:0;bottom:0;width:min(340px,88vw);background:var(--paper);z-index:70;transform:translateX(-102%);transition:transform .3s ease;border-right:1px solid var(--line)}
@@ -189,9 +190,8 @@ body.no-sticky .sticky-bar{display:none}
 .menu nav a,.menu nav button{display:block;background:none;border:none;text-align:left;font-size:16px;font-weight:600;padding:12px 0;color:var(--ink);text-decoration:none;cursor:pointer;border-bottom:1px solid var(--line)}
 
 /* Toast */
-#toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:var(--ink);color:#fff;font-size:13px;font-weight:600;padding:12px 20px;z-index:80;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;max-width:92vw;text-align:center}
+#toast{position:fixed;left:50%;top:84px;transform:translate(-50%,-12px);background:var(--ink);color:#fff;font-size:13px;font-weight:600;padding:12px 20px;z-index:80;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;max-width:92vw;text-align:center}
 #toast.show{opacity:1;transform:translate(-50%,0)}
-@media(min-width:900px){ #toast{bottom:32px} }
 
 /* Shop toolbar */
 .toolbar{border-top:1px solid var(--line);padding:20px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:20px}
@@ -482,7 +482,7 @@ body.no-sticky .sticky-bar{display:none}
   <p class="fine">© 2026 Jeju Sky Shop. Shop-108 &amp; 109, RAK Tower, Jashim Uddin Road, Sector-3, Uttara, Dhaka. Demo concept by Obsidian. All 30 products use the shop's real photos. Prices on enquiry — no prices, ratings or reviews are claimed. Cash on Delivery across Bangladesh.</p>
 </div></footer>
 
-<!-- Sticky bag bar (mobile only — body padding-bottom keeps it off the content) -->
+<!-- Sticky bag bar (mobile only — shown at page top and briefly after adding to bag) -->
 <div class="sticky-bar" id="stickyBar">
   <div class="sb-info"><b id="stickyLabel">Your bag is empty</b><span>Price on enquiry · Cash on Delivery</span></div>
   <button class="btn" id="stickyView">View bag (<span id="stickyCount">0</span>)</button>
@@ -724,7 +724,8 @@ function cartTotal(){ return Object.values(cart).reduce((a,b)=>a+b,0); }
 function addToBag(id,qty){
   id=+id; qty=qty||1;
   cart[id]=(cart[id]||0)+qty; saveState(); updateCartUI();
-  const pp=byId(id); toast("Added to bag — "+(pp?pp.name:"this piece"));
+  openCart();
+  showStickyBarBriefly();
 }
 function updateCounts(){
   const n=cartTotal();
@@ -746,8 +747,8 @@ function updateCartUI(){
     if(!p) return "";
     return `<div class="cart-item"><img src="${p.local}" alt="${esc(p.name)}" data-open="${p.id}">
       <div class="ci-bd"><b>${esc(p.name)}</b><span>${p.cat} · Price on enquiry</span>
-      <div class="qty-sm"><button data-dec="${id}" aria-label="Decrease">−</button><span>${cart[id]}</span><button data-inc="${id}" aria-label="Increase">+</button>
-      <button data-rem="${id}" style="border:none;background:none;cursor:pointer;color:var(--ink);font-size:12px;margin-left:4px">Remove</button></div></div></div>`;
+      <div class="qty-sm"><button data-dec="${id}" aria-label="Decrease">−</button><span>${cart[id]}</span><button data-inc="${id}" aria-label="Increase">+</button></div>
+      <button class="ci-remove" data-rem="${id}">Remove</button></div></div>`;
   }).join("");
 }
 function openCart(){ $("#cartDrawer").classList.add("open"); $("#cartOverlay").classList.add("open"); updateCartUI(); }
@@ -809,7 +810,7 @@ document.addEventListener("click",e=>{
   const wish=e.target.closest("[data-wish]");
   if(wish){ e.stopPropagation(); toggleWish(wish.dataset.wish); return; }
   const add=e.target.closest("[data-add]");
-  if(add){ e.stopPropagation(); addToBag(add.dataset.add,1); const b=add; b.textContent="Added"; b.classList.add("added"); setTimeout(()=>{ b.textContent="Add to bag"; b.classList.remove("added"); },1500); return; }
+  if(add){ e.stopPropagation(); addToBag(add.dataset.add,1); return; }
   const open=e.target.closest("[data-open]");
   if(open){ closeCart(); openProduct(open.dataset.open); return; }
   const f=e.target.closest("[data-filter]");
@@ -840,15 +841,17 @@ $("#cartClose").addEventListener("click",closeCart);
 $("#cartOverlay").addEventListener("click",closeCart);
 $("#checkoutBtn").addEventListener("click",startCheckout);
 $("#coBack").addEventListener("click",()=>goShop("All"));
-/* Sticky bag bar: slide away while scrolling down so it never covers content passing underneath; returns on scroll up. */
-let lastScrollY=window.scrollY||0;
+/* Sticky bag bar: shown only at the very top of the page and briefly right after an item is added to the bag. In every other scroll state it stays hidden, so it can never cover footer content. */
+let stickyTimer=null;
+function showStickyBarBriefly(){
+  const bar=$("#stickyBar"); if(!bar) return;
+  bar.classList.remove("bar-hidden");
+  clearTimeout(stickyTimer);
+  stickyTimer=setTimeout(()=>{ if((window.scrollY||0)>140) bar.classList.add("bar-hidden"); },3500);
+}
 window.addEventListener("scroll",()=>{
   const y=window.scrollY||0, bar=$("#stickyBar");
-  if(bar){
-    if(y>lastScrollY && y>140) bar.classList.add("bar-hidden");
-    else if(y<lastScrollY) bar.classList.remove("bar-hidden");
-  }
-  lastScrollY=y;
+  if(bar){ if(y<=140) bar.classList.remove("bar-hidden"); else bar.classList.add("bar-hidden"); }
 },{passive:true});
 document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ closeMenu(); closeCart(); }});
 renderCats(); renderBest(); renderNew(); renderUGC(); renderChips(); renderGrid(); updateCartUI();
