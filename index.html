@@ -7,7 +7,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23111111'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='34' font-weight='700' fill='%23FFFFFF' text-anchor='middle'%3EJ%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <meta name="description" content="Jeju Sky Shop — women's dresses, kurtis, shoes, bags and accessories in Uttara, Dhaka. Real photos from the shop. Cash on Delivery across Bangladesh. Prices on enquiry.">
 <style>
 /* ============ Tokens — COS/Arket discipline, Aarong marigold punctuation ============ */
@@ -15,6 +15,7 @@
   --paper:#FFFFFF; --ink:#111111; --muted:#6E6E6E; --line:#E4E4E0; --surface:#F4F4F2;
   --accent:#E8590C;
   --sans:"Archivo",Arial,Helvetica,sans-serif;
+  --bn:"Noto Sans Bengali","Archivo",Arial,Helvetica,sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
@@ -27,6 +28,16 @@ p{margin:0 0 12px}
 button{font-family:var(--sans)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .hidden{display:none!important}
+html[lang="bn"] body,html[lang="bn"] button,html[lang="bn"] input,html[lang="bn"] select,html[lang="bn"] textarea{font-family:var(--bn)}
+html[lang="bn"] .label{letter-spacing:.02em}
+.lang-btn{font-family:var(--bn)}
+.sb-lang{background:none;border:1px solid var(--line);font-size:12px;font-weight:700;padding:10px 12px;cursor:pointer;flex-shrink:0}
+.hero-trust{border-top:1px solid var(--line);margin-top:28px;padding-top:16px;display:grid;gap:8px}
+.hero-trust div{font-size:13px;color:var(--muted)}
+.hero-trust b{color:var(--ink);font-weight:700;margin-right:6px}
+.feat-info{display:flex;flex-direction:column}
+.feat-trust{border-top:1px solid var(--line);margin-top:auto;padding-top:12px;font-size:12.5px;color:var(--muted)}
+.feat-trust b{color:var(--ink)}
 .view{display:none}
 .view.active{display:block}
 .label{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
@@ -264,8 +275,9 @@ body.no-sticky .sticky-bar{display:none}
 .feat{border-top:1px solid var(--line);margin-top:0}
 section.block.feat{padding-top:44px}
 .feat-item{display:grid;gap:24px;padding:44px 0;border-bottom:1px solid var(--line)}
-.feat-gal .main{overflow:hidden;background:var(--surface)}
-.feat-gal .main img{width:100%;height:auto}
+.feat-gal .main{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--surface)}
+.feat-gal .main img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 8%}
+.feat-gal .main[data-gal="real"] img{object-fit:contain}
 .feat-thumbs{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 .feat-thumbs button{width:64px;height:80px;padding:0;border:1px solid var(--line);overflow:hidden;cursor:pointer;background:var(--paper);border-radius:0}
 .feat-thumbs button.on{border-color:var(--ink);border-width:2px}
@@ -293,7 +305,7 @@ section.block.feat{padding-top:44px}
 .cart-note{font-size:12px;color:var(--muted);margin:10px 0 0}
 .pd-gallery .main.tall{aspect-ratio:auto}
 .pd-gallery .main.tall img{height:auto}
-@media(min-width:900px){ .feat-item{grid-template-columns:minmax(0,460px) 1fr;gap:56px} .feat-gal .main{aspect-ratio:3/4;overflow:hidden} .feat-gal .main img{width:100%;height:100%;object-fit:cover;object-position:center 8%} }
+@media(min-width:900px){ .feat-item{grid-template-columns:minmax(0,460px) 1fr;gap:56px} }
 
 /* Desktop */
 @media(min-width:700px){
@@ -306,7 +318,7 @@ section.block.feat{padding-top:44px}
   nav.main{display:flex}
   .burger{display:none}
   .hero{padding:56px 0 0}
-  .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:64px;align-items:center}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:64px;align-items:center}
   .hero-img{order:0}
   .hero-copy h1{font-size:clamp(48px,4.6vw,68px)}
   section.block{padding:96px 0 8px}
@@ -314,8 +326,8 @@ section.block.feat{padding-top:44px}
   .prow,.grid{grid-template-columns:repeat(4,1fr);gap:28px 24px}
   .story .wrap{grid-template-columns:1fr 1fr;align-items:center;padding-top:96px;padding-bottom:96px}
   .visit-grid{grid-template-columns:1fr 1fr;gap:64px;align-items:stretch}
-  .visit-img{display:flex;min-height:0}
-  .visit-img img{aspect-ratio:auto;width:100%;height:100%;object-fit:cover;object-position:center 0%}
+  .visit-img{position:relative;min-height:0}
+  .visit-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 0%}
   .pd{grid-template-columns:minmax(0,460px) 1fr;gap:56px}
   .co-grid{grid-template-columns:1fr minmax(0,380px);align-items:start}
   .foot-grid{grid-template-columns:2fr 1fr 1fr 1fr}
@@ -328,13 +340,14 @@ section.block.feat{padding-top:44px}
 </head>
 <body>
 
-<div class="announce">Cash on Delivery across Bangladesh. Prices on enquiry. <span class="ann-sep" aria-hidden="true">·</span> <span>ক্যাশ অন ডেলিভারি সারা দেশে</span></div>
+<div class="announce">Prices on enquiry. <span class="ann-sep" aria-hidden="true">·</span> <span>ক্যাশ অন ডেলিভারি সারা দেশে</span></div>
 
 <header class="site"><div class="wrap">
   <button class="burger" id="burger" aria-label="Open menu"><span></span><span></span><span></span></button>
   <a class="wordmark" href="#" data-nav="home">Jeju Sky Shop<small>Uttara · Dhaka</small></a>
   <nav class="main" id="catNav"></nav>
   <div class="hdr-icons">
+    <button class="icon-btn lang-btn" data-lang-toggle aria-label="Switch language: বাংলা"><b>বাংলা</b></button>
     <button class="icon-btn" id="headerSearchBtn" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg></button>
     <button class="icon-btn" id="wishOpen" aria-label="Wishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7.5-4.7-9.5-9C1 8.5 3 5 6.5 5c2 0 3.5 1 4.5 2.5l1 1.3 1-1.3C14 6 15.5 5 17.5 5 21 5 23 8.5 21.5 12c-2 4.3-9.5 9-9.5 9z"/></svg><span class="count-badge hidden" id="wishCount">0</span></button>
     <button class="icon-btn" id="cartOpen" aria-label="Shopping bag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg><span class="count-badge" id="cartCount">0</span></button>
@@ -347,51 +360,52 @@ section.block.feat{padding-top:44px}
 <div class="view active" id="view-home">
   <section class="hero"><div class="wrap"><div class="hero-grid">
     <div class="hero-copy">
-      <span class="label"><span class="sq"></span>Women's clothing, Uttara Dhaka</span>
-      <h1>New-season kurtis, dresses &amp; more, in store now</h1>
-      <p class="lede">Thirty pieces, photographed in our shop at RAK Tower — printed kurtis, long dresses, sandals, bags and jewellery. What you see is what you will find on the rail. Prices on enquiry, Cash on Delivery across Bangladesh.</p>
+      <span class="label"><span class="sq"></span><span data-i18n="heroLabel">Women's clothing, Uttara Dhaka</span></span>
+      <h1 data-i18n="heroH1">New-season kurtis, dresses &amp; more, in store now</h1>
+      <p class="lede" data-i18n="heroLede">Thirty pieces, photographed in our shop at RAK Tower — printed kurtis, long dresses, sandals, bags and jewellery. What you see is what you will find on the rail. Prices on enquiry, Cash on Delivery across Bangladesh.</p>
       <div class="hero-cta">
-        <button class="btn" data-nav="shop">Shop all 30 pieces</button>
-        <a class="link-u" href="#" data-nav="visit">Visit the shop</a>
+        <button class="btn" data-nav="shop" data-i18n="heroShopAll">Shop all 30 pieces</button>
+        <a class="link-u" href="#" data-nav="visit" data-i18n="visitShop">Visit the shop</a>
       </div>
       <div class="hero-meta">
-        <div><b>30</b><span>pieces in store</span></div>
-        <div><b>Real</b><span>photos, no stock</span></div>
-        <div><b>COD</b><span>across Bangladesh</span></div>
+        <div><b data-i18n="heroMeta1b">30</b><span data-i18n="heroMeta1">pieces in store</span></div>
+        <div><b data-i18n="heroMeta2b">Real</b><span data-i18n="heroMeta2">photos, no stock</span></div>
+        <div><b data-i18n="heroMeta3b">COD</b><span data-i18n="heroMeta3">across Bangladesh</span></div>
       </div>
+      <div class="hero-trust" data-i18n-html="heroTrust"><div><b>Open every day</b><span>10 am – 10 pm</span></div><div><b>Cash on Delivery</b><span>across Bangladesh</span></div><div><b>Easy exchange</b><span>in store · delivery charge on enquiry</span></div></div>
     </div>
     <div class="hero-img">
       <img src="assets/real/pdf-09.jpg" fetchpriority="high" alt="Purple kurti with patterned jacket — real photo from Jeju Sky Shop">
-      <div class="hero-cap"><span><b>Purple kurti</b> with patterned jacket</span><span>Real photo from the shop</span></div>
+      <div class="hero-cap" data-i18n-html="heroCap"><span><b>Purple kurti</b> with patterned jacket</span><span>Real photo from the shop</span></div>
     </div>
   </div></div></section>
 
   <section class="block feat" id="featured"><div class="wrap">
     <div class="sec-head">
-      <span class="label"><span class="sq"></span>Featured — priced &amp; sized</span>
-      <h2>Five dresses, in full detail</h2>
-      <p>Our five best dresses with a price, sizes, fabric and a close look at the quality. Prices, sizes and specs here are <b>demo samples</b> — the shop confirms the real price and size before delivery. The studio and fabric photos are premium demo photos, to be replaced with the shop's own photos.</p>
+      <span class="label"><span class="sq"></span><span data-i18n="featLabel">Featured — priced &amp; sized</span></span>
+      <h2 data-i18n="featH2">Five dresses, in full detail</h2>
+      <p data-i18n-html="featIntro">Our five best dresses with a price, sizes, fabric and a close look at the quality. Prices, sizes and specs here are <b>demo samples</b> — the shop confirms the real price and size before delivery. The studio and fabric photos are premium demo photos, to be replaced with the shop's own photos.</p>
     </div>
     <div id="featList"></div>
   </div></section>
 
   <section class="block"><div class="wrap">
-    <div class="sec-head"><h2>Shop by category</h2><p>Four categories, one small shop — every piece photographed on the rail at RAK Tower.</p></div>
+    <div class="sec-head"><h2 data-i18n="catH2">Shop by category</h2><p data-i18n="catSub">Four categories, one small shop — every piece photographed on the rail at RAK Tower.</p></div>
     <div class="cat-grid" id="catGrid"></div>
   </div></section>
 
   <section class="block"><div class="wrap">
-    <div class="sec-head"><div class="row"><div><h2>Just arrived</h2><p>The newest pieces on our rails — photographed in the shop, ready to try on in Uttara or order for delivery.</p></div><a class="link-u" href="#" data-nav="shop">Shop all</a></div></div>
+    <div class="sec-head"><div class="row"><div><h2 data-i18n="newH2">Just arrived</h2><p data-i18n="newSub">The newest pieces on our rails — photographed in the shop, ready to try on in Uttara or order for delivery.</p></div><a class="link-u" href="#" data-nav="shop" data-i18n="shopAll">Shop all</a></div></div>
     <div class="prow" id="newGrid"></div>
   </div></section>
 
   <section class="story"><div class="wrap">
     <div>
-      <span class="label"><span class="sq"></span>From the shop</span>
-      <h2>Worn in Uttara</h2>
-      <p>A small shop with a simple idea: clothes you would actually wear. Every piece on this page was photographed in our shop — no studio, no stock photos.</p>
-      <p>Come and try them on at RAK Tower, or order for Cash on Delivery anywhere in Bangladesh. The shop confirms today's price and availability on enquiry.</p>
-      <p style="margin-top:24px"><button class="btn light" data-nav="visit">Visit the shop</button></p>
+      <span class="label"><span class="sq"></span><span data-i18n="storyLabel">From the shop</span></span>
+      <h2 data-i18n="storyH2">Worn in Uttara</h2>
+      <p data-i18n="storyP1">A small shop with a simple idea: clothes you would actually wear. Every piece on this page was photographed in our shop — no studio, no stock photos.</p>
+      <p data-i18n="storyP2">Come and try them on at RAK Tower, or order for Cash on Delivery anywhere in Bangladesh. The shop confirms today's price and availability on enquiry.</p>
+      <p style="margin-top:24px"><button class="btn light" data-nav="visit" data-i18n="visitShop">Visit the shop</button></p>
     </div>
     <div class="story-imgs">
       <img src="assets/real/p4.jpg" alt="Lavender kurti, full look — real photo from Jeju Sky Shop" loading="lazy">
@@ -400,32 +414,33 @@ section.block.feat{padding-top:44px}
   </div></section>
 
   <section class="block"><div class="wrap">
-    <div class="sec-head"><div class="row"><div><h2>Most loved</h2><p>The pieces people ask for by name.</p></div><a class="link-u" href="#" data-nav="shop">Shop all</a></div></div>
+    <div class="sec-head"><div class="row"><div><h2 data-i18n="bestH2">Most loved</h2><p data-i18n="bestSub">The pieces people ask for by name.</p></div><a class="link-u" href="#" data-nav="shop" data-i18n="shopAll">Shop all</a></div></div>
     <div class="prow" id="bestGrid"></div>
   </div></section>
 
   <section class="block"><div class="wrap">
-    <div class="sec-head"><h2>From the shop</h2><p>Every photo on this page was taken in our shop in Uttara — what you see is what you will find on the rail.</p></div>
+    <div class="sec-head"><h2 data-i18n="ugcH2">From the shop</h2><p data-i18n="ugcSub">Every photo on this page was taken in our shop in Uttara — what you see is what you will find on the rail.</p></div>
     <div class="ugc-grid" id="ugcGrid"></div>
   </div></section>
 
   <section class="trust"><div class="wrap">
-    <div><b>Cash on Delivery</b><span>Pay when your order arrives, anywhere in Bangladesh.</span></div>
-    <div><b>Prices on enquiry</b><span>Message us for today's price and availability.</span></div>
-    <div><b>Easy exchange</b><span>Simple, friendly, in store.</span></div>
-    <div><b>Visit the shop</b><span>RAK Tower, Shop 108 &amp; 109, Sector 3, Uttara.</span></div>
+    <div><b data-i18n="trust1b">Cash on Delivery</b><span data-i18n="trust1">Pay when your order arrives, anywhere in Bangladesh.</span></div>
+    <div><b data-i18n="trust2b">Prices on enquiry</b><span data-i18n="trust2">Message us for today's price and availability.</span></div>
+    <div><b data-i18n="trust3b">Easy exchange</b><span data-i18n="trust3">Simple, friendly, in store.</span></div>
+    <div><b data-i18n="trust4b">Visit the shop</b><span data-i18n="trust4">RAK Tower, Shop 108 &amp; 109, Sector 3, Uttara.</span></div>
   </div></section>
 
   <section class="visit" id="visit"><div class="wrap"><div class="visit-grid">
     <div class="visit-copy">
-      <span class="label"><span class="sq"></span>Come say hello</span>
-      <h2>Visit the shop</h2>
-      <address>Jeju Sky Shop<br>Shop-108 &amp; 109 (Ground Floor), RAK Tower,<br>Jashim Uddin Road, Sector-3, Uttara, Dhaka</address>
-      <div class="row">Call <b><a href="tel:01780235990" style="text-decoration:none">01780-235990</a></b></div>
-      <div class="row">Message us on <b><a href="https://www.facebook.com/jejuskyshop" target="_blank" rel="noopener">Facebook</a></b> for today's price and availability</div>
-      <div class="row">Cash on Delivery across Bangladesh</div>
+      <span class="label"><span class="sq"></span><span data-i18n="visitLabel">Come say hello</span></span>
+      <h2 data-i18n="visitH2">Visit the shop</h2>
+      <address data-i18n-html="visitAddr">Jeju Sky Shop<br>Shop-108 &amp; 109 (Ground Floor), RAK Tower,<br>Jashim Uddin Road, Sector-3, Uttara, Dhaka</address>
+      <div class="row" data-i18n-html="visitCall">Call <b><a href="tel:01780235990" style="text-decoration:none">01780-235990</a></b></div>
+      <div class="row" data-i18n-html="visitFb">Message us on <b><a href="https://www.facebook.com/jejuskyshop" target="_blank" rel="noopener">Facebook</a></b> for today's price and availability</div>
+      <div class="row" data-i18n="visitCod">Cash on Delivery across Bangladesh</div>
+      <div class="row"><span data-i18n="visitHoursL">Open every day</span> · <b>10 am – 10 pm</b></div>
       <p class="bangla">দোকানে এসে দেখে কিনুন — অথবা অনলাইনে অর্ডার করুন, ক্যাশ অন ডেলিভারি।</p>
-      <p><a class="btn" href="https://www.facebook.com/jejuskyshop" target="_blank" rel="noopener">Message on Facebook</a></p>
+      <p style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="https://www.facebook.com/jejuskyshop" target="_blank" rel="noopener" data-i18n="visitFbBtn">Message on Facebook</a><a class="btn ghost" href="https://maps.google.com/?q=RAK+Tower,+Jashim+Uddin+Road,+Sector-3,+Uttara,+Dhaka" target="_blank" rel="noopener" data-i18n="visitDirections">Get directions</a></p>
     </div>
     <div class="visit-img"><img src="assets/real/pdf-02.jpg" alt="Teal printed kurti with black salwar — real photo from Jeju Sky Shop" loading="lazy"></div>
   </div></div></section>
@@ -436,12 +451,12 @@ section.block.feat{padding-top:44px}
   <section class="block" style="padding-top:44px"><div class="wrap">
     <div class="sec-head"><span class="label" id="shopCrumb">Shop all</span><h2 id="shopTitle">Shop all</h2><p id="shopSub">All 30 pieces with the shop's real photos — five featured dresses show a demo price; for the rest, ask us for today's price and availability.</p></div>
     <div class="toolbar">
-      <input type="search" id="shopSearch" placeholder="Search dresses, kurtis, shoes, bags" aria-label="Search products">
+      <input type="search" id="shopSearch" placeholder="Search dresses, kurtis, shoes, bags" data-i18n-ph="searchPh" aria-label="Search products">
       <select id="sortSelect" aria-label="Sort products">
-        <option value="featured">Sort: Featured</option>
-        <option value="name-asc">Name: A to Z</option>
-        <option value="name-desc">Name: Z to A</option>
-        <option value="cat">Category</option>
+        <option value="featured" data-i18n="sortFeat">Sort: Featured</option>
+        <option value="name-asc" data-i18n="sortAz">Name: A to Z</option>
+        <option value="name-desc" data-i18n="sortZa">Name: Z to A</option>
+        <option value="cat" data-i18n="sortCat">Category</option>
       </select>
       <div class="chips" id="filterChips"></div>
       <p class="result-count" id="resultCount"></p>
@@ -455,7 +470,7 @@ section.block.feat{padding-top:44px}
   <div class="wrap">
     <p class="crumb"><button id="pdCrumbCat">Dresses</button> / <span id="pdCrumbName"></span></p>
     <div id="pdWrap"></div>
-    <section class="block"><div class="sec-head"><h2>More from the shop</h2></div>
+    <section class="block"><div class="sec-head"><h2 data-i18n="moreH2">More from the shop</h2></div>
     <div class="prow" id="relatedGrid"></div></section>
   </div>
 </div>
@@ -463,7 +478,7 @@ section.block.feat{padding-top:44px}
 <!-- ============ WISHLIST VIEW ============ -->
 <div class="view" id="view-wishlist">
   <section class="block" style="padding-top:44px"><div class="wrap">
-    <div class="sec-head"><div class="row"><div><h2>Wishlist <span id="wishTitleCount"></span></h2></div><a class="link-u" href="#" data-nav="shop">Continue shopping</a></div></div>
+    <div class="sec-head"><div class="row"><div><h2><span data-i18n="wishlistH2">Wishlist</span> <span id="wishTitleCount"></span></h2></div><a class="link-u" href="#" data-nav="shop" data-i18n="continueShopping">Continue shopping</a></div></div>
     <div class="grid" id="wishGrid"></div>
   </div></section>
 </div>
@@ -471,26 +486,26 @@ section.block.feat{padding-top:44px}
 <!-- ============ CHECKOUT VIEW ============ -->
 <div class="view" id="view-checkout">
   <section class="block" style="padding-top:44px"><div class="wrap">
-    <div class="sec-head"><div class="row"><div><h2>Delivery details</h2></div><button class="link-u" id="coBack" style="background:none;border:none;cursor:pointer">Back to shop</button></div></div>
-    <div class="steps"><div class="step on">1 · Your bag</div><div class="step on">2 · Delivery details</div><div class="step">3 · Confirmation</div></div>
-    <div class="demo-note"><b>Demo checkout</b> — no real order is placed and no payment is taken. Fill in the form to see the full flow; your details stay in this browser only.</div>
+    <div class="sec-head"><div class="row"><div><h2 data-i18n="coH2">Delivery details</h2></div><button class="link-u" id="coBack" style="background:none;border:none;cursor:pointer" data-i18n="backToShop">Back to shop</button></div></div>
+    <div class="steps"><div class="step on" data-i18n="step1">1 · Your bag</div><div class="step on" data-i18n="step2">2 · Delivery details</div><div class="step" data-i18n="step3">3 · Confirmation</div></div>
+    <div class="demo-note" data-i18n-html="coDemoNote"><b>Demo checkout</b> — no real order is placed and no payment is taken. Fill in the form to see the full flow; your details stay in this browser only.</div>
     <div class="co-grid">
       <div class="co-card">
         <form id="checkoutForm" novalidate>
-          <h3>Where should we deliver?</h3>
-          <div class="field" id="f-name"><label for="coName">Full name</label><input id="coName" type="text" placeholder="Your name" autocomplete="name"></div>
-          <div class="field" id="f-phone"><label for="coPhone">Phone (11 digits)</label><input id="coPhone" type="tel" placeholder="01XXXXXXXXX" autocomplete="tel"></div>
-          <div class="field" id="f-address"><label for="coAddress">Full address</label><textarea id="coAddress" placeholder="House, road, area, city"></textarea></div>
-          <div class="field" id="f-area"><label for="coArea">Delivery area</label>
-            <select id="coArea"><option value="">Select area</option><option>Inside Dhaka</option><option>Outside Dhaka</option></select></div>
-          <h3 style="margin-top:22px">Payment</h3>
-          <label class="pay-opt"><input type="radio" name="pay" value="Cash on Delivery" checked><span><b>Cash on Delivery</b><span>Pay when your order arrives — no advance needed.</span></span></label>
-          <label class="pay-opt"><input type="radio" name="pay" value="bKash (demo)"><span><b>bKash</b><span>Demo option — the shop shares its number on enquiry.</span></span></label>
-          <label class="pay-opt"><input type="radio" name="pay" value="Nagad (demo)"><span><b>Nagad</b><span>Demo option — the shop shares its number on enquiry.</span></span></label>
-          <button class="btn block" type="submit" style="margin-top:14px">Place order — demo</button>
+          <h3 data-i18n="coWhere">Where should we deliver?</h3>
+          <div class="field" id="f-name"><label for="coName" data-i18n="coName">Full name</label><input id="coName" type="text" placeholder="Your name" data-i18n-ph="coNamePh" autocomplete="name"></div>
+          <div class="field" id="f-phone"><label for="coPhone" data-i18n="coPhone">Phone (11 digits)</label><input id="coPhone" type="tel" placeholder="01XXXXXXXXX" autocomplete="tel"></div>
+          <div class="field" id="f-address"><label for="coAddress" data-i18n="coAddress">Full address</label><textarea id="coAddress" placeholder="House, road, area, city" data-i18n-ph="coAddressPh"></textarea></div>
+          <div class="field" id="f-area"><label for="coArea" data-i18n="coArea">Delivery area</label>
+            <select id="coArea"><option value="" data-i18n="coAreaSel">Select area</option><option data-i18n="coInDhaka">Inside Dhaka</option><option data-i18n="coOutDhaka">Outside Dhaka</option></select></div>
+          <h3 style="margin-top:22px" data-i18n="coPayment">Payment</h3>
+          <label class="pay-opt"><input type="radio" name="pay" value="Cash on Delivery" checked><span><b data-i18n="payCod">Cash on Delivery</b><span data-i18n="payCodSub">Pay when your order arrives — no advance needed.</span></span></label>
+          <label class="pay-opt"><input type="radio" name="pay" value="bKash (demo)"><span><b>bKash</b><span data-i18n="payDemoSub">Demo option — the shop shares its number on enquiry.</span></span></label>
+          <label class="pay-opt"><input type="radio" name="pay" value="Nagad (demo)"><span><b>Nagad</b><span data-i18n="payDemoSub">Demo option — the shop shares its number on enquiry.</span></span></label>
+          <button class="btn block" type="submit" style="margin-top:14px" data-i18n="coPlace">Place order — demo</button>
         </form>
       </div>
-      <div class="co-card"><h3>Order summary</h3><div id="coSummary"></div></div>
+      <div class="co-card"><h3 data-i18n="coSummary">Order summary</h3><div id="coSummary"></div></div>
     </div>
   </div></section>
 </div>
@@ -498,11 +513,11 @@ section.block.feat{padding-top:44px}
 <!-- ============ CONFIRM VIEW ============ -->
 <div class="view" id="view-confirm">
   <section class="block" style="padding-top:44px"><div class="wrap" style="max-width:720px">
-    <div class="sec-head"><h2>Order placed — demo</h2><p>Your demo order number is <b id="orderNo"></b>. This was a demonstration only — no real order was placed and no payment was taken.</p></div>
-    <div class="steps"><div class="step on">1 · Your bag</div><div class="step on">2 · Delivery details</div><div class="step on">3 · Confirmation</div></div>
+    <div class="sec-head"><h2 data-i18n="cfH2">Order placed — demo</h2><p><span data-i18n="cfNo1">Your demo order number is</span> <b id="orderNo"></b>. <span data-i18n="cfNo2">This was a demonstration only — no real order was placed and no payment was taken.</span></p></div>
+    <div class="steps"><div class="step on" data-i18n="step1">1 · Your bag</div><div class="step on" data-i18n="step2">2 · Delivery details</div><div class="step on" data-i18n="step3">3 · Confirmation</div></div>
     <div class="co-card"><div id="confirmSummary"></div>
-      <p style="margin-top:16px;color:var(--muted);font-size:14px">The shop will confirm today's price and availability on enquiry — message us on <a href="https://www.facebook.com/jejuskyshop" target="_blank" rel="noopener" style="color:var(--ink);font-weight:700">Facebook</a> or call <a href="tel:01780235990" style="color:var(--ink);font-weight:700">01780-235990</a>.</p>
-      <button class="btn block" data-nav="shop">Continue shopping</button>
+      <p style="margin-top:16px;color:var(--muted);font-size:14px" data-i18n-html="cfNote">The shop will confirm today's price and availability on enquiry — message us on <a href="https://www.facebook.com/jejuskyshop" target="_blank" rel="noopener" style="color:var(--ink);font-weight:700">Facebook</a> or call <a href="tel:01780235990" style="color:var(--ink);font-weight:700">01780-235990</a>.</p>
+      <button class="btn block" data-nav="shop" data-i18n="continueShopping">Continue shopping</button>
     </div>
   </div></section>
 </div>
@@ -511,56 +526,58 @@ section.block.feat{padding-top:44px}
 
 <footer><div class="wrap">
   <div class="foot-grid">
-    <div><h4>Jeju Sky Shop</h4><p>Women's fashion in Uttara, Dhaka — printed kurtis, dresses, shoes, bags and accessories. Every photo on this site is real, taken in the shop.</p></div>
-    <div><h4>Shop</h4>
-      <a href="#" data-nav="shop">Shop all</a>
-      <a href="#" data-catlink="Dresses">Dresses</a>
-      <a href="#" data-catlink="Shoes">Shoes</a>
-      <a href="#" data-catlink="Bags">Bags</a>
-      <a href="#" data-catlink="Accessories">Accessories</a>
+    <div><h4>Jeju Sky Shop</h4><p data-i18n="footAbout">Women's fashion in Uttara, Dhaka — printed kurtis, dresses, shoes, bags and accessories. Every photo on this site is real, taken in the shop.</p></div>
+    <div><h4 data-i18n="footShop">Shop</h4>
+      <a href="#" data-nav="shop" data-i18n="shopAll">Shop all</a>
+      <a href="#" data-catlink="Dresses" data-i18n="catDresses">Dresses</a>
+      <a href="#" data-catlink="Shoes" data-i18n="catShoes">Shoes</a>
+      <a href="#" data-catlink="Bags" data-i18n="catBags">Bags</a>
+      <a href="#" data-catlink="Accessories" data-i18n="catAcc">Accessories</a>
     </div>
-    <div><h4>Help</h4>
-      <a href="#" data-nav="visit">Visit the shop</a>
-      <a href="https://www.facebook.com/jejuskyshop" target="_blank" rel="noopener">Message on Facebook</a>
-      <a href="#" data-nav="shop">Prices on enquiry</a>
-      <a href="#" data-nav="shop">Cash on Delivery</a>
+    <div><h4 data-i18n="footHelp">Help</h4>
+      <a href="#" data-nav="visit" data-i18n="visitShop">Visit the shop</a>
+      <a href="https://www.facebook.com/jejuskyshop" target="_blank" rel="noopener" data-i18n="visitFbBtn">Message on Facebook</a>
+      <a href="#" data-nav="shop" data-i18n="footEnquiry">Prices on enquiry</a>
+      <a href="#" data-nav="shop" data-i18n="footCod">Cash on Delivery</a>
     </div>
-    <div><h4>Visit</h4><p>Shop-108 &amp; 109 (Ground Floor), RAK Tower,<br>Jashim Uddin Road, Sector-3, Uttara, Dhaka<br><a href="tel:01780235990">01780-235990</a></p></div>
+    <div><h4 data-i18n="footVisit">Visit</h4><p data-i18n-html="footVisitAddr">Shop-108 &amp; 109 (Ground Floor), RAK Tower,<br>Jashim Uddin Road, Sector-3, Uttara, Dhaka<br><a href="tel:01780235990">01780-235990</a></p></div>
   </div>
-  <p class="fine">© 2026 Jeju Sky Shop. Shop-108 &amp; 109, RAK Tower, Jashim Uddin Road, Sector-3, Uttara, Dhaka. Demo concept by Obsidian. All 30 products use the shop's real photos. Prices on enquiry — no prices, ratings or reviews are claimed — except the five featured dresses, whose ৳ prices, sizes and fabric specs are demo samples and whose studio and fabric photos are premium demo photos; real prices, sizes and photos to be confirmed with the shop. Cash on Delivery across Bangladesh.</p>
+  <p class="fine" data-i18n-html="footFine">© 2026 Jeju Sky Shop. Shop-108 &amp; 109, RAK Tower, Jashim Uddin Road, Sector-3, Uttara, Dhaka. Demo concept by Obsidian. All 30 products use the shop's real photos. Prices on enquiry — no prices, ratings or reviews are claimed — except the five featured dresses, whose ৳ prices, sizes and fabric specs are demo samples and whose studio and fabric photos are premium demo photos; real prices, sizes and photos to be confirmed with the shop. Cash on Delivery across Bangladesh.</p>
 </div></footer>
 
 <!-- Sticky bag bar (mobile only — shown at page top and briefly after adding to bag) -->
 <div class="sticky-bar" id="stickyBar">
-  <div class="sb-info"><b id="stickyLabel">Your bag is empty</b><span>Price on enquiry · Cash on Delivery</span></div>
-  <button class="btn" id="stickyView">View bag (<span id="stickyCount">0</span>)</button>
+  <div class="sb-info"><b id="stickyLabel">Your bag is empty</b><span data-i18n="stickySub">Price on enquiry · Cash on Delivery</span></div>
+  <button class="lang-btn sb-lang" data-lang-toggle aria-label="Switch language: বাংলা"><b>বাংলা</b></button>
+  <button class="btn" id="stickyView"><span data-i18n="stickyView">View bag</span> (<span id="stickyCount">0</span>)</button>
 </div>
 
 <!-- Cart drawer -->
 <div class="overlay" id="cartOverlay"></div>
 <aside class="drawer" id="cartDrawer" aria-label="Shopping bag">
-  <div class="drawer-head"><h3>Your bag</h3><button id="cartClose" aria-label="Close bag">✕</button></div>
+  <div class="drawer-head"><h3 data-i18n="bagH3">Your bag</h3><button id="cartClose" aria-label="Close bag">✕</button></div>
   <div class="drawer-body" id="cartItems"></div>
   <div class="drawer-foot">
-    <button class="btn block" id="checkoutBtn">Checkout (<span id="cartFootCount">0</span> <span id="cartFootWord">items</span>)</button>
-    <p>Price on enquiry — the shop confirms today's price before delivery.</p>
+    <button class="btn block" id="checkoutBtn"><span data-i18n="checkoutBtn">Checkout</span> (<span id="cartFootCount">0</span> <span id="cartFootWord">items</span>)</button>
+    <p data-i18n="drawerFootNote">Price on enquiry — the shop confirms today's price before delivery.</p>
   </div>
 </aside>
 
 <!-- Slide menu -->
 <div class="overlay" id="menuOverlay"></div>
 <aside class="menu" id="slideMenu" aria-label="Menu">
-  <div class="menu-head"><h3 style="font-size:20px">Menu</h3><button id="menuClose" aria-label="Close menu">✕</button></div>
+  <div class="menu-head"><h3 style="font-size:20px" data-i18n="menuH3">Menu</h3><button id="menuClose" aria-label="Close menu">✕</button></div>
   <nav>
-    <a href="#" data-nav="home">Home</a>
-    <a href="#" data-nav="shop">Shop all</a>
-    <button data-catlink="Dresses">Dresses</button>
-    <button data-catlink="Shoes">Shoes</button>
-    <button data-catlink="Bags">Bags</button>
-    <button data-catlink="Accessories">Accessories</button>
-    <a href="#" data-nav="wishlist">Wishlist</a>
-    <a href="#" data-nav="visit">Visit the shop</a>
+    <a href="#" data-nav="home" data-i18n="menuHome">Home</a>
+    <a href="#" data-nav="shop" data-i18n="shopAll">Shop all</a>
+    <button data-catlink="Dresses" data-i18n="catDresses">Dresses</button>
+    <button data-catlink="Shoes" data-i18n="catShoes">Shoes</button>
+    <button data-catlink="Bags" data-i18n="catBags">Bags</button>
+    <button data-catlink="Accessories" data-i18n="catAcc">Accessories</button>
+    <a href="#" data-nav="wishlist" data-i18n="wishlistH2">Wishlist</a>
+    <a href="#" data-nav="visit" data-i18n="visitShop">Visit the shop</a>
     <a href="https://www.facebook.com/jejuskyshop" target="_blank" rel="noopener">Facebook</a>
+    <button class="lang-btn menu-lang" data-lang-toggle aria-label="Switch language: বাংলা"><b>বাংলা</b> / English</button>
   </nav>
 </aside>
 
@@ -615,11 +632,11 @@ const UGC=[
 ];
 /* Featured — five dresses, fully detailed. Demo prices/sizes/specs are samples to be confirmed with the shop. */
 const FEATURED=[
- {id:61, price:2450, fabric:"Premium cotton · printed jacket overlay", length:"44\u2033 long", fit:"Relaxed fit", chart:[["S","36\u2033","42\u2033"],["M","38\u2033","44\u2033"],["L","40\u2033","45\u2033"],["XL","42\u2033","46\u2033"]], quality:"Hand-finished mirror-work band; pleated front panel; colour-fast print; trims stitched, not glued.", studio:"assets/premium/dress1-purple-studio.jpg", fabricImg:"assets/premium/dress1-purple-fabric.jpg", line:"Purple that doesn't whisper — it arrives."},
- {id:54, price:1850, fabric:"Premium cotton · geometric block print", length:"42\u2033 long", fit:"Relaxed fit", chart:[["S","36\u2033","40\u2033"],["M","38\u2033","42\u2033"],["L","40\u2033","43\u2033"],["XL","42\u2033","44\u2033"]], quality:"Crisp block print that stays sharp after washing; black salwar included; reinforced side seams.", studio:"assets/premium/dress2-teal-studio.jpg", fabricImg:"assets/premium/dress2-teal-fabric.jpg", line:"Green like a monsoon afternoon, soft as cotton should be."},
- {id:3, price:1650, fabric:"Premium cotton · all-over paisley print", length:"42\u2033 long", fit:"Relaxed fit", chart:[["S","36\u2033","40\u2033"],["M","38\u2033","42\u2033"],["L","40\u2033","43\u2033"],["XL","42\u2033","44\u2033"]], quality:"Small all-over paisley, pre-washed so it will not shrink; neat, even stitching throughout.", studio:"assets/premium/dress3-navy-studio.jpg", fabricImg:"assets/premium/dress3-navy-fabric.jpg", line:"Midnight navy — quiet, sharp, everywhere."},
- {id:40, price:1950, fabric:"Premium georgette · cherry print", length:"45\u2033 long", fit:"Long, straight fit", chart:[["S","36\u2033","43\u2033"],["M","38\u2033","45\u2033"],["L","40\u2033","46\u2033"],["XL","42\u2033","47\u2033"]], quality:"Cherry print with a lace-trimmed placket; lightweight georgette that drapes without clinging.", studio:"assets/premium/dress4-cherry-studio.jpg", fabricImg:"assets/premium/dress4-cherry-fabric.jpg", line:"A long kurti that moves before you do."},
- {id:28, price:1450, fabric:"Premium cotton · all-over floral print", length:"42\u2033 long", fit:"Relaxed fit", chart:[["S","36\u2033","40\u2033"],["M","38\u2033","42\u2033"],["L","40\u2033","43\u2033"],["XL","42\u2033","44\u2033"]], quality:"Soft, breathable cotton; subtle print that does not fade; cream salwar included.", studio:"assets/premium/dress5-cream-studio.jpg", fabricImg:"assets/premium/dress5-cream-fabric.jpg", line:"Cream that feels like a slow morning — soft and unhurried."}
+ {id:61, price:2450, fabric:"Premium cotton · printed jacket overlay", length:"44\u2033 long", fit:"Relaxed fit", chart:[["S","36\u2033","42\u2033"],["M","38\u2033","44\u2033"],["L","40\u2033","45\u2033"],["XL","42\u2033","46\u2033"]], quality:"Hand-finished mirror-work band; pleated front panel; colour-fast print; trims stitched, not glued.", studio:"assets/premium/dress1-purple-studio.jpg", fabricImg:"assets/premium/dress1-purple-fabric.jpg", line:"Purple that doesn't whisper — it arrives.",bn:{line:"বেগুনি ফিসফিস করে না — সে এসে হাজির হয়।",fabric:"প্রিমিয়াম কটন · প্রিন্টেড জ্যাকেট ওভারলে",length:"44″ লম্বা",fit:"আরামদায়ক ফিট",quality:"হাতে শেষ করা মিরর-ওয়ার্ক ব্যান্ড; প্লিটেড সামনের প্যানেল; রং ওঠে না এমন প্রিন্ট; ট্রিম সেলাই করা, আঠা দিয়ে লাগানো নয়।",benefit:"প্রিন্টেড জ্যাকেট ওভারলে সহ বেগুনি কুর্তি।"}},
+ {id:54, price:1850, fabric:"Premium cotton · geometric block print", length:"42\u2033 long", fit:"Relaxed fit", chart:[["S","36\u2033","40\u2033"],["M","38\u2033","42\u2033"],["L","40\u2033","43\u2033"],["XL","42\u2033","44\u2033"]], quality:"Crisp block print that stays sharp after washing; black salwar included; reinforced side seams.", studio:"assets/premium/dress2-teal-studio.jpg", fabricImg:"assets/premium/dress2-teal-fabric.jpg", line:"Green like a monsoon afternoon, soft as cotton should be.",bn:{line:"বর্ষার বিকেলের মতো সবুজ, কটন যেমন নরম হওয়া উচিত তেমনই।",fabric:"প্রিমিয়াম কটন · জ্যামিতিক ব্লক প্রিন্ট",length:"42″ লম্বা",fit:"আরামদায়ক ফিট",quality:"ঝকঝকে ব্লক প্রিন্ট, ধোয়ার পরও তীক্ষ্ণ থাকে; কালো সালোয়ার সহ; মজবুত সাইড সেলাই।",benefit:"কালো সালোয়ার সহ টিল-সবুজ প্রিন্টেড কুর্তি।"}},
+ {id:3, price:1650, fabric:"Premium cotton · all-over paisley print", length:"42\u2033 long", fit:"Relaxed fit", chart:[["S","36\u2033","40\u2033"],["M","38\u2033","42\u2033"],["L","40\u2033","43\u2033"],["XL","42\u2033","44\u2033"]], quality:"Small all-over paisley, pre-washed so it will not shrink; neat, even stitching throughout.", studio:"assets/premium/dress3-navy-studio.jpg", fabricImg:"assets/premium/dress3-navy-fabric.jpg", line:"Midnight navy — quiet, sharp, everywhere.",bn:{line:"মধ্যরাতের নেভি — শান্ত, ধারালো, সব জায়গায়।",fabric:"প্রিমিয়াম কটন · সারা গায়ে পেইজলি প্রিন্ট",length:"42″ লম্বা",fit:"আরামদায়ক ফিট",quality:"ছোট ছোট সারা-গায়ে পেইজলি, আগে থেকে ধোয়া তাই ছোট হবে না; পরিষ্কার, সমান সেলাই।",benefit:"গাঢ় নেভি পেইজলি-প্রিন্ট কুর্তি, পরতে আরামদায়ক।"}},
+ {id:40, price:1950, fabric:"Premium georgette · cherry print", length:"45\u2033 long", fit:"Long, straight fit", chart:[["S","36\u2033","43\u2033"],["M","38\u2033","45\u2033"],["L","40\u2033","46\u2033"],["XL","42\u2033","47\u2033"]], quality:"Cherry print with a lace-trimmed placket; lightweight georgette that drapes without clinging.", studio:"assets/premium/dress4-cherry-studio.jpg", fabricImg:"assets/premium/dress4-cherry-fabric.jpg", line:"A long kurti that moves before you do.",bn:{line:"লম্বা কুর্তি, যা তোমার আগেই চলে।",fabric:"প্রিমিয়াম জর্জেট · চেরি প্রিন্ট",length:"45″ লম্বা",fit:"লম্বা, সোজা ফিট",quality:"লেস-কিনারা দেওয়া প্ল্যাকেট সহ চেরি প্রিন্ট; হালকা জর্জেট, গায়ে লেগে থাকে না।",benefit:"গোলাপি ও নেভি চেরি-প্রিন্ট লম্বা কুর্তি।"}},
+ {id:28, price:1450, fabric:"Premium cotton · all-over floral print", length:"42\u2033 long", fit:"Relaxed fit", chart:[["S","36\u2033","40\u2033"],["M","38\u2033","42\u2033"],["L","40\u2033","43\u2033"],["XL","42\u2033","44\u2033"]], quality:"Soft, breathable cotton; subtle print that does not fade; cream salwar included.", studio:"assets/premium/dress5-cream-studio.jpg", fabricImg:"assets/premium/dress5-cream-fabric.jpg", line:"Cream that feels like a slow morning — soft and unhurried.",bn:{line:"ক্রিম, যেন ধীর সকালের অনুভূতি — নরম, নির্ভার।",fabric:"প্রিমিয়াম কটন · সারা গায়ে ফুলেল প্রিন্ট",length:"42″ লম্বা",fit:"আরামদায়ক ফিট",quality:"নরম, শ্বাস নেওয়া যায় এমন কটন; হালকা প্রিন্ট, রং ফিকে হয় না; ক্রিম সালোয়ার সহ।",benefit:"ক্রিম সালোয়ার সহ বেইজ প্রিন্টেড কুর্তি সেট।"}}
 ];
 const SIZES=["S","M","L","XL"];
 const SIZE_CHART=[["S","36\u2033","42\u2033"],["M","38\u2033","43\u2033"],["L","40\u2033","44\u2033"],["XL","42\u2033","45\u2033"]];
@@ -636,9 +653,415 @@ const GARMENT_GROUPS=[
 const featOf=id=>{ id=+id; const f=FEATURED.find(f=>f.id===id); if(f) return f; const g=GARMENT_GROUPS.find(g=>g.ids.includes(id)); return g?FEATURED.find(f=>f.id===g.feat):undefined; };
 const featKey=id=>{ const f=featOf(id); return f?f.id:null; };
 const fmt=n=>"\u09F3"+Number(n).toLocaleString("en-IN");
+/* ---------- Language: EN | বাংলা ---------- */
+let LANG="en";
+try{ const _ls=localStorage.getItem("jeju_lang_preview"); if(_ls==="bn"||_ls==="en") LANG=_ls; }catch(e){}
+const BN_DIGITS=["০","১","২","৩","৪","৫","৬","৭","৮","৯"];
+const bnNum=n=>String(n).replace(/\d/g,d=>BN_DIGITS[+d]);
+const qn=n=>LANG==="bn"?bnNum(n):String(n);
+const I18N={
+en:{
+heroLabel:"Women's clothing, Uttara Dhaka",
+heroH1:"New-season kurtis, dresses & more, in store now",
+heroLede:"Thirty pieces, photographed in our shop at RAK Tower — printed kurtis, long dresses, sandals, bags and jewellery. What you see is what you will find on the rail. Prices on enquiry, Cash on Delivery across Bangladesh.",
+heroShopAll:"Shop all 30 pieces",
+visitShop:"Visit the shop",
+heroMeta1b:"30",
+heroMeta1:"pieces in store",
+heroMeta2b:"Real",
+heroMeta2:"photos, no stock",
+heroMeta3b:"COD",
+heroMeta3:"across Bangladesh",
+heroCap:"<span><b>Purple kurti</b> with patterned jacket</span><span>Real photo from the shop</span>",
+heroTrust:"<div><b>Open every day</b><span>10 am – 10 pm</span></div><div><b>Cash on Delivery</b><span>across Bangladesh</span></div><div><b>Easy exchange</b><span>in store · delivery charge on enquiry</span></div>",
+featLabel:"Featured — priced & sized",
+featH2:"Five dresses, in full detail",
+featIntro:"Our five best dresses with a price, sizes, fabric and a close look at the quality. Prices, sizes and specs here are <b>demo samples</b> — the shop confirms the real price and size before delivery. The studio and fabric photos are premium demo photos, to be replaced with the shop's own photos.",
+catH2:"Shop by category",
+catSub:"Four categories, one small shop — every piece photographed on the rail at RAK Tower.",
+catDresses:"Dresses",
+catShoes:"Shoes",
+catBags:"Bags",
+catAcc:"Accessories",
+newH2:"Just arrived",
+newSub:"The newest pieces on our rails — photographed in the shop, ready to try on in Uttara or order for delivery.",
+shopAll:"Shop all",
+bestH2:"Most loved",
+bestSub:"The pieces people ask for by name.",
+ugcH2:"From the shop",
+ugcSub:"Every photo on this page was taken in our shop in Uttara — what you see is what you will find on the rail.",
+storyLabel:"From the shop",
+storyH2:"Worn in Uttara",
+storyP1:"A small shop with a simple idea: clothes you would actually wear. Every piece on this page was photographed in our shop — no studio, no stock photos.",
+storyP2:"Come and try them on at RAK Tower, or order for Cash on Delivery anywhere in Bangladesh. The shop confirms today's price and availability on enquiry.",
+trust1b:"Cash on Delivery",
+trust1:"Pay when your order arrives, anywhere in Bangladesh.",
+trust2b:"Prices on enquiry",
+trust2:"Message us for today's price and availability.",
+trust3b:"Easy exchange",
+trust3:"Simple, friendly, in store.",
+trust4b:"Visit the shop",
+trust4:"RAK Tower, Shop 108 & 109, Sector 3, Uttara.",
+visitLabel:"Come say hello",
+visitH2:"Visit the shop",
+visitAddr:"Jeju Sky Shop<br>Shop-108 &amp; 109 (Ground Floor), RAK Tower,<br>Jashim Uddin Road, Sector-3, Uttara, Dhaka",
+visitCall:"Call <b><a href=\"tel:01780235990\" style=\"text-decoration:none\">01780-235990</a></b>",
+visitFb:"Message us on <b><a href=\"https://www.facebook.com/jejuskyshop\" target=\"_blank\" rel=\"noopener\">Facebook</a></b> for today's price and availability",
+visitCod:"Cash on Delivery across Bangladesh",
+visitHoursL:"Open every day",
+visitFbBtn:"Message on Facebook",
+visitDirections:"Get directions",
+searchPh:"Search dresses, kurtis, shoes, bags",
+sortFeat:"Sort: Featured",
+sortAz:"Name: A to Z",
+sortZa:"Name: Z to A",
+sortCat:"Category",
+moreH2:"More from the shop",
+wishlistH2:"Wishlist",
+continueShopping:"Continue shopping",
+coH2:"Delivery details",
+backToShop:"Back to shop",
+step1:"1 · Your bag",
+step2:"2 · Delivery details",
+step3:"3 · Confirmation",
+coDemoNote:"<b>Demo checkout</b> — no real order is placed and no payment is taken. Fill in the form to see the full flow; your details stay in this browser only.",
+coWhere:"Where should we deliver?",
+coName:"Full name",
+coNamePh:"Your name",
+coPhone:"Phone (11 digits)",
+coAddress:"Full address",
+coAddressPh:"House, road, area, city",
+coArea:"Delivery area",
+coAreaSel:"Select area",
+coInDhaka:"Inside Dhaka",
+coOutDhaka:"Outside Dhaka",
+coPayment:"Payment",
+payCod:"Cash on Delivery",
+payCodSub:"Pay when your order arrives — no advance needed.",
+payDemoSub:"Demo option — the shop shares its number on enquiry.",
+coPlace:"Place order — demo",
+coSummary:"Order summary",
+cfH2:"Order placed — demo",
+cfNo1:"Your demo order number is",
+cfNo2:"This was a demonstration only — no real order was placed and no payment was taken.",
+cfNote:"The shop will confirm today's price and availability on enquiry — message us on <a href=\"https://www.facebook.com/jejuskyshop\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ink);font-weight:700\">Facebook</a> or call <a href=\"tel:01780235990\" style=\"color:var(--ink);font-weight:700\">01780-235990</a>.",
+footAbout:"Women's fashion in Uttara, Dhaka — printed kurtis, dresses, shoes, bags and accessories. Every photo on this site is real, taken in the shop.",
+footShop:"Shop",
+footHelp:"Help",
+footEnquiry:"Prices on enquiry",
+footCod:"Cash on Delivery",
+footVisit:"Visit",
+footVisitAddr:"Shop-108 &amp; 109 (Ground Floor), RAK Tower,<br>Jashim Uddin Road, Sector-3, Uttara, Dhaka<br><a href=\"tel:01780235990\">01780-235990</a>",
+footFine:"© 2026 Jeju Sky Shop. Shop-108 &amp; 109, RAK Tower, Jashim Uddin Road, Sector-3, Uttara, Dhaka. Demo concept by Obsidian. All 30 products use the shop's real photos. Prices on enquiry — no prices, ratings or reviews are claimed — except the five featured dresses, whose ৳ prices, sizes and fabric specs are demo samples and whose studio and fabric photos are premium demo photos; real prices, sizes and photos to be confirmed with the shop. Cash on Delivery across Bangladesh.",
+stickySub:"Price on enquiry · Cash on Delivery",
+stickyView:"View bag",
+bagH3:"Your bag",
+checkoutBtn:"Checkout",
+drawerFootNote:"Price on enquiry — the shop confirms today's price before delivery.",
+menuH3:"Menu",
+menuHome:"Home",
+shopAllTitle:"Shop all",
+shopSubAll:"All 30 pieces with the shop's real photos — five featured dresses show a demo price; for the rest, ask us for today's price and availability.",
+shopSubCat:"Shop {cat} — real photos from the shop; featured dresses show a demo price, the rest are on enquiry.",
+allProducts:"All products",
+all:"All",
+featuredTag:"Featured",
+demoPrice:"Demo price",
+priceEnquiry:"Price on enquiry",
+addToBag:"Add to bag",
+saveWishAria:"Save to wishlist",
+fabricL:"Fabric:",
+lengthL:"Length:",
+fitL:"Fit:",
+qualityL:"Why this is quality:",
+fabricCloseup:"Fabric close-up",
+sizeL:"Size",
+sizeChart:"Size chart — sample measurements (demo)",
+thSize:"Size",
+thBust:"Bust",
+thLength:"Length",
+sizeNote:"Sample size guide for the demo — the shop confirms real measurements before delivery.",
+fullDetails:"Full details",
+featGalNote:"Studio + fabric photos are premium demo photos. The third photo is the shop's real photo.",
+featGalNote2:"Studio + fabric photos are premium demo photos. Prices, sizes and specs are demo samples — the shop confirms the real ones before delivery.",
+featTrust:"<b>Cash on Delivery</b> across Bangladesh · <b>Easy exchange</b> in store · Delivery charge on enquiry",
+sizeSelPre:"Size",
+sizeSelPost:"selected · Cash on Delivery · Easy exchange in store",
+askPrice:"· ask us for today's price",
+realPhoto:"Real photo from the shop",
+availFeat:"Available at Jeju Sky Shop, Uttara — or order for Cash on Delivery across Bangladesh. The shop confirms the real price and availability before delivery.",
+avail:"Available at Jeju Sky Shop, Uttara — or order for Cash on Delivery across Bangladesh. The shop confirms price and availability on enquiry.",
+qty:"Quantity",
+qtyShort:"Qty",
+saveWish:"Save to wishlist",
+savedWish:"Saved in wishlist",
+buyNow:"Buy now",
+metaReal:"<b>Real photo from the shop</b> — what you see is what you'll find in store",
+metaCod:"<b>Cash on Delivery</b> across Bangladesh",
+metaExchange:"<b>Easy exchange</b> in store",
+metaDelivery:"Delivery charge: <b>on enquiry</b> — confirmed by the shop before delivery",
+removedWish:"Removed from wishlist",
+savedWishT:"Saved to wishlist",
+bagEmptyAdd:"Your bag is empty — add a piece first",
+checkFields:"Please check the highlighted fields",
+bagEmpty:"Your bag is empty",
+bagEmptyP:"Your bag is empty.",
+cartEmpty:"Your bag is empty.<br>Add a few favourites — prices are shared on enquiry.",
+featSubtotal:"Featured subtotal",
+cartNoteEnquiry:"Plus items on enquiry — the shop confirms those prices before delivery.",
+remove:"Remove",
+sumItems:"Items",
+sumFeatSubtotal:"Featured items subtotal",
+sumDelivery:"Delivery charge",
+onEnquiry:"On enquiry",
+sumTotal:"Total",
+sumTotalEnquiry:"Total on enquiry",
+plusEnquiry:"+ enquiry items",
+cfDeliverTo:"Deliver to",
+cfPhone:"Phone",
+cfPayment:"Payment",
+noMatch:"No pieces match — try another word or category.",
+wishEmpty:"Your wishlist is empty.<br>Tap the heart on any piece to save it here."
+},
+bn:{
+heroLabel:"উত্তরার মহিলাদের পোশাক, ঢাকা",
+heroH1:"নতুন সিজনের কুর্তি, ড্রেস ও আরও অনেক কিছু — এখন দোকানে",
+heroLede:"রাক টাওয়ারে আমাদের দোকানে তোলা ত্রিশটি পোশাকের ছবি — প্রিন্টেড কুর্তি, লম্বা ড্রেস, স্যান্ডেল, ব্যাগ ও জুয়েলারি। যা দেখছেন, র‍্যাকে তাই পাবেন। দাম জানতে জিজ্ঞেস করুন, সারা দেশে ক্যাশ অন ডেলিভারি।",
+heroShopAll:"৩০টি পিস সব দেখুন",
+visitShop:"দোকানে আসুন",
+heroMeta1b:"৩০",
+heroMeta1:"দোকানে পিস",
+heroMeta2b:"আসল",
+heroMeta2:"ছবি, স্টক ফটো নয়",
+heroMeta3b:"সারা দেশে",
+heroMeta3:"ক্যাশ অন ডেলিভারি",
+heroCap:"<span><b>প্রিন্টেড জ্যাকেট সহ বেগুনি কুর্তি</b></span><span>দোকানের আসল ছবি</span>",
+heroTrust:"<div><b>প্রতিদিন খোলা</b><span>সকাল ১০টা – রাত ১০টা</span></div><div><b>ক্যাশ অন ডেলিভারি</b><span>সারা দেশে</span></div><div><b>সহজে বদলি</b><span>দোকানে · ডেলিভারি চার্জ জানতে জিজ্ঞেস করুন</span></div>",
+featLabel:"ফিচার্ড — দাম ও সাইজ সহ",
+featH2:"পাঁচটি ড্রেস, পুরো বিস্তারিত",
+featIntro:"আমাদের সেরা পাঁচটি ড্রেস — দাম, সাইজ, ফ্যাব্রিক ও কোয়ালিটির কাছ থেকে দেখা। এখানকার দাম, সাইজ ও বিবরণ <b>ডেমো নমুনা</b> — ডেলিভারির আগে দোকান আসল দাম ও সাইজ নিশ্চিত করে। স্টুডিও ও ফ্যাব্রিকের ছবি প্রিমিয়াম ডেমো ছবি, দোকানের নিজের ছবি দিয়ে বদলে দেওয়া হবে।",
+catH2:"ক্যাটাগরি অনুযায়ী দেখুন",
+catSub:"চারটি ক্যাটাগরি, একটি ছোট দোকান — প্রতিটি পিস রাক টাওয়ারে র‍্যাকে তোলা।",
+catDresses:"ড্রেস",
+catShoes:"জুতা",
+catBags:"ব্যাগ",
+catAcc:"অ্যাকসেসরিজ",
+newH2:"সদ্য এসেছে",
+newSub:"আমাদের র‍্যাকে নতুন পিস — দোকানে তোলা ছবি, উত্তরায় এসে পরে দেখুন বা ডেলিভারির জন্য অর্ডার করুন।",
+shopAll:"সব দেখুন",
+bestH2:"সবচেয়ে প্রিয়",
+bestSub:"যেসব পিসের নাম ধরে মানুষ খোঁজে।",
+ugcH2:"দোকান থেকে",
+ugcSub:"এই পাতার প্রতিটি ছবি উত্তরায় আমাদের দোকানেই তোলা — যা দেখছেন, র‍্যাকে তাই পাবেন।",
+storyLabel:"দোকান থেকে",
+storyH2:"উত্তরায় পরা",
+storyP1:"একটি ছোট দোকান, একটি সহজ ভাবনা: এমন পোশাক যা আপনি আসলেই পরবেন। এই পাতার প্রতিটি পিস আমাদের দোকানেই তোলা — কোনো স্টুডিও নয়, কোনো স্টক ছবি নয়।",
+storyP2:"রাক টাওয়ারে এসে পরে দেখুন, বা সারা দেশে ক্যাশ অন ডেলিভারিতে অর্ডার করুন। আজকের দাম ও অ্যাভেইলাবিলিটি জিজ্ঞেস করলেই দোকান জানিয়ে দেবে।",
+trust1b:"ক্যাশ অন ডেলিভারি",
+trust1:"অর্ডার পৌঁছালে টাকা দিন, সারা দেশে।",
+trust2b:"দাম জানতে জিজ্ঞেস করুন",
+trust2:"আজকের দাম ও অ্যাভেইলাবিলিটি জানতে মেসেজ করুন।",
+trust3b:"সহজ বদলি",
+trust3:"সহজ, বন্ধুসুলভ, দোকানে।",
+trust4b:"দোকানে আসুন",
+trust4:"রাক টাওয়ার, দোকান ১০৮ ও ১০৯, সেক্টর ৩, উত্তরা।",
+visitLabel:"এসে হ্যালো বলুন",
+visitH2:"দোকানে আসুন",
+visitAddr:"জেজু স্কাই শপ<br>দোকান-১০৮ ও ১০৯ (নিচতলা), রাক টাওয়ার,<br>জসিম উদ্দিন রোড, সেক্টর-৩, উত্তরা, ঢাকা",
+visitCall:"কল করুন <b><a href=\"tel:01780235990\" style=\"text-decoration:none\">01780-235990</a></b>",
+visitFb:"আজকের দাম ও অ্যাভেইলাবিলিটি জানতে <b><a href=\"https://www.facebook.com/jejuskyshop\" target=\"_blank\" rel=\"noopener\">ফেসবুকে</a></b> মেসেজ করুন",
+visitCod:"সারা দেশে ক্যাশ অন ডেলিভারি",
+visitHoursL:"প্রতিদিন খোলা",
+visitFbBtn:"ফেসবুকে মেসেজ করুন",
+visitDirections:"রাস্তা দেখুন",
+searchPh:"ড্রেস, কুর্তি, জুতা, ব্যাগ খুঁজুন",
+sortFeat:"সাজান: ফিচার্ড",
+sortAz:"নাম: অ থেকে হ",
+sortZa:"নাম: হ থেকে অ",
+sortCat:"ক্যাটাগরি",
+moreH2:"দোকানের আরও পিস",
+wishlistH2:"উইশলিস্ট",
+continueShopping:"কেনাকাটা চালিয়ে যান",
+coH2:"ডেলিভারি তথ্য",
+backToShop:"দোকানে ফিরুন",
+step1:"১ · আপনার ব্যাগ",
+step2:"২ · ডেলিভারি তথ্য",
+step3:"৩ · নিশ্চিতকরণ",
+coDemoNote:"<b>ডেমো চেকআউট</b> — কোনো আসল অর্ডার হয় না, কোনো টাকা নেওয়া হয় না। পুরো প্রক্রিয়া দেখতে ফর্মটি পূরণ করুন; আপনার তথ্য শুধু এই ব্রাউজারেই থাকে।",
+coWhere:"কোথায় ডেলিভারি দেব?",
+coName:"পুরো নাম",
+coNamePh:"আপনার নাম",
+coPhone:"ফোন (১১ সংখ্যা)",
+coAddress:"পুরো ঠিকানা",
+coAddressPh:"বাড়ি, রোড, এলাকা, শহর",
+coArea:"ডেলিভারি এলাকা",
+coAreaSel:"এলাকা বেছে নিন",
+coInDhaka:"ঢাকার ভিতরে",
+coOutDhaka:"ঢাকার বাইরে",
+coPayment:"পেমেন্ট",
+payCod:"ক্যাশ অন ডেলিভারি",
+payCodSub:"অর্ডার পৌঁছালে টাকা দিন — অগ্রিম লাগে না।",
+payDemoSub:"ডেমো অপশন — দোকান জিজ্ঞেস করলে নম্বর জানিয়ে দেবে।",
+coPlace:"অর্ডার করুন — ডেমো",
+coSummary:"অর্ডারের সারাংশ",
+cfH2:"অর্ডার হয়েছে — ডেমো",
+cfNo1:"আপনার ডেমো অর্ডার নম্বর",
+cfNo2:"এটি শুধু একটি ডেমো ছিল — কোনো আসল অর্ডার হয়নি, কোনো টাকা নেওয়া হয়নি।",
+cfNote:"আজকের দাম ও অ্যাভেইলাবিলিটি জিজ্ঞেস করলেই দোকান নিশ্চিত করে দেবে — <a href=\"https://www.facebook.com/jejuskyshop\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ink);font-weight:700\">ফেসবুকে</a> মেসেজ করুন বা কল করুন <a href=\"tel:01780235990\" style=\"color:var(--ink);font-weight:700\">01780-235990</a>।",
+footAbout:"উত্তরা, ঢাকার মহিলাদের ফ্যাশন — প্রিন্টেড কুর্তি, ড্রেস, জুতা, ব্যাগ ও অ্যাকসেসরিজ। এই সাইটের প্রতিটি ছবি আসল, দোকানে তোলা।",
+footShop:"দোকান",
+footHelp:"সাহায্য",
+footEnquiry:"দাম জানতে জিজ্ঞেস করুন",
+footCod:"ক্যাশ অন ডেলিভারি",
+footVisit:"ঠিকানা",
+footVisitAddr:"দোকান-১০৮ ও ১০৯ (নিচতলা), রাক টাওয়ার,<br>জসিম উদ্দিন রোড, সেক্টর-৩, উত্তরা, ঢাকা<br><a href=\"tel:01780235990\">01780-235990</a>",
+footFine:"© ২০২৬ জেজু স্কাই শপ। দোকান-১০৮ ও ১০৯, রাক টাওয়ার, জসিম উদ্দিন রোড, সেক্টর-৩, উত্তরা, ঢাকা। অবসিডিয়ানের ডেমো ধারণা। সব ৩০টি পণ্যে দোকানের আসল ছবি। দাম জানতে জিজ্ঞেস করুন — কোনো দাম, রেটিং বা রিভিউ দাবি করা হয় না — পাঁচটি ফিচার্ড ড্রেস ছাড়া, যেগুলোর ৳ দাম, সাইজ ও ফ্যাব্রিকের বিবরণ ডেমো নমুনা এবং স্টুডিও ও ফ্যাব্রিকের ছবি প্রিমিয়াম ডেমো ছবি; আসল দাম, সাইজ ও ছবি দোকানের সঙ্গে নিশ্চিত করতে হবে। সারা দেশে ক্যাশ অন ডেলিভারি।",
+stickySub:"দাম জানতে জিজ্ঞেস করুন · ক্যাশ অন ডেলিভারি",
+stickyView:"ব্যাগ দেখুন",
+bagH3:"আপনার ব্যাগ",
+checkoutBtn:"চেকআউট",
+drawerFootNote:"দাম জানতে জিজ্ঞেস করুন — ডেলিভারির আগে দোকান আজকের দাম নিশ্চিত করে।",
+menuH3:"মেনু",
+menuHome:"হোম",
+shopAllTitle:"সব দেখুন",
+shopSubAll:"দোকানের আসল ছবি সহ সব ৩০টি পিস — পাঁচটি ফিচার্ড ড্রেসে ডেমো দাম আছে; বাকিগুলোর আজকের দাম জানতে জিজ্ঞেস করুন।",
+shopSubCat:"{cat} দেখুন — দোকানের আসল ছবি; ফিচার্ড ড্রেসে ডেমো দাম আছে, বাকিগুলো জানতে জিজ্ঞেস করুন।",
+allProducts:"সব পণ্য",
+all:"সব",
+featuredTag:"ফিচার্ড",
+demoPrice:"ডেমো দাম",
+priceEnquiry:"দাম জানতে জিজ্ঞেস করুন",
+addToBag:"ব্যাগে যোগ করুন",
+saveWishAria:"উইশলিস্টে রাখুন",
+fabricL:"ফ্যাব্রিক:",
+lengthL:"দৈর্ঘ্য:",
+fitL:"ফিট:",
+qualityL:"কেন এটা মানসম্মত:",
+fabricCloseup:"ফ্যাব্রিকের ক্লোজ-আপ",
+sizeL:"সাইজ",
+sizeChart:"সাইজ চার্ট — নমুনা মাপ (ডেমো)",
+thSize:"সাইজ",
+thBust:"বুক",
+thLength:"দৈর্ঘ্য",
+sizeNote:"ডেমোর জন্য নমুনা সাইজ গাইড — ডেলিভারির আগে দোকান আসল মাপ নিশ্চিত করে।",
+fullDetails:"পুরো বিবরণ",
+featGalNote:"স্টুডিও ও ফ্যাব্রিকের ছবি প্রিমিয়াম ডেমো ছবি। তৃতীয় ছবিটি দোকানের আসল ছবি।",
+featGalNote2:"স্টুডিও ও ফ্যাব্রিকের ছবি প্রিমিয়াম ডেমো ছবি। দাম, সাইজ ও বিবরণ ডেমো নমুনা — ডেলিভারির আগে দোকান আসলগুলো নিশ্চিত করে।",
+featTrust:"<b>ক্যাশ অন ডেলিভারি</b> সারা দেশে · <b>সহজে বদলি</b> দোকানে · ডেলিভারি চার্জ জানতে জিজ্ঞেস করুন",
+sizeSelPre:"সাইজ",
+sizeSelPost:"বেছে নেওয়া হয়েছে · ক্যাশ অন ডেলিভারি · দোকানে সহজে বদলি",
+askPrice:"· আজকের দাম জানতে বলুন",
+realPhoto:"দোকানের আসল ছবি",
+availFeat:"জেজু স্কাই শপ, উত্তরায় পাওয়া যাবে — অথবা সারা দেশে ক্যাশ অন ডেলিভারিতে অর্ডার করুন। ডেলিভারির আগে দোকান আসল দাম ও অ্যাভেইলাবিলিটি নিশ্চিত করে।",
+avail:"জেজু স্কাই শপ, উত্তরায় পাওয়া যাবে — অথবা সারা দেশে ক্যাশ অন ডেলিভারিতে অর্ডার করুন। দাম ও অ্যাভেইলাবিলিটি জানতে জিজ্ঞেস করুন।",
+qty:"পরিমাণ",
+qtyShort:"পরিমাণ",
+saveWish:"উইশলিস্টে রাখুন",
+savedWish:"উইশলিস্টে আছে",
+buyNow:"এখনই কিনুন",
+metaReal:"<b>দোকানের আসল ছবি</b> — যা দেখছেন, দোকানে তাই পাবেন",
+metaCod:"<b>ক্যাশ অন ডেলিভারি</b> সারা দেশে",
+metaExchange:"<b>সহজে বদলি</b> দোকানে",
+metaDelivery:"ডেলিভারি চার্জ: <b>জানতে জিজ্ঞেস করুন</b> — ডেলিভারির আগে দোকান জানিয়ে দেবে",
+removedWish:"উইশলিস্ট থেকে সরানো হয়েছে",
+savedWishT:"উইশলিস্টে রাখা হয়েছে",
+bagEmptyAdd:"আপনার ব্যাগ খালি — আগে একটি পিস যোগ করুন",
+checkFields:"হাইলাইট করা ঘরগুলো দেখে নিন",
+bagEmpty:"আপনার ব্যাগ খালি",
+bagEmptyP:"আপনার ব্যাগ খালি।",
+cartEmpty:"আপনার ব্যাগ খালি।<br>কয়েকটি পছন্দের পিস যোগ করুন — দাম জানতে জিজ্ঞেস করুন।",
+featSubtotal:"ফিচার্ড সাবটোটাল",
+cartNoteEnquiry:"আরও আছে জানতে জিজ্ঞেস করার পিস — দোকান ডেলিভারির আগে সেসব দাম নিশ্চিত করে।",
+remove:"সরান",
+sumItems:"পিস",
+sumFeatSubtotal:"ফিচার্ড পিসের সাবটোটাল",
+sumDelivery:"ডেলিভারি চার্জ",
+onEnquiry:"জানতে জিজ্ঞেস করুন",
+sumTotal:"মোট",
+sumTotalEnquiry:"মোট দাম জানতে জিজ্ঞেস করুন",
+plusEnquiry:"+ জানতে জিজ্ঞেস করার পিস",
+cfDeliverTo:"ডেলিভারি ঠিকানা",
+cfPhone:"ফোন",
+cfPayment:"পেমেন্ট",
+noMatch:"কোনো পিস মিলল না — অন্য শব্দ বা ক্যাটাগরি চেষ্টা করুন।",
+wishEmpty:"আপনার উইশলিস্ট খালি।<br>কোনো পিসের হার্টে ট্যাপ করলে এখানে জমা হবে।"
+}
+};
+const t=k=>(I18N[LANG]&&I18N[LANG][k]!==undefined)?I18N[LANG][k]:(I18N.en[k]!==undefined?I18N.en[k]:k);
+const CAT_BN={Dresses:"ড্রেস",Shoes:"জুতা",Bags:"ব্যাগ",Accessories:"অ্যাকসেসরিজ"};
+const displayCat=c=>LANG==="bn"?(CAT_BN[c]||c):c;
+const NAME_BN=[
+["With Black Salwar","কালো সালোয়ার সহ"],
+["With Patterned Jacket","প্রিন্টেড জ্যাকেট সহ"],
+["With Palazzo","পালাজ্জো সহ"],
+["Dark Navy","গাঢ় নেভি"],
+["Printed Kurti","প্রিন্টেড কুর্তি"],
+["Long Kurti","লম্বা কুর্তি"],
+["Cherry-Print","চেরি-প্রিন্ট"],
+["Black Floral","কালো ফুলেল"],
+["Colourful Striped Bow","রঙিন ডোরাকাটা বো"],
+["Chrisbella Red Handbag Set","ক্রিসবেলা লাল হ্যান্ডব্যাগ সেট"],
+["Crystal Charm Bracelet","ক্রিস্টাল চার্ম ব্রেসলেট"],
+["Lavender Kurti","ল্যাভেন্ডার কুর্তি"],
+["Cream/Peach","ক্রিম/পিচ"],
+["Full Look","ফুল লুক"],
+["Close-Up","ক্লোজ-আপ"],
+["Garden Look","গার্ডেন লুক"],
+["Sleeve Detail","হাতার ডিটেইল"],
+["Neckline Detail","গলার ডিটেইল"],
+["Side View","সাইড ভিউ"],
+["Detail","ডিটেইল"],
+["Green","সবুজ"],
+["Purple","বেগুনি"],
+["Teal","টিল"],
+["Navy","নেভি"],
+["Pink","গোলাপি"],
+["Cream","ক্রিম"],
+["Peach","পিচ"],
+["Lavender","ল্যাভেন্ডার"],
+["Black","কালো"],
+["Paisley","পেইজলি"],
+["Floral","ফুলেল"],
+["Cherry","চেরি"],
+["Red","লাল"],
+["Kurti","কুর্তি"],
+["Sandals","স্যান্ডেল"],
+["Bracelet","ব্রেসলেট"],
+["Jacket","জ্যাকেট"],
+["Salwar","সালোয়ার"],
+["Palazzo","পালাজ্জো"],
+["Handbag Set","হ্যান্ডব্যাগ সেট"],
+[" & "," ও "],
+["Printed kurti","প্রিন্টেড কুর্তি"],
+["Black floral kurti","কালো ফুলেল কুর্তি"],
+["Teal kurti with black salwar","কালো সালোয়ার সহ টিল কুর্তি"],
+["Cream kurti, full look","ক্রিম কুর্তি, ফুল লুক"],
+["Cherry-print kurti, full look","চেরি-প্রিন্ট কুর্তি, ফুল লুক"],
+["green","সবুজ"],
+["cream","ক্রিম"],
+["full look","ফুল লুক"]
+];
+function bnName(name){ let s=name; for(let i=0;i<NAME_BN.length;i++){ const a=NAME_BN[i][0],b=NAME_BN[i][1]; if(s.indexOf(a)>=0) s=s.split(a).join(b); } return s; }
+const displayName=p=>LANG==="bn"?bnName(p.name):p.name;
+const displayCap=c=>LANG==="bn"?bnName(c):c;
+const F=(f,key)=>LANG==="bn"&&f.bn&&f.bn[key]!==undefined?f.bn[key]:f[key];
+function applyLang(){
+  document.documentElement.lang=LANG;
+  document.querySelectorAll("[data-i18n]").forEach(el=>{ el.textContent=t(el.getAttribute("data-i18n")); });
+  document.querySelectorAll("[data-i18n-html]").forEach(el=>{ el.innerHTML=t(el.getAttribute("data-i18n-html")); });
+  document.querySelectorAll("[data-i18n-ph]").forEach(el=>{ el.placeholder=t(el.getAttribute("data-i18n-ph")); });
+  document.querySelectorAll("[data-lang-toggle]:not(.menu-lang)").forEach(b=>{ b.innerHTML=LANG==="bn"?"EN":"<b>বাংলা</b>"; b.setAttribute("aria-label",LANG==="bn"?"Switch language: English":"Switch language: বাংলা"); });
+  renderCats(); renderFeatured(); renderBest(); renderNew(); renderUGC(); renderChips(); renderGrid(); updateCartUI();
+  if(activeView==="product"&&currentProduct) openProduct(currentProduct.id);
+  else if(activeView==="wishlist") renderWishlist();
+  else if(activeView==="checkout") renderCheckoutSummary();
+  try{ localStorage.setItem("jeju_lang_preview",LANG); }catch(e){}
+}
+function setLang(l){ if(l!==LANG){ LANG=l; applyLang(); } }
+
 function sizeTableHTML(chart){
   const c=chart||SIZE_CHART;
-  return `<table><tr><th>Size</th><th>Bust</th><th>Length</th></tr>${c.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</table><p style="margin-top:8px">Sample size guide for the demo — the shop confirms real measurements before delivery.</p>`;
+  return `<table><tr><th>${t('thSize')}</th><th>${t('thBust')}</th><th>${t('thLength')}</th></tr>${c.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</table><p style="margin-top:8px">${t('sizeNote')}</p>`;
 }
 const BEST=[49,40,1,54,2,51];
 const NEWIDS=[57,56,55,54,53,52,51];
@@ -684,11 +1107,9 @@ function showView(name){
 }
 function goShop(cat){
   if(cat){ activeFilter=cat; }
-  $("#shopTitle").textContent = activeFilter==="All" ? "Shop all" : activeFilter;
-  $("#shopCrumb").textContent = activeFilter==="All" ? "Shop all" : activeFilter;
-  $("#shopSub").textContent = activeFilter==="All"
-    ? "All 30 pieces with the shop's real photos — five featured dresses show a demo price; for the rest, ask us for today's price and availability."
-    : "Shop "+activeFilter+" — real photos from the shop; featured dresses show a demo price, the rest are on enquiry.";
+  $("#shopTitle").textContent = activeFilter==="All" ? t("shopAllTitle") : displayCat(activeFilter);
+  $("#shopCrumb").textContent = activeFilter==="All" ? t("shopAllTitle") : displayCat(activeFilter);
+  $("#shopSub").textContent = activeFilter==="All" ? t("shopSubAll") : t("shopSubCat").replace("{cat}", displayCat(activeFilter));
   renderChips(); renderGrid(); showView("shop");
 }
 
@@ -698,21 +1119,21 @@ function cardHTML(p){
   const f=featOf(p.id);
   return `<article class="card" data-open="${p.id}">
     <div class="ph"><img src="${p.local}" alt="${esc(p.name)}" loading="lazy"${p.pos?` style="object-position:${p.pos}"`:""}>
-    <button class="heart-btn${wished?" on":""}" data-wish="${p.id}" aria-label="Save to wishlist">${wished?"♥":"♡"}</button></div>
-    <div class="bd"><span class="cat">${p.cat}</span><h3>${esc(p.name)}</h3>
-    <p class="price">${f?fmt(f.price)+' <span class="demo-tag">Demo price</span>':"Price on enquiry"}</p>
-    <button class="add-btn" data-add="${p.id}">Add to bag</button></div></article>`;
+    <button class="heart-btn${wished?" on":""}" data-wish="${p.id}" aria-label="${t('saveWishAria')}">${wished?"♥":"♡"}</button></div>
+    <div class="bd"><span class="cat">${displayCat(p.cat)}</span><h3>${esc(displayName(p))}</h3>
+    <p class="price">${f?fmt(f.price)+' <span class="demo-tag">'+t('demoPrice')+'</span>':t('priceEnquiry')}</p>
+    <button class="add-btn" data-add="${p.id}">${t('addToBag')}</button></div></article>`;
 }
 function renderCats(){
   $("#catGrid").innerHTML=CATS.map(c=>{
     const n=PRODUCTS.filter(p=>p.cat===c.name).length;
     return `<a class="cat-tile" href="#" data-catlink="${c.name}">
-      <img src="${c.img}" alt="${c.label}" loading="lazy">
-      <span class="cl"><b>${c.label}</b><span>${n} piece${n===1?"":"s"}</span></span></a>`;
+      <img src="${c.img}" alt="${esc(displayCat(c.name))}" loading="lazy">
+      <span class="cl"><b>${displayCat(c.name)}</b><span>${qn(n)} ${LANG==="bn"?"টি পিস":(n===1?"piece":"pieces")}</span></span></a>`;
   }).join("");
-  $("#catNav").innerHTML=`<button data-catnav="All" class="${activeFilter==="All"?"active":""}">All products</button>`+
-    CATS.map(c=>`<button data-catnav="${c.name}" class="${activeFilter===c.name?"active":""}">${c.label}</button>`).join("")+
-    `<a href="#" data-nav="visit">Visit</a>`;
+  $("#catNav").innerHTML=`<button data-catnav="All" class="${activeFilter==="All"?"active":""}">${t('allProducts')}</button>`+
+    CATS.map(c=>`<button data-catnav="${c.name}" class="${activeFilter===c.name?"active":""}">${displayCat(c.name)}</button>`).join("")+
+    `<a href="#" data-nav="visit">${t('visitShop')}</a>`;
 }
 function renderBest(){ $("#bestGrid").innerHTML=BEST.map(id=>cardHTML(byId(id))).join(""); }
 function renderNew(){ $("#newGrid").innerHTML=NEWIDS.map(id=>cardHTML(byId(id))).join(""); }
@@ -722,56 +1143,59 @@ function featCardHTML(f){
   const gal=[{src:f.studio,alt:p.name+" — premium studio photo (demo)"},{src:f.fabricImg,alt:p.name+" — fabric close-up (demo)"},{src:p.local,alt:p.name+" — real photo from the shop"}];
   return `<article class="feat-item" data-feat="${f.id}">
     <div class="feat-gal">
-      <div class="main"><img data-fmain="${f.id}" src="${gal[0].src}" alt="${esc(gal[0].alt)}" loading="lazy"></div>
+      <div class="main" data-gal="studio"><img data-fmain="${f.id}" src="${gal[0].src}" alt="${esc(gal[0].alt)}" loading="lazy"></div>
       <div class="feat-thumbs">${gal.map((g,i)=>`<button class="${i===0?"on":""}" data-fthumb="${f.id}:${i}" aria-label="View photo ${i+1}"><img src="${g.src}" alt="${esc(g.alt)}"></button>`).join("")}</div>
-      <p class="feat-note">Studio + fabric photos are premium demo photos. The third photo is the shop's real photo.</p>
+      <p class="feat-note">${t('featGalNote')}</p>
     </div>
     <div class="feat-info">
-      <span class="cat">Featured · ${p.cat}</span>
-      <h3>${esc(p.name)}</h3>
-      <p class="feat-line">“${esc(f.line)}”</p>
-      <p class="feat-price">${fmt(f.price)} <span class="demo-tag">Demo price</span></p>
-      <p class="desc">${esc(p.benefit)}</p>
-      <p class="desc"><b>Fabric:</b> ${esc(f.fabric)} · <b>Length:</b> ${f.length} · <b>Fit:</b> ${f.fit}</p>
-      <p class="desc"><b>Why this is quality:</b> ${esc(f.quality)}</p>
-      <figure class="feat-fabric"><img src="${f.fabricImg}" alt="${esc(p.name)} — fabric close-up (demo)" loading="lazy"><figcaption>Fabric close-up — ${esc(f.fabric)}</figcaption></figure>
-      <div class="size-row"><span style="font-size:13px;font-weight:700">Size</span>
+      <span class="cat">${t('featuredTag')} · ${displayCat(p.cat)}</span>
+      <h3>${esc(displayName(p))}</h3>
+      <p class="feat-line">“${esc(F(f,'line'))}”</p>
+      <p class="feat-price">${fmt(f.price)} <span class="demo-tag">${t('demoPrice')}</span></p>
+      <p class="desc">${esc(F(f,'benefit')||p.benefit)}</p>
+      <p class="desc"><b>${t('fabricL')}</b> ${esc(F(f,'fabric'))} · <b>${t('lengthL')}</b> ${F(f,'length')} · <b>${t('fitL')}</b> ${F(f,'fit')}</p>
+      <p class="desc"><b>${t('qualityL')}</b> ${esc(F(f,'quality'))}</p>
+      <figure class="feat-fabric"><img src="${f.fabricImg}" alt="${esc(displayName(p))} — ${t('fabricCloseup')}" loading="lazy"><figcaption>${t('fabricCloseup')} — ${esc(F(f,'fabric'))}</figcaption></figure>
+      <div class="size-row"><span style="font-size:13px;font-weight:700">${t('sizeL')}</span>
         ${SIZES.map(s=>`<button class="size-btn${s===sel?" on":""}" data-size="${f.id}:${s}" aria-pressed="${s===sel}">${s}</button>`).join("")}
       </div>
-      <details class="size-chart" data-chart-for="${f.id}"${featChartOpen[f.id]?" open":""}><summary>Size chart — sample measurements (demo)</summary>${sizeTableHTML(f.chart)}</details>
+      <details class="size-chart" data-chart-for="${f.id}"${featChartOpen[f.id]?" open":""}><summary>${t('sizeChart')}</summary>${sizeTableHTML(f.chart)}</details>
       <div class="pd-actions" style="margin-top:16px">
-        <button class="btn" data-feat-add="${f.id}">Add to bag — ${fmt(f.price)}</button>
-        <button class="btn ghost" data-open="${f.id}">Full details</button>
+        <button class="btn" data-feat-add="${f.id}">${t('addToBag')} — ${fmt(f.price)}</button>
+        <button class="btn ghost" data-open="${f.id}">${t('fullDetails')}</button>
       </div>
-      <p class="feat-note" style="margin-top:12px">Size <b data-size-note="${f.id}">${sel}</b> selected · Cash on Delivery · Easy exchange in store</p>
+      <p class="feat-note" style="margin-top:12px"><span>${t('sizeSelPre')}</span> <b data-size-note="${f.id}">${sel}</b> <span>${t('sizeSelPost')}</span></p>
+      <div class="feat-trust">${t('featTrust')}</div>
     </div>
   </article>`;
 }
 function renderFeatured(){ const el=$("#featList"); if(el) el.innerHTML=FEATURED.map(featCardHTML).join(""); }
 function renderUGC(){
-  $("#ugcGrid").innerHTML=UGC.map(u=>`<figure><img src="${u.img}" alt="${esc(u.cap)} — real photo from Jeju Sky Shop" loading="lazy"><figcaption>${esc(u.cap)}</figcaption></figure>`).join("");
+  $("#ugcGrid").innerHTML=UGC.map(u=>`<figure><img src="${u.img}" alt="${esc(displayCap(u.cap))} — ${t('realPhoto')}" loading="lazy"><figcaption>${esc(displayCap(u.cap))}</figcaption></figure>`).join("");
 }
 function renderChips(){
   const cats=["All",...CATS.map(c=>c.name)];
   $("#filterChips").innerHTML=cats.map(f=>{
     const n=f==="All"?PRODUCTS.length:PRODUCTS.filter(p=>p.cat===f).length;
-    return `<button class="chip${f===activeFilter?" active":""}" data-filter="${f}">${f} (${n})</button>`;
+    return `<button class="chip${f===activeFilter?" active":""}" data-filter="${f}">${f==="All"?t('all'):displayCat(f)} (${qn(n)})</button>`;
   }).join("");
 }
 function getFiltered(){
   const q=($("#shopSearch").value||"").trim().toLowerCase();
   const sort=$("#sortSelect").value;
   let list=PRODUCTS.filter(p=>(activeFilter==="All"||p.cat===activeFilter)
-    &&(!q||(p.name+" "+p.benefit+" "+p.cat).toLowerCase().includes(q)));
-  if(sort==="name-asc") list=[...list].sort((a,b)=>a.name.localeCompare(b.name));
-  if(sort==="name-desc") list=[...list].sort((a,b)=>b.name.localeCompare(a.name));
-  if(sort==="cat") list=[...list].sort((a,b)=>a.cat.localeCompare(b.cat)||a.name.localeCompare(b.name));
+    &&(!q||(p.name+" "+bnName(p.name)+" "+p.benefit+" "+p.cat+" "+displayCat(p.cat)).toLowerCase().includes(q)));
+  if(sort==="name-asc") list=[...list].sort((a,b)=>displayName(a).localeCompare(displayName(b)));
+  if(sort==="name-desc") list=[...list].sort((a,b)=>displayName(b).localeCompare(displayName(a)));
+  if(sort==="cat") list=[...list].sort((a,b)=>displayCat(a.cat).localeCompare(displayCat(b.cat))||displayName(a).localeCompare(displayName(b)));
   return {list,q};
 }
 function renderGrid(){
   const {list,q}=getFiltered();
-  $("#productGrid").innerHTML=list.length?list.map(cardHTML).join(""):`<p class="empty">No pieces match — try another word or category.</p>`;
-  $("#resultCount").textContent=`Showing ${list.length} of ${PRODUCTS.length} pieces${activeFilter!=="All"?" · "+activeFilter:""}${q?` · matching “${q}”`:""}`;
+  $("#productGrid").innerHTML=list.length?list.map(cardHTML).join(""):`<p class="empty">${t('noMatch')}</p>`;
+  $("#resultCount").textContent=LANG==="bn"
+    ? `${bnNum(PRODUCTS.length)}টির মধ্যে ${bnNum(list.length)}টি দেখাচ্ছে${activeFilter!=="All"?" · "+displayCat(activeFilter):""}${q?` · “${q}” মিলছে`:""}`
+    : `Showing ${list.length} of ${PRODUCTS.length} pieces${activeFilter!=="All"?" · "+activeFilter:""}${q?` · matching “${q}”`:""}`;
 }
 
 /* ---------- Product detail ---------- */
@@ -788,43 +1212,43 @@ function openProduct(id){
   const gal=galleryFor(p);
   const wished=wishlist.includes(p.id);
   const f=featOf(p.id);
-  $("#pdCrumbCat").textContent=p.cat;
-  $("#pdCrumbName").textContent=p.name;
+  $("#pdCrumbCat").textContent=displayCat(p.cat);
+  $("#pdCrumbName").textContent=displayName(p);
   $("#pdWrap").innerHTML=`
   <div class="pd">
     <div class="pd-gallery">
-      <div class="main${f?" tall":""}"><img id="pdMainImg" src="${gal[0].local}" alt="${esc(p.name)}"${gal[0].pos?` style="object-position:${gal[0].pos}"`:""}></div>
+      <div class="main${f?" tall":""}"><img id="pdMainImg" src="${gal[0].local}" alt="${esc(displayName(p))}"${gal[0].pos?` style="object-position:${gal[0].pos}"`:""}></div>
       ${gal.length>1?`<div class="pd-thumbs">${gal.map((g,i)=>`<button class="${i===0?"on":""}" data-thumb="${i}" aria-label="View photo ${i+1}"><img src="${g.local}" alt="${esc(g.name)}"></button>`).join("")}</div>`:""}
     </div>
     <div class="pd-info">
-      <span class="cat">${p.cat}</span>
-      <h1>${esc(p.name)}</h1>
-      ${f?`<p class="feat-line">“${esc(f.line)}”</p>`:""}
-      <p class="price">${f?fmt(f.price)+' <span class="demo-tag">Demo price</span>':'Price on enquiry <span style="font-weight:400;color:var(--muted);font-size:13px">· ask us for today\'s price</span>'}</p>
-      <span class="photo-note">Real photo from the shop</span>
-      <p class="desc">${esc(p.benefit)}</p>
+      <span class="cat">${displayCat(p.cat)}</span>
+      <h1>${esc(displayName(p))}</h1>
+      ${f?`<p class="feat-line">“${esc(F(f,'line'))}”</p>`:""}
+      <p class="price">${f?fmt(f.price)+' <span class="demo-tag">'+t('demoPrice')+'</span>':t('priceEnquiry')+' <span style="font-weight:400;color:var(--muted);font-size:13px">'+t('askPrice')+'</span>'}</p>
+      <span class="photo-note">${t('realPhoto')}</span>
+      <p class="desc">${esc(f?(F(f,'benefit')||p.benefit):p.benefit)}</p>
       ${f?`
-      <p class="desc"><b>Fabric:</b> ${esc(f.fabric)} · <b>Length:</b> ${f.length} · <b>Fit:</b> ${f.fit}</p>
-      <p class="desc"><b>Why this is quality:</b> ${esc(f.quality)}</p>
-      <div class="size-row"><span style="font-size:13px;font-weight:700">Size</span>
+      <p class="desc"><b>${t('fabricL')}</b> ${esc(F(f,'fabric'))} · <b>${t('lengthL')}</b> ${F(f,'length')} · <b>${t('fitL')}</b> ${F(f,'fit')}</p>
+      <p class="desc"><b>${t('qualityL')}</b> ${esc(F(f,'quality'))}</p>
+      <div class="size-row"><span style="font-size:13px;font-weight:700">${t('sizeL')}</span>
         ${SIZES.map(s=>`<button class="size-btn${s===(featSize[f.id]||"M")?" on":""}" data-size="${f.id}:${s}" aria-pressed="${s===(featSize[f.id]||"M")}">${s}</button>`).join("")}
       </div>
-      <details class="size-chart" data-chart-for="${f.id}"${featChartOpen[f.id]?" open":""}><summary>Size chart — sample measurements (demo)</summary>${sizeTableHTML(f.chart)}</details>
-      <p class="feat-note">Studio + fabric photos are premium demo photos. Prices, sizes and specs are demo samples — the shop confirms the real ones before delivery.</p>`:""}
-      ${f?'<p class="desc">Available at Jeju Sky Shop, Uttara — or order for Cash on Delivery across Bangladesh. The shop confirms the real price and availability before delivery.</p>':'<p class="desc">Available at Jeju Sky Shop, Uttara — or order for Cash on Delivery across Bangladesh. The shop confirms price and availability on enquiry.</p>'}
-      <div class="qty-row"><span style="font-size:13px;font-weight:700">Quantity</span>
+      <details class="size-chart" data-chart-for="${f.id}"${featChartOpen[f.id]?" open":""}><summary>${t('sizeChart')}</summary>${sizeTableHTML(f.chart)}</details>
+      <p class="feat-note">${t('featGalNote2')}</p>`:""}
+      <p class="desc">${f?t('availFeat'):t('avail')}</p>
+      <div class="qty-row"><span style="font-size:13px;font-weight:700">${t('qty')}</span>
         <span class="qty"><button id="pdDec" aria-label="Decrease quantity">−</button><span id="pdQty">1</span><button id="pdInc" aria-label="Increase quantity">+</button></span>
-        <button class="btn ghost" id="pdWish">${wished?"Saved in wishlist":"Save to wishlist"}</button>
+        <button class="btn ghost" id="pdWish">${wished?t('savedWish'):t('saveWish')}</button>
       </div>
       <div class="pd-actions">
-        <button class="btn ghost" id="pdAdd">Add to bag</button>
-        <button class="btn" id="pdBuy">Buy now</button>
+        <button class="btn ghost" id="pdAdd">${t('addToBag')}</button>
+        <button class="btn" id="pdBuy">${t('buyNow')}</button>
       </div>
       <div class="pd-meta">
-        <div><b>Real photo from the shop</b> — what you see is what you'll find in store</div>
-        <div><b>Cash on Delivery</b> across Bangladesh</div>
-        <div><b>Easy exchange</b> in store</div>
-        <div>Delivery charge: <b>on enquiry</b> — confirmed by the shop before delivery</div>
+        <div>${t('metaReal')}</div>
+        <div>${t('metaCod')}</div>
+        <div>${t('metaExchange')}</div>
+        <div>${t('metaDelivery')}</div>
       </div>
     </div>
   </div>`;
@@ -838,18 +1262,18 @@ function setPdQty(n){ pdQty=Math.max(1,Math.min(99,n)); const el=$("#pdQty"); if
 /* ---------- Wishlist ---------- */
 function toggleWish(id){
   id=+id;
-  if(wishlist.includes(id)){ wishlist=wishlist.filter(x=>x!==id); toast("Removed from wishlist"); }
-  else { wishlist.push(id); toast("Saved to wishlist"); }
+  if(wishlist.includes(id)){ wishlist=wishlist.filter(x=>x!==id); toast(t('removedWish')); }
+  else { wishlist.push(id); toast(t('savedWishT')); }
   saveState(); updateCounts(); renderGrid(); renderBest(); renderNew();
   if(activeView==="wishlist") renderWishlist();
   if(activeView==="product" && currentProduct && currentProduct.id===id){
-    const b=$("#pdWish"); if(b) b.textContent=wishlist.includes(id)?"Saved in wishlist":"Save to wishlist";
+    const b=$("#pdWish"); if(b) b.textContent=wishlist.includes(id)?t('savedWish'):t('saveWish');
   }
 }
 function renderWishlist(){
   const list=wishlist.map(byId).filter(Boolean);
   $("#wishTitleCount").textContent=list.length?`(${list.length})`:"";
-  $("#wishGrid").innerHTML=list.length?list.map(cardHTML).join(""):`<p class="empty">Your wishlist is empty.<br>Tap the heart on any piece to save it here.</p>`;
+  $("#wishGrid").innerHTML=list.length?list.map(cardHTML).join(""):`<p class="empty">${t('wishEmpty')}</p>`;
 }
 
 /* ---------- Cart ---------- */
@@ -865,29 +1289,29 @@ function addToBag(id,qty,size,img){
 }
 function updateCounts(){
   const n=cartTotal();
-  $("#cartCount").textContent=n; $("#stickyCount").textContent=n;
-  $("#stickyLabel").textContent=n===0?"Your bag is empty":n+(n===1?" piece":" pieces")+" in your bag";
+  $("#cartCount").textContent=qn(n); $("#stickyCount").textContent=qn(n);
+  $("#stickyLabel").textContent=n===0?t('bagEmpty'):(LANG==="bn"?`আপনার ব্যাগে ${bnNum(n)}টি পিস`:n+(n===1?" piece":" pieces")+" in your bag");
   const w=wishlist.length;
   $("#wishCount").textContent=w; $("#wishCount").classList.toggle("hidden",w===0);
 }
 function updateCartUI(){
   updateCounts();
   const n=cartTotal();
-  $("#cartFootCount").textContent=n;
-  const w=$("#cartFootWord"); if(w) w.textContent=n===1?"item":"items";
+  $("#cartFootCount").textContent=qn(n);
+  const w=$("#cartFootWord"); if(w) w.textContent=LANG==="bn"?"টি পিস":(n===1?"item":"items");
   const box=$("#cartItems");
   const ids=Object.keys(cart);
   const foot=document.querySelector(".drawer-foot"); if(foot) foot.style.display=ids.length?"":"none";
-  if(!ids.length){ box.innerHTML=`<p class="cart-empty">Your bag is empty.<br>Add a few favourites — prices are shared on enquiry.</p>`; return; }
+  if(!ids.length){ box.innerHTML=`<p class="cart-empty">${t('cartEmpty')}</p>`; return; }
   box.innerHTML=ids.map(id=>{
     const p=byId(id);
     if(!p) return "";
     const f=featOf(id);
-    return `<div class="cart-item"><img src="${cartImg[id]||p.local}" alt="${esc(p.name)}" data-open="${p.id}">
-      <div class="ci-bd"><b>${esc(p.name)}</b><span>${p.cat}${f?` · Size ${cartSize[id]||"M"}`:""} · ${f?fmt(f.price)+" × "+cart[id]+" = "+fmt(f.price*cart[id]):"Price on enquiry"}</span>
-      <div class="qty-sm"><button data-dec="${id}" aria-label="Decrease">−</button><span>${cart[id]}</span><button data-inc="${id}" aria-label="Increase">+</button></div>
-      <button class="ci-remove" data-rem="${id}">Remove</button></div></div>`;
-  }).join("")+(pricedTotal()?`<div class="summary-line total"><span>Featured subtotal</span><span>${fmt(pricedTotal())}</span></div>`:"")+(pricedTotal()&&hasEnquiry()?`<p class="cart-note">Plus items on enquiry — the shop confirms those prices before delivery.</p>`:"");
+    return `<div class="cart-item"><img src="${cartImg[id]||p.local}" alt="${esc(displayName(p))}" data-open="${p.id}">
+      <div class="ci-bd"><b>${esc(displayName(p))}</b><span>${displayCat(p.cat)}${f?` · ${t('sizeL')} ${cartSize[id]||"M"}`:""} · ${f?fmt(f.price)+" × "+qn(cart[id])+" = "+fmt(f.price*cart[id]):t('priceEnquiry')}</span>
+      <div class="qty-sm"><button data-dec="${id}" aria-label="Decrease">−</button><span>${qn(cart[id])}</span><button data-inc="${id}" aria-label="Increase">+</button></div>
+      <button class="ci-remove" data-rem="${id}">${t('remove')}</button></div></div>`;
+  }).join("")+(pricedTotal()?`<div class="summary-line total"><span>${t('featSubtotal')}</span><span>${fmt(pricedTotal())}</span></div>`:"")+(pricedTotal()&&hasEnquiry()?`<p class="cart-note">${t('cartNoteEnquiry')}</p>`:"");
 }
 function openCart(){ $("#cartDrawer").classList.add("open"); $("#cartOverlay").classList.add("open"); updateCartUI(); }
 function closeCart(){ $("#cartDrawer").classList.remove("open"); $("#cartOverlay").classList.remove("open"); }
@@ -898,14 +1322,14 @@ function closeMenu(){ $("#slideMenu").classList.remove("open"); $("#menuOverlay"
 function renderCheckoutSummary(){
   const ids=Object.keys(cart);
   const box=$("#coSummary");
-  if(!ids.length){ box.innerHTML=`<p style="color:var(--muted)">Your bag is empty.</p>`; return; }
+  if(!ids.length){ box.innerHTML=`<p style="color:var(--muted)">${t('bagEmptyP')}</p>`; return; }
   box.innerHTML=ids.map(id=>{ const p=byId(id); if(!p) return "";
     const f=featOf(id);
-    return `<div class="co-item"><img src="${cartImg[id]||p.local}" alt="${esc(p.name)}"><div><b>${esc(p.name)}</b><span>${p.cat} · Qty ${cart[id]}${f?` · Size ${cartSize[id]||"M"}`:""} · ${f?fmt(f.price)+" each = "+fmt(f.price*cart[id]):"Price on enquiry"}</span></div></div>`;
-  }).join("")+`<div class="summary-line"><span>Items</span><span>${cartTotal()}</span></div>`+(pricedTotal()?`<div class="summary-line"><span>Featured items subtotal</span><span>${fmt(pricedTotal())}</span></div>`:"")+`<div class="summary-line"><span>Delivery charge</span><span>On enquiry</span></div><div class="summary-line total"><span>Total</span><span>${pricedTotal()?fmt(pricedTotal())+(hasEnquiry()?" + enquiry items":""):"Total on enquiry"}</span></div>`;
+    return `<div class="co-item"><img src="${cartImg[id]||p.local}" alt="${esc(displayName(p))}"><div><b>${esc(displayName(p))}</b><span>${displayCat(p.cat)} · ${t('qtyShort')} ${qn(cart[id])}${f?` · ${t('sizeL')} ${cartSize[id]||"M"}`:""} · ${f?fmt(f.price)+" each = "+fmt(f.price*cart[id]):t('priceEnquiry')}</span></div></div>`;
+  }).join("")+`<div class="summary-line"><span>${t('sumItems')}</span><span>${qn(cartTotal())}</span></div>`+(pricedTotal()?`<div class="summary-line"><span>${t('sumFeatSubtotal')}</span><span>${fmt(pricedTotal())}</span></div>`:"")+`<div class="summary-line"><span>${t('sumDelivery')}</span><span>${t('onEnquiry')}</span></div><div class="summary-line total"><span>${t('sumTotal')}</span><span>${pricedTotal()?fmt(pricedTotal())+(hasEnquiry()?" "+t('plusEnquiry'):""):t('sumTotalEnquiry')}</span></div>`;
 }
 function startCheckout(){
-  if(!Object.keys(cart).length){ toast("Your bag is empty — add a piece first"); return; }
+  if(!Object.keys(cart).length){ toast(t('bagEmptyAdd')); return; }
   closeCart(); renderCheckoutSummary(); showView("checkout");
 }
 $("#checkoutForm").addEventListener("submit",e=>{
@@ -917,23 +1341,25 @@ $("#checkoutForm").addEventListener("submit",e=>{
   mark("#f-phone",phone.length>=11);
   mark("#f-address",addr.length>=6);
   mark("#f-area",!!area);
-  if(!ok){ toast("Please check the highlighted fields"); return; }
+  if(!ok){ toast(t('checkFields')); return; }
   const pay=(document.querySelector('input[name="pay"]:checked')||{}).value||"Cash on Delivery";
   const d=new Date();
   const orderNo="JS-"+String(d.getDate()).padStart(2,"0")+String(d.getMonth()+1).padStart(2,"0")+String(d.getFullYear()).slice(2)+"-"+String(Math.floor(1000+Math.random()*9000));
-  const items=Object.keys(cart).map(id=>{ const p=byId(id); if(!p) return ""; const f=featOf(id); return `<div class="summary-line"><span>${esc(p.name)} × ${cart[id]}${f?` · Size ${cartSize[id]||"M"}`:""}</span><span>${f?fmt(f.price*cart[id]):"Price on enquiry"}</span></div>`; }).join("");
+  const items=Object.keys(cart).map(id=>{ const p=byId(id); if(!p) return ""; const f=featOf(id); return `<div class="summary-line"><span>${esc(displayName(p))} × ${qn(cart[id])}${f?` · ${t('sizeL')} ${cartSize[id]||"M"}`:""}</span><span>${f?fmt(f.price*cart[id]):t('priceEnquiry')}</span></div>`; }).join("");
   $("#orderNo").textContent=orderNo;
   $("#confirmSummary").innerHTML=items+
-    `<div class="summary-line"><span>Deliver to</span><span style="text-align:right">${esc(name)}<br>${esc(addr)} (${esc(area)})</span></div>`+
-    `<div class="summary-line"><span>Phone</span><span>${esc($("#coPhone").value.trim())}</span></div>`+
-    `<div class="summary-line"><span>Payment</span><span>${esc(pay)}</span></div>`+
-    `<div class="summary-line total"><span>Total</span><span>${pricedTotal()?fmt(pricedTotal())+(hasEnquiry()?" + enquiry items":""):"Total on enquiry"}</span></div>`;
+    `<div class="summary-line"><span>${t('cfDeliverTo')}</span><span style="text-align:right">${esc(name)}<br>${esc(addr)} (${esc(area)})</span></div>`+
+    `<div class="summary-line"><span>${t('cfPhone')}</span><span>${esc($("#coPhone").value.trim())}</span></div>`+
+    `<div class="summary-line"><span>${t('cfPayment')}</span><span>${esc(pay)}</span></div>`+
+    `<div class="summary-line total"><span>${t('sumTotal')}</span><span>${pricedTotal()?fmt(pricedTotal())+(hasEnquiry()?" "+t('plusEnquiry'):""):t('sumTotalEnquiry')}</span></div>`;
   cart={}; cartSize={}; cartImg={}; saveState(); updateCartUI();
   showView("confirm");
 });
 
 /* ---------- Events ---------- */
 document.addEventListener("click",e=>{
+  const lt=e.target.closest("[data-lang-toggle]");
+  if(lt){ setLang(LANG==="bn"?"en":"bn"); return; }
   const nav=e.target.closest("[data-nav]");
   if(nav){ e.preventDefault();
     const v=nav.dataset.nav;
@@ -958,7 +1384,7 @@ document.addEventListener("click",e=>{
     const note=document.querySelector(`[data-size-note="${id}"]`); if(note) note.textContent=s;
     return; }
   const ft=e.target.closest("[data-fthumb]");
-  if(ft){ const parts=ft.dataset.fthumb.split(":"); const id=+parts[0], i=+parts[1]; const f=featOf(id); if(f){ const gal=[f.studio,f.fabricImg,byId(id).local]; const img=document.querySelector(`[data-fmain="${id}"]`); if(img) img.src=gal[i]; $$(`[data-fthumb^="${id}:"]`).forEach(b=>b.classList.toggle("on",b.dataset.fthumb===id+":"+i)); } return; }
+  if(ft){ const parts=ft.dataset.fthumb.split(":"); const id=+parts[0], i=+parts[1]; const f=featOf(id); if(f){ const gal=[f.studio,f.fabricImg,byId(id).local]; const img=document.querySelector(`[data-fmain="${id}"]`); if(img){ img.src=gal[i]; const main=img.closest(".main"); if(main) main.dataset.gal=["studio","fabric","real"][i]; } $$(`[data-fthumb^="${id}:"]`).forEach(b=>b.classList.toggle("on",b.dataset.fthumb===id+":"+i)); } return; }
   const open=e.target.closest("[data-open]");
   if(open){ closeCart(); openProduct(open.dataset.open); return; }
   const f=e.target.closest("[data-filter]");
@@ -1015,7 +1441,7 @@ document.addEventListener("toggle",e=>{
   featChartOpen[fid]=d.open;
   syncChartState(fid,d.open);
 },true);
-renderCats(); renderFeatured(); renderBest(); renderNew(); renderUGC(); renderChips(); renderGrid(); updateCartUI();
+applyLang();
 </script>
 </body>
 </html>
