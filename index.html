@@ -74,7 +74,7 @@ nav.main a:hover,nav.main button:hover{color:var(--teal)}
 .hero-cap b{color:var(--ink);font-weight:600}
 
 /* Sections */
-section.block{padding:72px 0 8px}
+section.block{padding:72px 0 8px;scroll-margin-top:84px}
 .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:30px;flex-wrap:wrap}
 .sec-head h2{font-size:clamp(28px,4.5vw,40px);letter-spacing:-.01em}
 .sec-head p{color:var(--muted);margin:8px 0 0;font-size:14.5px;max-width:62ch}
@@ -137,7 +137,7 @@ section.block{padding:72px 0 8px}
 .ugc-grid figcaption{font-size:11.5px;color:var(--muted);padding-top:8px;text-align:center}
 
 /* Visit + footer */
-.visit{background:var(--paper);border:1px solid var(--line);margin-top:72px}
+.visit{background:var(--paper);border:1px solid var(--line);margin-top:72px;scroll-margin-top:84px}
 .visit-grid{display:grid;gap:0}
 .visit-copy{padding:32px 28px}
 .visit-copy h2{font-size:clamp(26px,4vw,36px);margin:12px 0 14px}
@@ -146,7 +146,7 @@ section.block{padding:72px 0 8px}
 .visit-copy .row b{color:var(--teal)}
 .visit-copy .bangla{margin-top:18px;font-size:15px;color:var(--ink)}
 .visit-img img{width:100%;height:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 20%}
-footer{background:var(--ink);color:rgba(250,247,241,.75);padding:56px 0 40px;margin-top:72px}
+footer{background:var(--ink);color:rgba(250,247,241,.75);padding:56px 0 40px;margin-top:40px}
 .foot-grid{display:grid;gap:30px}
 footer h4{font-family:var(--serif);font-weight:500;font-size:20px;color:#fff;margin:0 0 14px}
 footer a{color:rgba(250,247,241,.75);text-decoration:none;display:block;padding:4px 0;font-size:14px}
@@ -261,13 +261,14 @@ footer .fine{font-size:12px;color:rgba(250,247,241,.5);margin-top:28px;border-to
 @media(min-width:900px){
   .hero{padding:64px 0 8px}
   .hero-grid{display:grid;grid-template-columns:5fr 6fr;gap:56px;align-items:center}
-  .hero-img{order:0}
+  .hero-img{order:0;max-width:520px;justify-self:end}
+  .hero-img img{aspect-ratio:11/20;object-position:center 0%}
   .hero-copy{padding-top:0}
   .look .wrap{grid-template-columns:1fr 1.1fr;align-items:center;gap:56px}
   section.block{padding:104px 0 8px}
   .look{margin-top:104px}
   .visit{margin-top:104px}
-  footer{margin-top:104px}
+  footer{margin-top:48px}
 }
 @media(min-width:1100px){
   .grid{grid-template-columns:repeat(4,1fr)}
@@ -528,7 +529,7 @@ const PRODUCTS=[
  {id:61, cat:"Dresses", name:"Purple Kurti With Patterned Jacket", benefit:"Purple kurti with a printed jacket overlay.", local:"assets/real/pdf-09.jpg"}
 ];
 const CATS=[
- {name:"Dresses", label:"Dresses", img:"assets/real/jeju-11.webp"},
+ {name:"Dresses", label:"Dresses", img:"assets/real/p1.jpg"},
  {name:"Shoes", label:"Shoes", img:"assets/real/pdf-03.jpg"},
  {name:"Bags", label:"Bags", img:"assets/real/pdf-05.jpg"},
  {name:"Accessories", label:"Accessories", img:"assets/real/p32.jpg"}
@@ -549,9 +550,12 @@ const $$=s=>document.querySelectorAll(s);
 const byId=id=>PRODUCTS.find(p=>p.id==id);
 let activeFilter="All", activeView="home", currentProduct=null, pdQty=1;
 let cart={}, wishlist=[];
-try{ cart=JSON.parse(localStorage.getItem("jeju_cart")||"{}")||{}; }catch(e){ cart={}; }
-try{ wishlist=JSON.parse(localStorage.getItem("jeju_wish")||"[]")||[]; }catch(e){ wishlist=[]; }
-function saveState(){ try{ localStorage.setItem("jeju_cart",JSON.stringify(cart)); localStorage.setItem("jeju_wish",JSON.stringify(wishlist)); }catch(e){} }
+try{ cart=JSON.parse(localStorage.getItem("jeju_cart_preview")||"{}")||{}; }catch(e){ cart={}; }
+try{ wishlist=JSON.parse(localStorage.getItem("jeju_wish_preview")||"[]")||[]; }catch(e){ wishlist=[]; }
+/* Drop ids that are not in this demo's catalogue (a cart saved by the live demo on the same origin used to leak in here and crash the bag drawer). */
+cart=Object.fromEntries(Object.entries(cart).filter(([id,q])=>byId(id)&&q>0));
+wishlist=wishlist.filter(id=>byId(id));
+function saveState(){ try{ localStorage.setItem("jeju_cart_preview",JSON.stringify(cart)); localStorage.setItem("jeju_wish_preview",JSON.stringify(wishlist)); }catch(e){} }
 function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;"); }
 let toastTimer=null;
 function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove("show"),2200); }
@@ -696,7 +700,7 @@ function cartTotal(){ return Object.values(cart).reduce((a,b)=>a+b,0); }
 function addToBag(id,qty){
   id=+id; qty=qty||1;
   cart[id]=(cart[id]||0)+qty; saveState(); updateCartUI();
-  toast("Added to bag — "+byId(id).name);
+  const pp=byId(id); toast("Added to bag — "+(pp?pp.name:"this piece"));
 }
 function updateCounts(){
   const n=cartTotal();
@@ -713,13 +717,14 @@ function updateCartUI(){
   if(!ids.length){ box.innerHTML=`<p class="cart-empty">Your bag is empty.<br>Add a few favourites — prices are shared on enquiry.</p>`; return; }
   box.innerHTML=ids.map(id=>{
     const p=byId(id);
+    if(!p) return "";
     return `<div class="cart-item"><img src="${p.local}" alt="${esc(p.name)}" data-open="${p.id}">
       <div class="ci-bd"><b>${esc(p.name)}</b><span>${p.cat} · Price on enquiry</span>
       <div class="qty-sm"><button data-dec="${id}" aria-label="Decrease">−</button><span>${cart[id]}</span><button data-inc="${id}" aria-label="Increase">+</button>
       <button data-rem="${id}" style="border:none;background:none;cursor:pointer;color:var(--teal);font-size:12px;margin-left:4px">Remove</button></div></div></div>`;
   }).join("");
 }
-function openCart(){ updateCartUI(); $("#cartDrawer").classList.add("open"); $("#cartOverlay").classList.add("open"); }
+function openCart(){ $("#cartDrawer").classList.add("open"); $("#cartOverlay").classList.add("open"); updateCartUI(); }
 function closeCart(){ $("#cartDrawer").classList.remove("open"); $("#cartOverlay").classList.remove("open"); }
 function openMenu(){ $("#slideMenu").classList.add("open"); $("#menuOverlay").classList.add("open"); }
 function closeMenu(){ $("#slideMenu").classList.remove("open"); $("#menuOverlay").classList.remove("open"); }
@@ -729,7 +734,7 @@ function renderCheckoutSummary(){
   const ids=Object.keys(cart);
   const box=$("#coSummary");
   if(!ids.length){ box.innerHTML=`<p style="color:var(--muted)">Your bag is empty.</p>`; return; }
-  box.innerHTML=ids.map(id=>{ const p=byId(id);
+  box.innerHTML=ids.map(id=>{ const p=byId(id); if(!p) return "";
     return `<div class="co-item"><img src="${p.local}" alt="${esc(p.name)}"><div><b>${esc(p.name)}</b><span>${p.cat} · Qty ${cart[id]} · Price on enquiry</span></div></div>`;
   }).join("")+`<div class="summary-line"><span>Items</span><span>${cartTotal()}</span></div><div class="summary-line"><span>Delivery charge</span><span>On enquiry</span></div>`;
 }
@@ -750,7 +755,7 @@ $("#checkoutForm").addEventListener("submit",e=>{
   const pay=(document.querySelector('input[name="pay"]:checked')||{}).value||"Cash on Delivery";
   const d=new Date();
   const orderNo="JS-"+String(d.getFullYear()).slice(2)+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0")+"-"+String(Math.floor(1000+Math.random()*9000));
-  const items=Object.keys(cart).map(id=>{ const p=byId(id); return `<div class="summary-line"><span>${esc(p.name)} × ${cart[id]}</span><span>Price on enquiry</span></div>`; }).join("");
+  const items=Object.keys(cart).map(id=>{ const p=byId(id); if(!p) return ""; return `<div class="summary-line"><span>${esc(p.name)} × ${cart[id]}</span><span>Price on enquiry</span></div>`; }).join("");
   $("#orderNo").textContent=orderNo;
   $("#confirmSummary").innerHTML=items+
     `<div class="summary-line"><span>Deliver to</span><span style="text-align:right">${esc(name)}<br>${esc(addr)} (${esc(area)})</span></div>`+
