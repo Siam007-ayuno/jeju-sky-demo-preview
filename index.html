@@ -377,6 +377,35 @@ section.block.feat{padding-top:44px}
 @media(min-width:1200px){
   .hero-grid{gap:88px}
 }
+
+/* ---------- Hero slideshow — 5 featured dresses, crossfade ---------- */
+.hero-slides{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--surface)}
+.hero-slide{position:absolute;inset:0;opacity:0;transition:opacity .9s ease;pointer-events:none}
+.hero-slide.on{opacity:1;pointer-events:auto}
+.hero-slide img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:center 8%}
+.hero-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.94);color:var(--ink);font-size:20px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .25s ease;padding:0}
+.hero-slides:hover .hero-arrow,.hero-slides:focus-within .hero-arrow{opacity:1}
+.hero-arrow.prev{left:10px}
+.hero-arrow.next{right:10px}
+.hero-dots{position:absolute;left:0;right:0;bottom:12px;z-index:3;display:flex;gap:6px;justify-content:center}
+.hero-dots button{width:8px;height:8px;border-radius:50%;border:none;background:rgba(255,255,255,.65);padding:0;cursor:pointer;transition:transform .2s ease,background .2s ease}
+.hero-dots button.on{background:var(--accent);transform:scale(1.3)}
+@media (hover:none){.hero-arrow{opacity:1}}
+
+/* ---------- Image magnifier — circular lens, marigold ring ---------- */
+#zoomLens{position:fixed;width:180px;height:180px;border-radius:50%;border:2px solid var(--accent);box-shadow:0 14px 34px rgba(0,0,0,.30),inset 0 0 0 1px rgba(255,255,255,.55);background-repeat:no-repeat;background-color:var(--paper);pointer-events:none;z-index:200;display:none;transform:translate(-50%,-50%)}
+@media (max-width:700px){#zoomLens{width:150px;height:150px}}
+.zoom-hint{position:absolute;right:10px;bottom:10px;z-index:2;background:rgba(255,255,255,.95);border:1px solid var(--line);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;pointer-events:none}
+@media (hover:hover){.zoom-hint{opacity:0;transition:opacity .25s ease}.feat-gal .main:hover .zoom-hint{opacity:1}}
+
+/* ---------- Category catalog — Aarong-style editorial tiles ---------- */
+.cat-tile{position:relative;overflow:hidden}
+.cat-tile img{transition:transform .6s ease}
+.cat-tile:hover img{transform:scale(1.045)}
+.cat-tile .cl{position:absolute;left:0;right:0;bottom:0;padding:40px 14px 12px;background:linear-gradient(to top,rgba(0,0,0,.66),rgba(0,0,0,0))}
+.cat-tile .cl b{color:#fff;font-size:15px}
+.cat-tile .cl span{color:rgba(255,255,255,.88)}
+.cat-tile .cl .go{display:block;margin-top:2px;font-size:12px;font-weight:700;letter-spacing:.06em;color:#fff}
 </style>
 </head>
 <body>
@@ -416,8 +445,8 @@ section.block.feat{padding-top:44px}
       <div class="hero-trust" data-i18n-html="heroTrust"><div><b>Open every day</b><span>10 am – 10 pm</span></div><div><b>Cash on Delivery</b><span>across Bangladesh</span></div><div><b>Easy exchange</b><span>in store · delivery charge on enquiry</span></div></div>
     </div>
     <div class="hero-img">
-      <img src="assets/real/pdf-09.jpg" fetchpriority="high" alt="Purple kurti with patterned jacket — real photo from Jeju Sky Shop">
-      <div class="hero-cap" data-i18n-html="heroCap"><span><b>Purple kurti</b> with patterned jacket</span><span>Real photo from the shop</span></div>
+      <div class="hero-slides" id="heroSlides" role="region" aria-roledescription="carousel" aria-label="Featured dresses"></div>
+      <div class="hero-cap" id="heroCap"><span><b>Purple Kurti With Patterned Jacket</b></span><span>৳2,450 · Demo price</span></div>
     </div>
   </div></div></section>
 
@@ -726,6 +755,7 @@ heroMeta2:"photos, no stock",
 heroMeta3b:"COD",
 heroMeta3:"across Bangladesh",
 heroCap:"<span><b>Purple kurti</b> with patterned jacket</span><span>Real photo from the shop</span>",
+zoomHint:"Zoom",
 heroTrust:"<div><b>Open every day</b><span>10 am – 10 pm</span></div><div><b>Cash on Delivery</b><span>across Bangladesh</span></div><div><b>Easy exchange</b><span>in store · delivery charge on enquiry</span></div>",
 featLabel:"Featured — priced & sized",
 featH2:"Five dresses, in full detail",
@@ -906,6 +936,7 @@ heroMeta2:"ছবি, স্টক ফটো নয়",
 heroMeta3b:"সারা দেশে",
 heroMeta3:"ক্যাশ অন ডেলিভারি",
 heroCap:"<span><b>প্রিন্টেড জ্যাকেট সহ বেগুনি কুর্তি</b></span><span>দোকানের আসল ছবি</span>",
+zoomHint:"জুম",
 heroTrust:"<div><b>প্রতিদিন খোলা</b><span>সকাল ১০টা – রাত ১০টা</span></div><div><b>ক্যাশ অন ডেলিভারি</b><span>সারা দেশে</span></div><div><b>সহজে বদলি</b><span>দোকানে · ডেলিভারি চার্জ জানতে জিজ্ঞেস করুন</span></div>",
 featLabel:"ফিচার্ড — দাম ও সাইজ সহ",
 featH2:"পাঁচটি ড্রেস, পুরো বিস্তারিত",
@@ -1185,6 +1216,7 @@ function applyLang(){
   else if(activeView==="checkout") renderCheckoutSummary();
   else if(activeView==="confirm") renderConfirmation();
   if(chartModalOpen) renderChartModal();
+  if(typeof heroCaption==="function") heroCaption();
   try{ localStorage.setItem("jeju_lang_preview",LANG); }catch(e){}
 }
 function setLang(l){ if(l!==LANG){ LANG=l; applyLang(); } }
@@ -1247,7 +1279,7 @@ function cardHTML(p){
   const wished=wishlist.includes(p.id);
   const f=featOf(p.id);
   return `<article class="card" data-open="${p.id}">
-    <div class="ph"><img src="${p.local}" alt="${esc(p.name)}" loading="lazy"${p.pos?` style="object-position:${p.pos}"`:""}>
+    <div class="ph"><img data-zoom src="${p.local}" alt="${esc(p.name)}" loading="lazy"${p.pos?` style="object-position:${p.pos}"`:""}>
     <button class="heart-btn${wished?" on":""}" data-wish="${p.id}" aria-label="${t('saveWishAria')}">${wished?"♥":"♡"}</button></div>
     <div class="bd"><span class="cat">${displayCat(p.cat)}</span><h3>${esc(displayName(p))}</h3>
     <p class="price">${f?fmt(f.price)+' <span class="demo-tag">'+t('demoPrice')+'</span>':t('priceEnquiry')}</p>
@@ -1258,7 +1290,7 @@ function renderCats(){
     const n=PRODUCTS.filter(p=>p.cat===c.name).length;
     return `<a class="cat-tile" href="#" data-catlink="${c.name}">
       <img src="${c.img}" alt="">
-      <span class="cl"><b>${displayCat(c.name)}</b><span>${qn(n)} ${LANG==="bn"?"টি পিস":(n===1?"piece":"pieces")}</span></span></a>`;
+      <span class="cl"><b>${displayCat(c.name)}</b><span>${qn(n)} ${LANG==="bn"?"টি পিস":(n===1?"piece":"pieces")}</span><span class="go">${t('shopAll')} →</span></span></a>`;
   }).join("");
   $("#catNav").innerHTML=`<button data-catnav="All" class="${activeFilter==="All"?"active":""}">${t('allProducts')}</button>`+
     CATS.map(c=>`<button data-catnav="${c.name}" class="${activeFilter===c.name?"active":""}">${displayCat(c.name)}</button>`).join("")+
@@ -1269,7 +1301,7 @@ function renderNew(){ $("#newGrid").innerHTML=NEWIDS.map(id=>cardHTML(byId(id)))
 function fabricBlockHTML(f, withPhoto){
   const p=byId(f.id);
   const rows=[['fabricCompL',F(f,'comp')],['fabricWeightL',F(f,'gsm')],['fabricFeelL',F(f,'feel')],['fabricLiningL',F(f,'lining')],['fabricCareL',F(f,'care')]];
-  return `<div class="fabric-block"><h4>${t('fabricDetailsH')}</h4>${withPhoto?`<figure class="feat-fabric"><img src="${f.fabricImg}" alt="${esc(displayName(p))} — ${t('fabricCloseup')}" loading="lazy"><figcaption>${t('fabricCloseup')} — ${esc(F(f,'fabric'))}</figcaption></figure>`:""}<dl>${rows.map(r=>`<div><dt>${t(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join("")}</dl>${withPhoto?`<p class="fabric-demo">${t('fabricDemoNote')}</p>`:""}</div>`;
+  return `<div class="fabric-block"><h4>${t('fabricDetailsH')}</h4>${withPhoto?`<figure class="feat-fabric"><img data-zoom="tap" src="${f.fabricImg}" alt="${esc(displayName(p))} — ${t('fabricCloseup')}" loading="lazy"><figcaption>${t('fabricCloseup')} — ${esc(F(f,'fabric'))}</figcaption></figure>`:""}<dl>${rows.map(r=>`<div><dt>${t(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join("")}</dl>${withPhoto?`<p class="fabric-demo">${t('fabricDemoNote')}</p>`:""}</div>`;
 }
 function featCardHTML(f){
   const p=byId(f.id); if(!p) return "";
@@ -1277,7 +1309,7 @@ function featCardHTML(f){
   const gal=[{src:f.studio,alt:p.name+" — premium studio photo (demo)"},{src:f.fabricImg,alt:p.name+" — fabric close-up (demo)"},{src:p.local,alt:p.name+" — real photo from the shop"}];
   return `<article class="feat-item" data-feat="${f.id}">
     <div class="feat-gal">
-      <div class="main" data-gal="studio"><img data-fmain="${f.id}" src="${gal[0].src}" alt="${esc(gal[0].alt)}" loading="lazy"></div>
+      <div class="main" data-gal="studio"><img data-fmain="${f.id}" data-zoom="tap" src="${gal[0].src}" alt="${esc(gal[0].alt)}" loading="lazy"><span class="zoom-hint">${t('zoomHint')}</span></div>
       <div class="feat-thumbs">${gal.map((g,i)=>`<button class="${i===0?"on":""}" data-fthumb="${f.id}:${i}" aria-label="View photo ${i+1}"><img src="${g.src}" alt="${esc(g.alt)}"></button>`).join("")}</div>
       <p class="feat-note">${t('featGalNote')}</p>
     </div>
@@ -1352,7 +1384,7 @@ function openProduct(id){
   $("#pdWrap").innerHTML=`
   <div class="pd">
     <div class="pd-gallery">
-      <div class="main${f?" tall":""}"><img id="pdMainImg" src="${gal[0].local}" alt="${esc(displayName(p))}"${gal[0].pos?` style="object-position:${gal[0].pos}"`:""}></div>
+      <div class="main${f?" tall":""}"><img id="pdMainImg" data-zoom="tap" src="${gal[0].local}" alt="${esc(displayName(p))}"${gal[0].pos?` style="object-position:${gal[0].pos}"`:""}></div>
       ${gal.length>1?`<div class="pd-thumbs">${gal.map((g,i)=>`<button class="${i===0?"on":""}" data-thumb="${i}" aria-label="View photo ${i+1}"><img src="${g.local}" alt="${esc(g.name)}"></button>`).join("")}</div>`:""}
     </div>
     <div class="pd-info">
@@ -1595,6 +1627,103 @@ function closeSizeChart(){
   chartModalOpen=false; chartModalFid=null;
   $("#chartModal").classList.remove("open"); $("#chartOverlay").classList.remove("open");
 }
+
+/* ================= Hero slideshow — 5 featured dresses ================= */
+const HERO_SLIDES=FEATURED.map(f=>({f,p:byId(f.id)})).filter(s=>s.p);
+let heroIdx=0,heroTimer=null,heroPaused=false,heroTouchX=0,heroTouchY=0;
+function heroBuild(){
+  const box=$("#heroSlides"); if(!box||!HERO_SLIDES.length) return;
+  box.innerHTML=HERO_SLIDES.map((s,i)=>`<div class="hero-slide${i===0?" on":""}" data-slide="${i}"><img data-zoom="tap" src="${s.f.studio}" alt="${esc(displayName(s.p))} — premium studio photo (demo)"${i===0?' fetchpriority="high"':' loading="lazy"'}></div>`).join("")
+    +`<button class="hero-arrow prev" type="button" aria-label="Previous dress">‹</button>`
+    +`<button class="hero-arrow next" type="button" aria-label="Next dress">›</button>`
+    +`<div class="hero-dots">${HERO_SLIDES.map((s,i)=>`<button type="button" data-dot="${i}" class="${i===0?"on":""}" aria-label="Show dress ${i+1}"></button>`).join("")}</div>`;
+  box.querySelector(".prev").addEventListener("click",()=>{heroGo(heroIdx-1);});
+  box.querySelector(".next").addEventListener("click",()=>{heroGo(heroIdx+1);});
+  box.querySelectorAll("[data-dot]").forEach(d=>d.addEventListener("click",()=>heroGo(+d.dataset.dot)));
+  box.addEventListener("mouseenter",()=>{heroPaused=true;});
+  box.addEventListener("mouseleave",()=>{heroPaused=false;heroRestart();});
+  box.addEventListener("touchstart",e=>{const t=e.touches[0];heroTouchX=t.clientX;heroTouchY=t.clientY;},{passive:true});
+  box.addEventListener("touchend",e=>{
+    const t=e.changedTouches[0],dx=t.clientX-heroTouchX,dy=t.clientY-heroTouchY;
+    if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){ heroGo(dx<0?heroIdx+1:heroIdx-1); }
+  },{passive:true});
+}
+function heroCaption(){
+  const s=HERO_SLIDES[heroIdx]; if(!s) return;
+  const cap=$("#heroCap"); if(cap) cap.innerHTML=`<span><b>${esc(displayName(s.p))}</b></span><span>${fmt(s.f.price)} · ${t('demoPrice')}</span>`;
+}
+function heroGo(i){
+  if(!HERO_SLIDES.length) return;
+  heroIdx=((i%HERO_SLIDES.length)+HERO_SLIDES.length)%HERO_SLIDES.length;
+  $$("#heroSlides .hero-slide").forEach((el,j)=>el.classList.toggle("on",j===heroIdx));
+  $$("#heroSlides [data-dot]").forEach((el,j)=>el.classList.toggle("on",j===heroIdx));
+  heroCaption(); heroRestart();
+}
+function heroRestart(){ clearInterval(heroTimer); heroTimer=setInterval(()=>{ if(!heroPaused&&!document.hidden) heroGo(heroIdx+1); },5000); }
+heroBuild(); heroCaption(); heroRestart();
+
+/* ================= Image magnifier — hover lens (desktop) + tap zoom (touch) ================= */
+const ZOOM_LEVEL=2;
+let zoomImg=null,zoomTouch=false,zoomTX=0,zoomTY=0,zoomX=0,zoomY=0,zoomRAF=null,zoomShown=false;
+function zoomLensEl(){ let el=document.getElementById("zoomLens"); if(!el){ el=document.createElement("div"); el.id="zoomLens"; document.body.appendChild(el);} return el; }
+function zoomPos(str){
+  const parts=String(str||"50% 50%").trim().split(/\s+/);
+  const val=(v,d)=>{ v=String(v||""); if(v.indexOf("%")>=0) return parseFloat(v)/100; if(v==="left"||v==="top") return 0; if(v==="right"||v==="bottom") return 1; if(v==="center") return .5; return d; };
+  return [val(parts[0],.5),val(parts[1],.5)];
+}
+function zoomContentRect(img){
+  const r=img.getBoundingClientRect(),nw=img.naturalWidth||r.width,nh=img.naturalHeight||r.height;
+  const cs=getComputedStyle(img),fit=cs.objectFit||"cover";
+  const scale=fit==="contain"?Math.min(r.width/nw,r.height/nh):Math.max(r.width/nw,r.height/nh);
+  const cw=nw*scale,ch=nh*scale,pos=zoomPos(cs.objectPosition);
+  return {x:r.left+(r.width-cw)*pos[0],y:r.top+(r.height-ch)*pos[1],w:cw,h:ch};
+}
+function zoomTick(){
+  zoomRAF=null;
+  if(!zoomImg||!zoomShown) return;
+  const el=zoomLensEl(),R=el.offsetWidth/2;
+  zoomX+=(zoomTX-zoomX)*.35; zoomY+=(zoomTY-zoomY)*.35;
+  const c=zoomContentRect(zoomImg),cx=zoomX-c.x,cy=zoomY-c.y;
+  if(cx<0||cy<0||cx>c.w||cy>c.h){ zoomHide(); return; }
+  el.style.backgroundImage='url("'+(zoomImg.currentSrc||zoomImg.src)+'")';
+  el.style.backgroundSize=(c.w*ZOOM_LEVEL)+"px "+(c.h*ZOOM_LEVEL)+"px";
+  el.style.backgroundPosition=(-(cx*ZOOM_LEVEL-R))+"px "+(-(cy*ZOOM_LEVEL-R))+"px";
+  el.style.left=zoomX+"px"; el.style.top=zoomY+"px"; el.style.display="block";
+  if(Math.abs(zoomTX-zoomX)>.4||Math.abs(zoomTY-zoomY)>.4) zoomRAF=requestAnimationFrame(zoomTick);
+}
+function zoomShow(img,x,y){
+  zoomImg=img; zoomTX=x; zoomTY=y;
+  if(!zoomShown){ zoomX=x; zoomY=y; zoomShown=true; }
+  if(!zoomRAF) zoomRAF=requestAnimationFrame(zoomTick);
+}
+function zoomHide(){
+  zoomShown=false; zoomImg=null; zoomTouch=false;
+  const el=document.getElementById("zoomLens"); if(el) el.style.display="none";
+  if(zoomRAF){ cancelAnimationFrame(zoomRAF); zoomRAF=null; }
+}
+document.addEventListener("pointermove",e=>{
+  if(e.pointerType!=="mouse") return;
+  const img=e.target&&e.target.closest?e.target.closest("img[data-zoom]"):null;
+  if(!img){ if(!zoomTouch) zoomHide(); return; }
+  zoomShow(img,e.clientX,e.clientY);
+});
+document.addEventListener("touchstart",e=>{
+  const img=e.target&&e.target.closest?e.target.closest('img[data-zoom="tap"]'):null;
+  if(!img){ zoomHide(); return; }
+  const t=e.touches[0];
+  zoomTouchAt=Date.now();
+  if(zoomShown&&zoomImg===img){ zoomHide(); return; }
+  zoomTouch=true; zoomShow(img,t.clientX,t.clientY);
+},{passive:true});
+document.addEventListener("touchmove",e=>{
+  if(!zoomTouch||!zoomImg) return;
+  const t=e.touches[0]; zoomTX=t.clientX; zoomTY=t.clientY;
+  if(!zoomRAF) zoomRAF=requestAnimationFrame(zoomTick);
+},{passive:true});
+let zoomTouchAt=0;
+window.addEventListener("scroll",()=>{ if(zoomShown&&Date.now()-zoomTouchAt>800) zoomHide(); },{passive:true,capture:true});
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") zoomHide(); });
+
 applyLang();
 </script>
 </body>
