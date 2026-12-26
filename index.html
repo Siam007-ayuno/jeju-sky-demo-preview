@@ -210,7 +210,12 @@ header.site{position:sticky;top:0;z-index:50;background:var(--paper)}
 .sort-wrap{margin-left:auto;font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px}
 .sort-wrap select{height:40px;border:1px solid var(--ink);padding:0 10px;font-size:13px;background:var(--paper);font-family:var(--sans);cursor:pointer}
 .grid-wrap{padding:28px 0 8px}
-@media(max-width:899px){.filter-bar{top:var(--hdrH,150px)}}
+@media(max-width:899px){.filter-bar{top:var(--hdrH,150px)}.filter-bar .sort-wrap{display:none}}
+.tb-search{flex:1;min-width:0;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--ink);height:40px}
+.tb-search svg{width:18px;height:18px;flex-shrink:0;color:var(--ink)}
+.tb-search input{border:none;outline:none;flex:1;font-size:14px;background:transparent;font-family:var(--sans);min-width:0;height:100%}
+.tb-search input::placeholder{color:var(--muted)}
+@media(min-width:900px){.fsec-sort{display:none}}
 
 /* Filter drawer */
 .fsec{border-bottom:1px solid var(--line)}
@@ -553,11 +558,11 @@ body.no-sticky .sticky-bar{display:none}
       <p class="result-count" id="resultCount"></p>
     </div>
     <div class="filter-bar" id="filterBar">
+      <div class="tb-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
+        <input type="search" id="tbSearch" placeholder="Search products" data-i18n-ph="searchPhHdr" aria-label="Search products" autocomplete="off">
+      </div>
       <button class="filter-open" id="filterOpen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="7" x2="20" y2="7"/><circle cx="9" cy="7" r="2.2"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="15" cy="17" r="2.2"/></svg><span data-i18n="filtersLbl">Filters:</span></button>
-      <button class="fpill" data-fpill="colour" data-i18n="colour">Colour</button>
-      <button class="fpill" data-fpill="fabric" data-i18n="fabric">Fabric</button>
-      <button class="fpill" data-fpill="price" data-i18n="price">Price</button>
-      <button class="fpill" data-fpill="size" data-i18n="size">Size</button>
       <label class="sort-wrap"><span data-i18n="sortBy">Sort By:</span>
         <select id="sortSelect" aria-label="Sort products">
           <option value="newest" data-i18n="sortNewest">Newest</option>
@@ -1433,6 +1438,7 @@ homeCrumb:"Home",
 results:"{n} RESULTS",
 filtersLbl:"Filters:",
 sortBy:"Sort By:",
+sortH:"Sort",
 sortNewest:"Newest",
 sortPriceDesc:"Price: High to Low",
 sortPriceAsc:"Price: Low to High",
@@ -1503,6 +1509,7 @@ homeCrumb:"হোম",
 results:"{n}টি ফলাফল",
 filtersLbl:"ফিল্টার:",
 sortBy:"সাজান:",
+sortH:"সাজান",
 sortNewest:"নতুন",
 sortPriceDesc:"দাম: বেশি থেকে কম",
 sortPriceAsc:"দাম: কম থেকে বেশি",
@@ -1797,7 +1804,9 @@ function renderFilterDrawer(){
   const sizeRows=SIZES.map(s=>opt("size",s,s)).join("");
   const priceRows=o.prices.map(pr=>opt("price",pr[0],pr[1])).join("");
   const hasSizesInScope=scope.some(hasSizes);
+  const sortRows=[["newest",t('sortNewest')], ["price-desc",t('sortPriceDesc')], ["price-asc",t('sortPriceAsc')]].map(s=>`<button class="fopt${sortMode===s[0]?" on":""}" data-sort="${s[0]}"><span class="box">✓</span><span class="fname">${s[1]}</span></button>`).join("");
   $("#filterBody").innerHTML=
+    `<section class="fsec fsec-sort" data-fsec="sort"><button class="fsec-head" data-fsec-toggle="sort">${t('sortH')} <span>›</span></button><div class="fsec-body">${sortRows}</div></section>`+
     (o.colours.length?`<section class="fsec" data-fsec="colour"><button class="fsec-head" data-fsec-toggle="colour">${t('colour')} <span>›</span></button><div class="fsec-body">${colourRows}</div></section>`:"")+
     (o.fabrics.length?`<section class="fsec" data-fsec="fabric"><button class="fsec-head" data-fsec-toggle="fabric">${t('fabric')} <span>›</span></button><div class="fsec-body">${fabricRows}</div></section>`:"")+
     (hasSizesInScope?`<section class="fsec" data-fsec="size"><button class="fsec-head" data-fsec-toggle="size">${t('size')} <span>›</span></button><div class="fsec-body">${sizeRows}</div></section>`:"")+
@@ -2164,6 +2173,8 @@ document.addEventListener("click",e=>{
   if(fopt){ const parts=fopt.dataset.fopt.split(":"); const g=parts[0], val=parts[1];
     if(staged[g].has(val)) staged[g].delete(val); else staged[g].add(val);
     renderFilterDrawer(); return; }
+  const srt=e.target.closest("[data-sort]");
+  if(srt){ sortMode=srt.dataset.sort; renderFilterBar(); renderGrid(true); renderFilterDrawer(); return; }
   const fsecT=e.target.closest("[data-fsec-toggle]");
   if(fsecT){ const sec=fsecT.closest(".fsec"); if(sec) sec.classList.toggle("closed"); return; }
   const acc=e.target.closest("[data-acc]");
@@ -2242,13 +2253,15 @@ document.addEventListener("click",e=>{
 $("#sortSelect").addEventListener("change",e=>{ sortMode=e.target.value; renderGrid(true); });
 const headerSearch=q=>{
   searchQuery=q;
-  const a=$("#hdrSearch"), b=$("#hdrSearchM");
+  const a=$("#hdrSearch"), b=$("#hdrSearchM"), c=$("#tbSearch");
   if(a&&a.value!==q) a.value=q;
   if(b&&b.value!==q) b.value=q;
+  if(c&&c.value!==q) c.value=q;
   if(activeView!=="shop"){ goShop("All"); } else renderGrid(true);
 };
 $("#hdrSearch").addEventListener("input",e=>headerSearch(e.target.value));
 $("#hdrSearchM").addEventListener("input",e=>headerSearch(e.target.value));
+$("#tbSearch").addEventListener("input",e=>headerSearch(e.target.value));
 const doSearch=()=>{ closeMenu(); goShop("All"); setTimeout(()=>{ const s=$("#hdrSearch"); if(s) s.focus(); else { const m=$("#hdrSearchM"); if(m) m.focus(); } },80); };
 $("#menuSearchBtn").addEventListener("click",doSearch);
 $("#accountBtn").addEventListener("click",()=>toast(t('accountSoon')));
