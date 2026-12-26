@@ -51,7 +51,6 @@ html[lang="bn"] body,html[lang="bn"] button,html[lang="bn"] input,html[lang="bn"
 header.site{position:sticky;top:0;z-index:50;background:var(--paper)}
 .hdr-row1{display:flex;align-items:center;gap:20px;height:64px}
 .wordmark{text-decoration:none;line-height:1;flex-shrink:0;font-weight:800;font-size:18px;letter-spacing:.02em;text-transform:uppercase}
-.wordmark small{display:block;font-size:9px;font-weight:600;letter-spacing:.3em;color:var(--muted);margin-top:3px}
 .hdr-search{flex:1;display:flex;align-items:center;gap:10px;max-width:520px;margin:0 auto;border-bottom:1px solid var(--ink);height:40px}
 .hdr-search svg{width:18px;height:18px;flex-shrink:0;color:var(--ink)}
 .hdr-search input{border:none;outline:none;flex:1;font-size:14px;background:transparent;font-family:var(--sans);min-width:0;height:100%}
@@ -229,7 +228,7 @@ header.site{position:sticky;top:0;z-index:50;background:var(--paper)}
 
 /* ============ Product page ============ */
 .pd{padding:24px 0 8px;display:grid;gap:28px}
-.pd-gallery .main{position:relative;overflow:hidden;background:var(--surface);aspect-ratio:3/4;cursor:zoom-in}
+.pd-gallery .main{position:relative;overflow:hidden;background:var(--surface);aspect-ratio:3/4;cursor:default}
 .pd-gallery .main img{width:100%;height:100%;object-fit:cover}
 .expand-btn{position:absolute;top:10px;right:10px;width:40px;height:40px;background:rgba(255,255,255,.95);border:1px solid var(--line);font-size:18px;cursor:pointer;z-index:2;color:var(--ink)}
 .pd-thumbs{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
@@ -247,6 +246,39 @@ header.site{position:sticky;top:0;z-index:50;background:var(--paper)}
 .qty span{min-width:40px;text-align:center;font-weight:700}
 .size-row select{flex:1;height:46px;border:1px solid var(--ink);padding:0 12px;font-size:14px;background:var(--paper);font-family:var(--sans);cursor:pointer}
 .size-row select.invalid{border-color:var(--accent);border-width:2px}
+.size-pills{display:flex;flex-wrap:wrap;gap:8px}
+.size-pill{min-width:40px;height:32px;padding:0 10px;border:1px solid var(--ink);
+  background:var(--paper);font:700 13px var(--sans);cursor:pointer;color:var(--ink)}
+.size-pill.on{background:var(--ink);color:#fff}
+.size-pills.invalid .size-pill{border-color:var(--accent);border-width:2px}
+.opt-row{display:flex;align-items:center;gap:14px;margin:0 0 16px;flex-wrap:wrap}
+.opt-row>label{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;min-width:70px}
+.colour-swatches{display:flex;gap:8px;margin-left:6px}
+.swatch{width:26px;height:26px;border-radius:50%;border:2px solid #fff;
+  outline:1px solid var(--line);cursor:pointer;padding:0}
+.swatch.on{outline:2px solid var(--ink);outline-offset:1px}
+.fabric-sample{display:flex;align-items:center;gap:8px}
+.fabric-swatch{width:36px;height:36px;border:1px solid var(--line);flex:none;
+  background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.22) 0 2px,transparent 2px 5px),
+  repeating-linear-gradient(-45deg,rgba(0,0,0,.10) 0 2px,transparent 2px 5px)}
+.fabric-name{font:600 13px var(--sans);color:var(--ink)}
+.zoom-btn{position:absolute;left:10px;top:10px;z-index:2;display:inline-flex;align-items:center;
+  gap:6px;background:rgba(255,255,255,.95);border:1px solid var(--line);font-size:11px;
+  font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;cursor:pointer;color:var(--ink)}
+.zoom-btn svg{width:14px;height:14px}
+.pd-thumb{position:relative;display:inline-block}
+.thumb-zoom{position:absolute;right:4px;top:4px;width:26px;height:26px;background:rgba(255,255,255,.95);
+  border:1px solid var(--line);cursor:pointer;z-index:2;display:flex;align-items:center;
+  justify-content:center;font-size:13px;color:var(--ink);padding:0}
+.thumb-zoom svg{width:13px;height:13px}
+.pd-thumbs button.thumb-zoom{width:26px;height:26px}
+.card-zoom{position:absolute;top:10px;left:10px;z-index:2;width:38px;height:38px;border-radius:50%;
+  border:1px solid var(--line);background:rgba(255,255,255,.96);cursor:pointer;display:flex;
+  align-items:center;justify-content:center;color:var(--ink);padding:0;opacity:0;transition:opacity .2s ease}
+.card-zoom svg{width:17px;height:17px}
+.card:hover .card-zoom{opacity:1}
+@media(hover:none){.card-zoom{opacity:1}}
+.qv-media{position:relative}
 .pd-code{font-size:13px;color:var(--muted);margin:0 0 8px}
 .pd-code b{color:var(--ink)}
 .find-store{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;text-decoration:underline;text-underline-offset:4px;margin-bottom:22px;background:none;border:none;cursor:pointer;color:var(--ink);padding:0}
@@ -420,8 +452,6 @@ body.no-sticky .sticky-bar{display:none}
 /* ---------- Image magnifier — circular lens, marigold ring ---------- */
 #zoomLens{position:fixed;width:180px;height:180px;border-radius:50%;border:2px solid var(--accent);box-shadow:0 14px 34px rgba(0,0,0,.30),inset 0 0 0 1px rgba(255,255,255,.55);background-repeat:no-repeat;background-color:var(--paper);pointer-events:none;z-index:200;display:none;transform:translate(-50%,-50%)}
 @media (max-width:700px){#zoomLens{width:150px;height:150px}}
-.zoom-hint{position:absolute;left:10px;top:10px;z-index:2;background:rgba(255,255,255,.95);border:1px solid var(--line);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;pointer-events:none}
-@media (hover:hover){.zoom-hint{opacity:0;transition:opacity .25s ease}.pd-gallery .main:hover .zoom-hint{opacity:1}}
 </style>
 </head>
 <body>
@@ -429,7 +459,7 @@ body.no-sticky .sticky-bar{display:none}
 <header class="site">
   <div class="wrap-wide hdr-row1">
     <button class="burger" id="burger" aria-label="Open menu"><span></span><span></span><span></span></button>
-    <a class="wordmark" href="#" data-nav="home">Jeju Sky Shop<small>Uttara · Dhaka</small></a>
+    <a class="wordmark" href="#" data-nav="home">Jeju Sky</a>
     <div class="hdr-search">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
       <input type="search" id="hdrSearch" placeholder="Search products" data-i18n-ph="searchPhHdr" aria-label="Search products" autocomplete="off">
@@ -1304,7 +1334,7 @@ const NEWIDS=[57,56,55,54,53,52,51];
 const $=s=>document.querySelector(s);
 const $$=s=>document.querySelectorAll(s);
 const byId=id=>PRODUCTS.find(p=>p.id==id);
-let activeFilter="All", activeView="home", currentProduct=null, pdQty=1;
+let activeFilter="All", activeView="home", currentProduct=null, pdQty=1, pdSizeSel="", qvSizeSel="";
 let cart={}, wishlist=[];
 let lastOrder=null; /* Last placed demo order, so the confirmation view can re-render on language toggle. */
 try{ cart=JSON.parse(localStorage.getItem("jeju_cart_preview")||"{}")||{}; }catch(e){ cart={}; }
@@ -1373,21 +1403,7 @@ document.addEventListener("pointermove",e=>{
   if(!img){ if(!zoomTouch) zoomHide(); return; }
   zoomShow(img,e.clientX,e.clientY);
 });
-document.addEventListener("touchstart",e=>{
-  const img=e.target&&e.target.closest?e.target.closest('img[data-zoom="tap"]'):null;
-  if(!img){ zoomHide(); return; }
-  const t=e.touches[0];
-  zoomTouchAt=Date.now();
-  if(zoomShown&&zoomImg===img){ zoomHide(); return; }
-  zoomTouch=true; zoomShow(img,t.clientX,t.clientY);
-},{passive:true});
-document.addEventListener("touchmove",e=>{
-  if(!zoomTouch||!zoomImg) return;
-  const t=e.touches[0]; zoomTX=t.clientX; zoomTY=t.clientY;
-  if(!zoomRAF) zoomRAF=requestAnimationFrame(zoomTick);
-},{passive:true});
-let zoomTouchAt=0;
-window.addEventListener("scroll",()=>{ if(zoomShown&&Date.now()-zoomTouchAt>800) zoomHide(); },{passive:true,capture:true});
+window.addEventListener("scroll",()=>{ if(zoomShown) zoomHide(); },{passive:true,capture:true});
 document.addEventListener("keydown",e=>{ if(e.key==="Escape") zoomHide(); });
 
 /* ================= Aarong-inspired rebuild — new i18n keys ================= */
@@ -1558,6 +1574,22 @@ const COLOURS=[
 ];
 const colourOf=p=>{ const n=p.name; for(let i=0;i<COLOURS.length;i++){ const c=COLOURS[i]; if(c[2].some(k=>n.indexOf(k)>=0)) return c[0]; } return null; };
 const colourHex=c=>{ const f=COLOURS.find(x=>x[0]===c); return f?f[1]:"#999"; };
+/* Colours of this product's own gallery family — real data only, deduped. */
+function colourOptionsFor(gal){
+  const seen=new Map();
+  gal.forEach(g=>{
+    const prod=PRODUCTS.find(x=>x.local===g.local);
+    const c=prod?colourOf(prod):null;
+    if(c && !seen.has(c)) seen.set(c,{colour:c,hex:colourHex(c),id:prod.id});
+  });
+  return [...seen.values()];
+}
+function sizePillsHTML(pre){
+  return SIZES.map(s=>`<button type="button" class="size-pill${pre===s?" on":""}" data-size-pill="${s}">${s}</button>`).join("");
+}
+function swatchesHTML(opts, current){
+  return opts.map(o=>`<button type="button" class="swatch${o.colour===current?" on":""}" style="background:${o.hex}" data-colour="${o.colour}" data-colour-id="${o.id}" aria-label="Colour ${o.colour}" title="${o.colour}"></button>`).join("");
+}
 const fabricOf=p=>{ const f=featOf(p.id); if(!f) return null; return /georgette/i.test(f.comp)?"Georgette":"Cotton"; };
 const priceOf=p=>{ const f=featOf(p.id); return f?f.price:null; };
 const priceBucketOf=p=>{ const pr=priceOf(p); if(pr===null) return "enquiry"; if(pr<1500) return "under"; if(pr<=2000) return "mid"; return "over"; };
@@ -1674,6 +1706,7 @@ function cardHTML(p){
   const f=featOf(p.id);
   return `<article class="card" data-open="${p.id}">
     <div class="ph"><img data-zoom src="${p.local}" alt="${esc(p.name)}" loading="lazy"${p.pos?` style="object-position:${p.pos}"`:""}>
+    <button class="card-zoom" data-qv="${p.id}" aria-label="${t('quickView')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg></button>
     <button class="heart-btn${wished?" on":""}" data-wish="${p.id}" aria-label="${t('saveWishAria')}">${wished?"♥":"♡"}</button>
     <button class="qv-bar" data-qv="${p.id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.6"/></svg>${t('quickView')}</button></div>
     <div class="bd"><h3>${esc(displayName(p))}</h3>
@@ -1800,18 +1833,19 @@ function specTableHTML(p,f){
 }
 function openProduct(id){
   const p=byId(id); if(!p) return;
-  currentProduct=p; pdQty=1;
+  currentProduct=p; pdQty=1; pdSizeSel="";
   const gal=galleryFor(p);
   const wished=wishlist.includes(p.id);
   const f=featOf(p.id);
   const hasSize=hasSizes(p);
+  const fabName=f?F(f,'fabric').split(" · ")[0]:"";
   $("#pdCrumbCat").textContent=displayCat(p.cat);
   $("#pdCrumbName").textContent=displayName(p);
   $("#pdWrap").innerHTML=`
   <div class="pd">
     <div class="pd-gallery">
-      <div class="main"><img id="pdMainImg" data-zoom="tap" src="${gal[0].local}" alt="${esc(displayName(p))}"${gal[0].pos?` style="object-position:${gal[0].pos}"`:""}><button class="expand-btn" id="pdExpand" aria-label="View full screen">⤢</button><span class="zoom-hint">${t('zoomHint')}</span></div>
-      ${gal.length>1?`<div class="pd-thumbs">${gal.map((g,i)=>`<button class="${i===0?"on":""}" data-thumb="${i}" aria-label="View photo ${i+1}"><img src="${g.local}" alt="${esc(g.name)}"></button>`).join("")}</div>`:""}
+      <div class="main"><img id="pdMainImg" data-zoom src="${gal[0].local}" alt="${esc(displayName(p))}"${gal[0].pos?` style="object-position:${gal[0].pos}"`:""}><button class="zoom-btn" id="pdZoom" data-zoom-btn="0" aria-label="${t('zoomHint')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>${t('zoomHint')}</button><button class="expand-btn" id="pdExpand" aria-label="View full screen">⤢</button></div>
+      ${gal.length>1?`<div class="pd-thumbs">${gal.map((g,i)=>`<span class="pd-thumb"><button class="${i===0?"on":""}" data-thumb="${i}" aria-label="View photo ${i+1}"><img src="${g.local}" alt="${esc(g.name)}"></button><button class="thumb-zoom" data-thumb-zoom="${i}" aria-label="${t('zoomHint')} ${i+1}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg></button></span>`).join("")}</div>`:""}
     </div>
     <div class="pd-info">
       <h1>${esc(displayName(p))}</h1>
@@ -1820,9 +1854,7 @@ function openProduct(id){
       <div class="qty-row"><label>${t('qtyLbl')}</label>
         <span class="qty"><button id="pdDec" aria-label="Decrease quantity">−</button><span id="pdQty">1</span><button id="pdInc" aria-label="Increase quantity">+</button></span>
       </div>
-      ${hasSize?`<div class="size-row"><label>${t('size')}</label>
-        <select id="pdSize" aria-label="Size"><option value="">${t('sizeChoose')}</option>${SIZES.map(s=>`<option value="${s}">${s}</option>`).join("")}</select>
-      </div>`:""}
+      ${hasSize?`<div class="opt-row"><label>${t('size')}</label><div class="size-pills" data-size-pills>${sizePillsHTML("")}</div><label>${t('colour')}</label><div class="colour-swatches">${swatchesHTML(colourOptionsFor(gal),colourOf(p))}</div>${fabName?`<label>${t('specFabric')}</label><div class="fabric-sample" data-fabric-sample><span class="fabric-swatch" style="background-color:${colourHex(colourOf(p))}"></span><span class="fabric-name">${esc(fabName)}</span></div>`:""}</div>`:""}
       <p class="pd-code">${t('productCode')}: <b>JS-${String(p.id).padStart(3,"0")}</b></p>
       <button class="find-store" id="pdFindStore"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.1-7-11a7 7 0 0 1 14 0c0 5.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>${t('findInStore')}</button>
       <div class="pd-actions">
@@ -1870,13 +1902,15 @@ function openQuickView(id){
   const hasSize=hasSizes(p);
   const wished=wishlist.includes(p.id);
   const preSize=cartSize[p.id]||"";
+  qvSizeSel=preSize;
+  const fabName=f?F(f,'fabric').split(" · ")[0]:"";
   $("#qvBody").innerHTML=`
-    <div class="qv-media"><img src="${gal[0].local}" alt="${esc(displayName(p))}"></div>
+    <div class="qv-media"><img src="${gal[0].local}" alt="${esc(displayName(p))}"><button class="zoom-btn" data-qv-zoom="${p.id}" aria-label="${t('zoomHint')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>${t('zoomHint')}</button></div>
     <div class="qv-info">
       <h3>${esc(displayName(p))}</h3>
       <p class="qv-price">${f?priceFmt(f.price)+' <span class="demo-tag">'+t('demoPrice')+'</span>':t('priceEnquiry')+' <span class="enq-note">'+t('askPrice')+'</span>'}</p>
       <p class="qv-note">${esc(benefitOf(p))}</p>
-      ${hasSize?`<div class="size-row"><label>${t('size')}</label><select id="qvSize" aria-label="Size"><option value="">${t('sizeChoose')}</option>${SIZES.map(s=>`<option value="${s}"${preSize===s?" selected":""}>${s}</option>`).join("")}</select></div>`:""}
+      ${hasSize?`<div class="opt-row"><label>${t('size')}</label><div class="size-pills" data-size-pills>${sizePillsHTML(preSize)}</div><label>${t('colour')}</label><div class="colour-swatches">${swatchesHTML(colourOptionsFor(gal),colourOf(p))}</div>${fabName?`<label>${t('specFabric')}</label><div class="fabric-sample" data-fabric-sample><span class="fabric-swatch" style="background-color:${colourHex(colourOf(p))}"></span><span class="fabric-name">${esc(fabName)}</span></div>`:""}</div>`:""}
       <p class="pd-code">${t('productCode')}: <b>JS-${String(p.id).padStart(3,"0")}</b></p>
       <div class="qv-actions"><button class="btn" id="qvAdd" data-qv-add="${p.id}">${t('addToBag')}</button>
       <button class="sq-btn${wished?" on":""}" id="qvWish" data-qv-wish="${p.id}" aria-label="${t('saveWishAria')}">${wished?"♥":"♡"}</button></div>
@@ -2126,12 +2160,30 @@ document.addEventListener("click",e=>{
     $$("#pdWrap [data-thumb]").forEach(b=>b.classList.remove("on")); th.classList.add("on"); return; }
   if(e.target.closest("#pdInc")){ setPdQty(pdQty+1); return; }
   if(e.target.closest("#pdDec")){ setPdQty(pdQty-1); return; }
+  const zb=e.target.closest("[data-zoom-btn]");
+  if(zb){ const thumbs=$$("#pdWrap [data-thumb]"); let idx=+zb.dataset.zoomBtn||0;
+    if(zb.id==="pdZoom"){ idx=0; thumbs.forEach((b,i)=>{ if(b.classList.contains("on")) idx=i; }); }
+    openLightbox(idx); return; }
+  const tz=e.target.closest("[data-thumb-zoom]");
+  if(tz){ openLightbox(+tz.dataset.thumbZoom); return; }
+  const pill=e.target.closest("[data-size-pill]");
+  if(pill){ const row=pill.closest("[data-size-pills]"); if(row){ row.querySelectorAll(".size-pill").forEach(b=>b.classList.toggle("on",b===pill)); row.classList.remove("invalid"); }
+    if(pill.closest("#qvBody")) qvSizeSel=pill.dataset.sizePill; else pdSizeSel=pill.dataset.sizePill; return; }
+  const sw=e.target.closest("[data-colour]");
+  if(sw){ const cid=+sw.dataset.colourId;
+    const row=sw.closest(".colour-swatches"); if(row){ row.querySelectorAll(".swatch").forEach(b=>b.classList.toggle("on",b===sw)); }
+    if(sw.closest("#qvBody")){ const qa=$("#qvAdd"); const qid=qa?+qa.dataset.qvAdd:0;
+      if(qid && cid && cid!==qid){ closeQuickView(); openProduct(cid); } return; }
+    const cur=currentProduct;
+    if(cur && cid && cid!==cur.id){ openProduct(cid); return; }
+    if(cur){ const g2=galleryFor(cur); const idx=g2.findIndex(g=>g.id===cid);
+      if(idx>=0){ const img=$("#pdMainImg"); if(img) img.src=g2[idx].local; $$("#pdWrap [data-thumb]").forEach((b,i)=>b.classList.toggle("on",i===idx)); } }
+    return; }
   if(e.target.closest("#pdExpand")){ const thumbs=$$("#pdWrap [data-thumb]"); let idx=0; thumbs.forEach((b,i)=>{ if(b.classList.contains("on")) idx=i; }); openLightbox(idx); return; }
   if(e.target.closest("#pdMainImg")){ if(lastPointer==="touch") return; const thumbs=$$("#pdWrap [data-thumb]"); let idx=0; thumbs.forEach((b,i)=>{ if(b.classList.contains("on")) idx=i; }); openLightbox(idx); return; }
   if(e.target.closest("#pdAdd")){
-    const sel=$("#pdSize");
-    let size=null;
-    if(sel){ if(!sel.value){ sel.classList.add("invalid"); sel.focus(); toast(t('chooseSize')); return; } size=sel.value; }
+    let size=pdSizeSel;
+    if(hasSizes(currentProduct) && !size){ const row=$("#pdWrap [data-size-pills]"); if(row) row.classList.add("invalid"); toast(t('chooseSize')); return; }
     const im=$("#pdMainImg"); const fk=featKey(currentProduct.id);
     addToBag(currentProduct.id,pdQty,size||(fk?(featSize[fk]||"M"):null),im?relImg(im.getAttribute("src")):null); openCart(); return;
   }
@@ -2146,12 +2198,14 @@ document.addEventListener("click",e=>{
   }
   if(e.target.closest("#pdFindStore")){ openStoreModal(); return; }
   if(e.target.closest("#pdCrumbCat")){ goShop(currentProduct?currentProduct.cat:"All"); return; }
+  const qvz=e.target.closest("[data-qv-zoom]");
+  if(qvz){ const id=+qvz.dataset.qvZoom; closeQuickView(); openProduct(id); openLightbox(0); return; }
   const qv=e.target.closest("[data-qv]");
   if(qv){ openQuickView(qv.dataset.qv); return; }
   if(e.target.closest("#qvAdd")){
     const btn=e.target.closest("#qvAdd"); const id=+btn.dataset.qvAdd; const p=byId(id); if(!p) return;
-    const sel=$("#qvSize"); let size=null;
-    if(sel){ if(!sel.value){ sel.classList.add("invalid"); sel.focus(); toast(t('chooseSize')); return; } size=sel.value; }
+    let size=qvSizeSel;
+    if(hasSizes(p) && !size){ const row=$("#qvBody [data-size-pills]"); if(row) row.classList.add("invalid"); toast(t('chooseSize')); return; }
     const im=$("#qvBody .qv-media img");
     closeQuickView();
     const fk=featKey(id);
