@@ -1820,7 +1820,7 @@ function updateFilterDrawerUI(){
 }
 function openFilterDrawer(section){
   renderFilterDrawer();
-  if(section){ $$("#filterBody .fsec").forEach(s=>s.classList.toggle("closed", s.dataset.fsec!==section)); }
+  if(section){ $$("#filterBody .fsec").forEach(s=>s.classList.toggle("closed", s.dataset.fsec!==section && s.dataset.fsec!=="sort")); }
   $("#filterDrawer").classList.add("open"); $("#filterOverlay").classList.add("open");
 }
 function closeFilterDrawer(){ $("#filterDrawer").classList.remove("open"); $("#filterOverlay").classList.remove("open"); }
