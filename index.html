@@ -51,6 +51,8 @@ html[lang="bn"] body,html[lang="bn"] button,html[lang="bn"] input,html[lang="bn"
 header.site{position:sticky;top:0;z-index:50;background:var(--paper)}
 .hdr-row1{display:flex;align-items:center;gap:20px;height:64px}
 .wordmark{text-decoration:none;line-height:1;flex-shrink:0;font-weight:800;font-size:18px;letter-spacing:.02em;text-transform:uppercase}
+.wordmark img{display:block;height:34px;width:auto}
+.foot-logo{display:block;height:44px;width:auto;margin:0 0 16px}
 .hdr-search{flex:1;display:flex;align-items:center;gap:10px;max-width:520px;margin:0 auto;border-bottom:1px solid var(--ink);height:40px}
 .hdr-search svg{width:18px;height:18px;flex-shrink:0;color:var(--ink)}
 .hdr-search input{border:none;outline:none;flex:1;font-size:14px;background:transparent;font-family:var(--sans);min-width:0;height:100%}
@@ -78,6 +80,7 @@ header.site{position:sticky;top:0;z-index:50;background:var(--paper)}
 @media(max-width:899px){
   .hdr-row1{gap:10px;padding:0 12px}
   .wordmark{font-size:15px}
+  .wordmark img{height:30px}
   .burger{display:inline-flex;width:40px}
   .hdr-search{display:none}
   .region,#accountBtn{display:none}
@@ -461,7 +464,7 @@ body.no-sticky .sticky-bar{display:none}
 <header class="site">
   <div class="wrap-wide hdr-row1">
     <button class="burger" id="burger" aria-label="Open menu"><span></span><span></span><span></span></button>
-    <a class="wordmark" href="#" data-nav="home">Jeju Sky</a>
+    <a class="wordmark" href="#" data-nav="home"><img src="assets/jeju-sky-logo.webp" alt="Jeju Sky"></a>
     <div class="hdr-search">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
       <input type="search" id="hdrSearch" placeholder="Search products" data-i18n-ph="searchPhHdr" aria-label="Search products" autocomplete="off">
@@ -661,6 +664,7 @@ body.no-sticky .sticky-bar{display:none}
   </div>
 
   <div class="foot-bottom"><div class="wrap-wide">
+    <img class="foot-logo" src="assets/jeju-sky-logo.webp" alt="Jeju Sky">
     <div class="fb-row">
       <p class="copy" data-i18n="copyright">Copyright © 2026 Jeju Sky Shop. All rights reserved.</p>
       <div class="social">
