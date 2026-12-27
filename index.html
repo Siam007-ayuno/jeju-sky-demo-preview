@@ -114,6 +114,21 @@ header.site{position:sticky;top:0;z-index:50;background:var(--paper)}
   .hero-arrow{font-size:40px;padding:0 10px}
 }
 
+@media(min-width:900px){
+  /* Desktop hero — full portrait, no crop: split layout.
+     Portrait photo left (full height, contain), text panel right.
+     Mobile (<900px) keeps the full-bleed cover hero untouched. */
+  .hero-a{background:#f7f3ee}
+  .hero-slide{background:#f7f3ee}
+  .hero-slide img{width:auto;max-width:58%;height:100%;object-fit:contain;object-position:center}
+  .hero-overlay{left:auto;right:0;width:42%;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;padding:0 48px;background:#f7f3ee;color:var(--ink)}
+  .hero-overlay h1{font-size:clamp(28px,3vw,44px);text-shadow:none}
+  .hero-overlay p{font-size:16px;margin:16px 0 28px;text-shadow:none;color:#5b564f}
+  .hero-arrow{color:#1c1a18;text-shadow:none}
+  .hero-dots button{background:rgba(0,0,0,.28)}
+  .hero-dots button.on{background:#1c1a1a}
+}
+
 /* ============ Homepage sections ============ */
 .home-sec{padding:72px 0 8px}
 .sec-title{text-align:center;font-size:clamp(24px,3.2vw,32px);font-weight:700;color:var(--slate);text-transform:uppercase;letter-spacing:.05em;margin:0 0 36px}
