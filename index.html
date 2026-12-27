@@ -699,7 +699,7 @@ body.no-sticky .sticky-bar{display:none}
         <a href="tel:01780235990" aria-label="Call the shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></a>
       </div>
     </div>
-    <p class="fine" data-i18n-html="footFine">© 2026 Jeju Sky Shop. Shop-108 &amp; 109, RAK Tower, Jashim Uddin Road, Sector-3, Uttara, Dhaka. Demo concept by Obsidian. All 30 products use the shop's real photos. Demo ৳ prices are shown on 19 of the 30 pieces — the five featured dresses in full detail, and the same-garment photos that share their price; the other 11 pieces are on enquiry — no ratings or reviews are claimed. The featured dresses' studio and fabric photos are premium demo photos; real prices, sizes and photos to be confirmed with the shop. Cash on Delivery across Bangladesh.</p>
+    <p class="fine" data-i18n-html="footFine">© 2026 Jeju Sky Shop. Shop-108 &amp; 109, RAK Tower, Jashim Uddin Road, Sector-3, Uttara, Dhaka. Demo concept by Obsidian. All 31 products use the shop's real photos. Demo ৳ prices are shown on 19 of the 31 pieces — the five featured dresses in full detail, and the same-garment photos that share their price; the Slub Cotton Co-Ord Set shows its real ৳2,449 price; the other 11 pieces are on enquiry — no ratings or reviews are claimed. The featured dresses' studio and fabric photos are premium demo photos; real prices, sizes and photos to be confirmed with the shop. Cash on Delivery across Bangladesh.</p>
   </div></div>
 </footer>
 
@@ -834,7 +834,8 @@ const PRODUCTS=[
  {id:55, cat:"Shoes", name:"Colourful Striped Bow Sandals", benefit:"Bright striped bow sandals, flat and comfy.", local:"assets/real/pdf-03.jpg"},
  {id:56, cat:"Dresses", name:"Cream Paisley Kurti — Close-Up", benefit:"Cream and beige paisley kurti, close-up detail.", local:"assets/real/pdf-04.jpg"},
  {id:57, cat:"Bags", name:"Chrisbella Red Handbag Set", benefit:"Red handbag set with matching pouch.", local:"assets/real/pdf-05.jpg"},
- {id:61, cat:"Dresses", name:"Purple Kurti With Patterned Jacket", benefit:"Purple kurti with a printed jacket overlay.", local:"assets/real/pdf-09.jpg", pos:"center 0%"}
+ {id:61, cat:"Dresses", name:"Purple Kurti With Patterned Jacket", benefit:"Purple kurti with a printed jacket overlay.", local:"assets/real/pdf-09.jpg", pos:"center 0%"},
+ {id:62, cat:"Dresses", name:"Slub Cotton Co-Ord Set", benefit:"Premium slub cotton co-ord set — short kamiz with long pant, three-quarter sleeves.", local:"assets/real/coord-trio-4k.jpg", variants:[{colour:"Teal",hex:"#0E7C7B",local:"assets/real/coord-teal-4k.jpg"},{colour:"Parrot Green",hex:"#9ACD32",local:"assets/real/coord-parrot-4k.jpg"},{colour:"Lavender",hex:"#B7A6D9",local:"assets/real/coord-lavender-4k.jpg"}]}
 ];
 const CATS=[
  {name:"Dresses", label:"Dresses", img:"assets/real/p1.jpg"},
@@ -856,7 +857,8 @@ const FEATURED=[
  {id:54, price:1850, fabric:"Premium cotton · geometric block print", length:"42\u2033 long", fit:"Relaxed fit", chart:[["S","36\u2033","40\u2033"],["M","38\u2033","42\u2033"],["L","40\u2033","43\u2033"],["XL","42\u2033","44\u2033"]], quality:"Crisp block print that stays sharp after washing; black salwar included; reinforced side seams.", studio:"assets/premium/dress2-teal-studio.jpg", fabricImg:"assets/premium/dress2-teal-fabric.jpg", comp:"100% premium cotton", gsm:"120 GSM", feel:"Crisp, cool hand-feel; breathable", lining:"Unlined", care:"Gentle machine wash cold; dry in shade", note:"Premium cotton · 120 GSM", line:"Green like a monsoon afternoon, soft as cotton should be.",bn:{line:"বর্ষার বিকেলের মতো সবুজ, কটন যেমন নরম হওয়া উচিত তেমনই।",fabric:"প্রিমিয়াম কটন · জ্যামিতিক ব্লক প্রিন্ট",length:"42″ লম্বা",fit:"আরামদায়ক ফিট",quality:"ঝকঝকে ব্লক প্রিন্ট, ধোয়ার পরও তীক্ষ্ণ থাকে; কালো সালোয়ার সহ; মজবুত সাইড সেলাই।",benefit:"কালো সালোয়ার সহ টিল-সবুজ প্রিন্টেড কুর্তি।",comp:"১০০% প্রিমিয়াম কটন",feel:"ঝরঝরে, ঠান্ডা স্পর্শ; শ্বাস নেওয়া যায়",lining:"আস্তর নেই",care:"ঠান্ডা পানিতে মৃদু মেশিন ধোয়া; ছায়ায় শুকান",note:"প্রিমিয়াম কটন · 120 GSM"}},
  {id:3, price:1650, fabric:"Premium cotton · all-over paisley print", length:"42\u2033 long", fit:"Relaxed fit", chart:[["S","36\u2033","40\u2033"],["M","38\u2033","42\u2033"],["L","40\u2033","43\u2033"],["XL","42\u2033","44\u2033"]], quality:"Small all-over paisley, pre-washed so it will not shrink; neat, even stitching throughout.", studio:"assets/premium/dress3-navy-studio.jpg", fabricImg:"assets/premium/dress3-navy-fabric.jpg", comp:"100% premium cotton, pre-washed", gsm:"120 GSM", feel:"Soft, smooth hand-feel; will not shrink", lining:"Unlined", care:"Gentle machine wash cold; dry in shade", note:"Premium cotton · 120 GSM", line:"Midnight navy — quiet, sharp, everywhere.",bn:{line:"মধ্যরাতের নেভি — শান্ত, ধারালো, সব জায়গায়।",fabric:"প্রিমিয়াম কটন · সারা গায়ে পেইজলি প্রিন্ট",length:"42″ লম্বা",fit:"আরামদায়ক ফিট",quality:"ছোট ছোট সারা-গায়ে পেইজলি, আগে থেকে ধোয়া তাই ছোট হবে না; পরিষ্কার, সমান সেলাই।",benefit:"গাঢ় নেভি পেইজলি-প্রিন্ট কুর্তি, পরতে আরামদায়ক।",comp:"১০০% প্রিমিয়াম কটন, আগে থেকে ধোয়া",feel:"নরম, মসৃণ স্পর্শ; ছোট হবে না",lining:"আস্তর নেই",care:"ঠান্ডা পানিতে মৃদু মেশিন ধোয়া; ছায়ায় শুকান",note:"প্রিমিয়াম কটন · 120 GSM"}},
  {id:40, price:1950, fabric:"Premium georgette · cherry print", length:"45\u2033 long", fit:"Long, straight fit", chart:[["S","36\u2033","43\u2033"],["M","38\u2033","45\u2033"],["L","40\u2033","46\u2033"],["XL","42\u2033","47\u2033"]], quality:"Cherry print with a lace-trimmed placket; lightweight georgette that drapes without clinging.", studio:"assets/premium/dress4-cherry-studio.jpg", fabricImg:"assets/premium/dress4-cherry-fabric.jpg", comp:"100% premium georgette", gsm:"90 GSM", feel:"Light, flowing drape; soft against skin", lining:"Bodice lined with soft cotton voile", care:"Hand wash or gentle machine wash cold; dry in shade", note:"Premium georgette · 90 GSM", line:"A long kurti that moves before you do.",bn:{line:"লম্বা কুর্তি, যা তোমার আগেই চলে।",fabric:"প্রিমিয়াম জর্জেট · চেরি প্রিন্ট",length:"45″ লম্বা",fit:"লম্বা, সোজা ফিট",quality:"লেস-কিনারা দেওয়া প্ল্যাকেট সহ চেরি প্রিন্ট; হালকা জর্জেট, গায়ে লেগে থাকে না।",benefit:"গোলাপি ও নেভি চেরি-প্রিন্ট লম্বা কুর্তি।",comp:"১০০% প্রিমিয়াম জর্জেট",feel:"হালকা, ঝরে পড়া ভাব; ত্বকে নরম",lining:"বুকের অংশে নরম কটন ভয়েলের আস্তর",care:"হাতে ধোয়া বা ঠান্ডা পানিতে মৃদু মেশিন ধোয়া; ছায়ায় শুকান",note:"প্রিমিয়াম জর্জেট · 90 GSM"}},
- {id:28, price:1450, fabric:"Premium cotton · all-over floral print", length:"42\u2033 long", fit:"Relaxed fit", chart:[["S","36\u2033","40\u2033"],["M","38\u2033","42\u2033"],["L","40\u2033","43\u2033"],["XL","42\u2033","44\u2033"]], quality:"Soft, breathable cotton; subtle print that does not fade; cream salwar included.", studio:"assets/premium/dress5-cream-studio.jpg", fabricImg:"assets/premium/dress5-cream-fabric.jpg", comp:"100% premium cotton", gsm:"110 GSM", feel:"Soft, breathable; gentle on skin", lining:"Unlined", care:"Gentle machine wash cold; dry in shade", note:"Premium cotton · 110 GSM", line:"Cream that feels like a slow morning — soft and unhurried.",bn:{line:"ক্রিম, যেন ধীর সকালের অনুভূতি — নরম, নির্ভার।",fabric:"প্রিমিয়াম কটন · সারা গায়ে ফুলেল প্রিন্ট",length:"42″ লম্বা",fit:"আরামদায়ক ফিট",quality:"নরম, শ্বাস নেওয়া যায় এমন কটন; হালকা প্রিন্ট, রং ফিকে হয় না; ক্রিম সালোয়ার সহ।",benefit:"ক্রিম সালোয়ার সহ বেইজ প্রিন্টেড কুর্তি সেট।",comp:"১০০% প্রিমিয়াম কটন",feel:"নরম, শ্বাস নেওয়া যায়; ত্বকে কোমল",lining:"আস্তর নেই",care:"ঠান্ডা পানিতে মৃদু মেশিন ধোয়া; ছায়ায় শুকান",note:"প্রিমিয়াম কটন · 110 GSM"}}
+ {id:28, price:1450, fabric:"Premium cotton · all-over floral print", length:"42\u2033 long", fit:"Relaxed fit", chart:[["S","36\u2033","40\u2033"],["M","38\u2033","42\u2033"],["L","40\u2033","43\u2033"],["XL","42\u2033","44\u2033"]], quality:"Soft, breathable cotton; subtle print that does not fade; cream salwar included.", studio:"assets/premium/dress5-cream-studio.jpg", fabricImg:"assets/premium/dress5-cream-fabric.jpg", comp:"100% premium cotton", gsm:"110 GSM", feel:"Soft, breathable; gentle on skin", lining:"Unlined", care:"Gentle machine wash cold; dry in shade", note:"Premium cotton · 110 GSM", line:"Cream that feels like a slow morning — soft and unhurried.",bn:{line:"ক্রিম, যেন ধীর সকালের অনুভূতি — নরম, নির্ভার।",fabric:"প্রিমিয়াম কটন · সারা গায়ে ফুলেল প্রিন্ট",length:"42″ লম্বা",fit:"আরামদায়ক ফিট",quality:"নরম, শ্বাস নেওয়া যায় এমন কটন; হালকা প্রিন্ট, রং ফিকে হয় না; ক্রিম সালোয়ার সহ।",benefit:"ক্রিম সালোয়ার সহ বেইজ প্রিন্টেড কুর্তি সেট।",comp:"১০০% প্রিমিয়াম কটন",feel:"নরম, শ্বাস নেওয়া যায়; ত্বকে কোমল",lining:"আস্তর নেই",care:"ঠান্ডা পানিতে মৃদু মেশিন ধোয়া; ছায়ায় শুকান",note:"প্রিমিয়াম কটন · 110 GSM"}},
+ {id:62, price:2449, real:true, sizes:["38","40","42","44"], fabric:"Premium slub cotton · co-ord set", length:"Short kamiz with long pant", fit:"Regular fit", chart:[["38","38\u2033","—"],["40","40\u2033","—"],["42","42\u2033","—"],["44","44\u2033","—"]], quality:"Premium slub cotton; three-quarter sleeves; ready / stitched; sizes 38–44 with +2 inches margin.", studio:"assets/real/coord-trio-4k.jpg", comp:"Premium slub cotton", care:"Gentle machine wash cold; dry in shade", line:"One set, three colours — kamiz and pant, ready to wear.",bn:{line:"এক সেট, তিন রং — কামিজ আর প্যান্ট, পরার জন্য তৈরি।",fabric:"প্রিমিয়াম স্লাব কটন · কো-অর্ড সেট",length:"শর্ট কামিজ ও লং প্যান্ট",fit:"রেগুলার ফিট",quality:"প্রিমিয়াম স্লাব কটন; থ্রি-কোয়ার্টার হাতা; তৈরি / সেলাই করা; সাইজ ৩৮–৪৪, +২ ইঞ্চি মার্জিন।",benefit:"প্রিমিয়াম স্লাব কটন কো-অর্ড সেট — থ্রি-কোয়ার্টার হাতা সহ শর্ট কামিজ ও লং প্যান্ট।",comp:"প্রিমিয়াম স্লাব কটন",care:"ঠান্ডা পানিতে মৃদু মেশিন ধোয়া; ছায়ায় শুকান"}}
 ];
 const SIZES=["S","M","L","XL"];
 const SIZE_CHART=[["S","36\u2033","42\u2033"],["M","38\u2033","43\u2033"],["L","40\u2033","44\u2033"],["XL","42\u2033","45\u2033"]];
@@ -883,10 +885,10 @@ const I18N={
 en:{
 heroLabel:"Women's clothing, Uttara Dhaka",
 heroH1:"New-season kurtis, dresses & more, in store now",
-heroLede:"Thirty pieces, photographed in our shop at RAK Tower — printed kurtis, long dresses, sandals, bags and jewellery. What you see is what you will find on the rail. Prices on enquiry, Cash on Delivery across Bangladesh.",
-heroShopAll:"Shop all 30 pieces",
+heroLede:"Thirty-one pieces, photographed in our shop at RAK Tower — printed kurtis, long dresses, sandals, bags and jewellery. What you see is what you will find on the rail. Prices on enquiry, Cash on Delivery across Bangladesh.",
+heroShopAll:"Shop all 31 pieces",
 visitShop:"Visit the shop",
-heroMeta1b:"30",
+heroMeta1b:"31",
 heroMeta1:"pieces in store",
 heroMeta2b:"Real",
 heroMeta2:"photos, no stock",
@@ -979,7 +981,7 @@ footEnquiry:"Prices on enquiry",
 footCod:"Cash on Delivery",
 footVisit:"Visit",
 footVisitAddr:"Shop-108 &amp; 109 (Ground Floor), RAK Tower,<br>Jashim Uddin Road, Sector-3, Uttara, Dhaka<br><a href=\"tel:01780235990\">01780-235990</a>",
-footFine:"© 2026 Jeju Sky Shop. Shop-108 &amp; 109, RAK Tower, Jashim Uddin Road, Sector-3, Uttara, Dhaka. Demo concept by Obsidian. All 30 products use the shop's real photos. Demo ৳ prices are shown on 19 of the 30 pieces — the five featured dresses in full detail, and the same-garment photos that share their price; the other 11 pieces are on enquiry — no ratings or reviews are claimed. The featured dresses' studio and fabric photos are premium demo photos; real prices, sizes and photos to be confirmed with the shop. Cash on Delivery across Bangladesh.",
+footFine:"© 2026 Jeju Sky Shop. Shop-108 &amp; 109, RAK Tower, Jashim Uddin Road, Sector-3, Uttara, Dhaka. Demo concept by Obsidian. All 31 products use the shop's real photos. Demo ৳ prices are shown on 19 of the 31 pieces — the five featured dresses in full detail, and the same-garment photos that share their price; the Slub Cotton Co-Ord Set shows its real ৳2,449 price; the other 11 pieces are on enquiry — no ratings or reviews are claimed. The featured dresses' studio and fabric photos are premium demo photos; real prices, sizes and photos to be confirmed with the shop. Cash on Delivery across Bangladesh.",
 stickySub:"Price on enquiry · Cash on Delivery",
 stickyView:"View bag",
 bagH3:"Your bag",
@@ -991,7 +993,7 @@ menuFb:"Facebook",
 menuSearch:"Search",
 shopAllTitle:"Shop all",
 announce:"Prices on enquiry. <span class=\"ann-sep\" aria-hidden=\"true\">·</span> <span>ক্যাশ অন ডেলিভারি সারা দেশে</span>",
-shopSubAll:"All 30 pieces with the shop's real photos — 19 show a demo ৳ price, the other 11 are on enquiry; the shop confirms today's price and availability.",
+shopSubAll:"All 31 pieces with the shop's real photos — 19 show a demo ৳ price, the Slub Cotton Co-Ord Set shows its real ৳2,449 price, the other 11 are on enquiry; the shop confirms today's price and availability.",
 shopSubCat:"Shop {cat} — real photos from the shop; priced pieces show a demo ৳ price, the rest are on enquiry.",
 allProducts:"All products",
 all:"All",
@@ -1064,10 +1066,10 @@ wishEmpty:"Your wishlist is empty.<br>Tap the heart on any piece to save it here
 bn:{
 heroLabel:"উত্তরার মহিলাদের পোশাক, ঢাকা",
 heroH1:"নতুন সিজনের কুর্তি, ড্রেস ও আরও অনেক কিছু — এখন দোকানে",
-heroLede:"রাক টাওয়ারে আমাদের দোকানে তোলা ত্রিশটি পোশাকের ছবি — প্রিন্টেড কুর্তি, লম্বা ড্রেস, স্যান্ডেল, ব্যাগ ও জুয়েলারি। যা দেখছেন, র‍্যাকে তাই পাবেন। দাম জানতে জিজ্ঞেস করুন, সারা দেশে ক্যাশ অন ডেলিভারি।",
-heroShopAll:"৩০টি পিস সব দেখুন",
+heroLede:"রাক টাওয়ারে আমাদের দোকানে তোলা একত্রিশটি পোশাকের ছবি — প্রিন্টেড কুর্তি, লম্বা ড্রেস, স্যান্ডেল, ব্যাগ ও জুয়েলারি। যা দেখছেন, র‍্যাকে তাই পাবেন। দাম জানতে জিজ্ঞেস করুন, সারা দেশে ক্যাশ অন ডেলিভারি।",
+heroShopAll:"৩১টি পিস সব দেখুন",
 visitShop:"দোকানে আসুন",
-heroMeta1b:"৩০",
+heroMeta1b:"৩১",
 heroMeta1:"দোকানে পিস",
 heroMeta2b:"আসল",
 heroMeta2:"ছবি, স্টক ফটো নয়",
@@ -1160,7 +1162,7 @@ footEnquiry:"দাম জানতে জিজ্ঞেস করুন",
 footCod:"ক্যাশ অন ডেলিভারি",
 footVisit:"ঠিকানা",
 footVisitAddr:"দোকান-১০৮ ও ১০৯ (নিচতলা), রাক টাওয়ার,<br>জসিম উদ্দিন রোড, সেক্টর-৩, উত্তরা, ঢাকা<br><a href=\"tel:01780235990\">01780-235990</a>",
-footFine:"© ২০২৬ জেজু স্কাই শপ। দোকান-১০৮ ও ১০৯, রাক টাওয়ার, জসিম উদ্দিন রোড, সেক্টর-৩, উত্তরা, ঢাকা। অবসিডিয়ানের ডেমো ধারণা। সব ৩০টি পণ্যে দোকানের আসল ছবি। ৩০টি পণ্যের মধ্যে ১৯টিতে ডেমো ৳ দাম দেওয়া আছে — পাঁচটি ফিচার্ড ড্রেসের সম্পূর্ণ বিবরণসহ, আর একই পোশাকের অন্যান্য ছবিতে সেই একই দাম; বাকি ১১টি পণ্যের দাম জানতে জিজ্ঞেস করুন — কোনো রেটিং বা রিভিউ দাবি করা হয় না। ফিচার্ড ড্রেসগুলোর স্টুডিও ও ফ্যাব্রিকের ছবি প্রিমিয়াম ডেমো ছবি; আসল দাম, সাইজ ও ছবি দোকানের সঙ্গে নিশ্চিত করতে হবে। সারা দেশে ক্যাশ অন ডেলিভারি।",
+footFine:"© ২০২৬ জেজু স্কাই শপ। দোকান-১০৮ ও ১০৯, রাক টাওয়ার, জসিম উদ্দিন রোড, সেক্টর-৩, উত্তরা, ঢাকা। অবসিডিয়ানের ডেমো ধারণা। সব ৩১টি পণ্যে দোকানের আসল ছবি। ৩১টি পণ্যের মধ্যে ১৯টিতে ডেমো ৳ দাম দেওয়া আছে — পাঁচটি ফিচার্ড ড্রেসের সম্পূর্ণ বিবরণসহ, আর একই পোশাকের অন্যান্য ছবিতে সেই একই দাম; স্লাব কটন কো-অর্ড সেটের আসল দাম ৳২,৪৪৯; বাকি ১১টি পণ্যের দাম জানতে জিজ্ঞেস করুন — কোনো রেটিং বা রিভিউ দাবি করা হয় না। ফিচার্ড ড্রেসগুলোর স্টুডিও ও ফ্যাব্রিকের ছবি প্রিমিয়াম ডেমো ছবি; আসল দাম, সাইজ ও ছবি দোকানের সঙ্গে নিশ্চিত করতে হবে। সারা দেশে ক্যাশ অন ডেলিভারি।",
 stickySub:"দাম জানতে জিজ্ঞেস করুন · ক্যাশ অন ডেলিভারি",
 stickyView:"ব্যাগ দেখুন",
 bagH3:"আপনার ব্যাগ",
@@ -1172,7 +1174,7 @@ menuFb:"ফেসবুকে",
 menuSearch:"খুঁজুন",
 shopAllTitle:"সব দেখুন",
 announce:"দাম জানতে জিজ্ঞেস করুন <span class=\"ann-sep\" aria-hidden=\"true\">·</span> <span>ক্যাশ অন ডেলিভারি সারা দেশে</span>",
-shopSubAll:"দোকানের আসল ছবি সহ সব ৩০টি পিস — ১৯টিতে ডেমো ৳ দাম দেওয়া আছে, বাকি ১১টি জানতে জিজ্ঞেস করুন; দোকান আজকের দাম ও প্রাপ্যতা নিশ্চিত করে।",
+shopSubAll:"দোকানের আসল ছবি সহ সব ৩১টি পিস — ১৯টিতে ডেমো ৳ দাম দেওয়া আছে, স্লাব কটন কো-অর্ড সেটের আসল দাম ৳২,৪৪৯, বাকি ১১টি জানতে জিজ্ঞেস করুন; দোকান আজকের দাম ও প্রাপ্যতা নিশ্চিত করে।",
 shopSubCat:"{cat} দেখুন — দোকানের আসল ছবি; দাম দেওয়া পিসগুলোতে ডেমো ৳ দাম আছে, বাকিগুলো জানতে জিজ্ঞেস করুন।",
 allProducts:"সব পণ্য",
 all:"সব",
@@ -1247,6 +1249,7 @@ const t=k=>(I18N[LANG]&&I18N[LANG][k]!==undefined)?I18N[LANG][k]:(I18N.en[k]!==u
 const CAT_BN={Dresses:"ড্রেস",Shoes:"জুতা",Bags:"ব্যাগ",Accessories:"অ্যাকসেসরিজ"};
 const displayCat=c=>LANG==="bn"?(CAT_BN[c]||c):c;
 const NAME_BN=[
+["Slub Cotton Co-Ord Set","স্লাব কটন কো-অর্ড সেট"],
 ["With Black Salwar","কালো সালোয়ার সহ"],
 ["With Patterned Jacket","প্রিন্টেড জ্যাকেট সহ"],
 ["With Palazzo","পালাজ্জো সহ"],
@@ -1330,7 +1333,8 @@ const BENEFIT_BN={
 55:"উজ্জ্বল ডোরাকাটা বো স্যান্ডেল, ফ্ল্যাট আর আরামদায়ক।",
 56:"ক্রিম আর বেইজ পেইজলি কুর্তি, ক্লোজ-আপ ডিটেইল।",
 57:"মিলে যাওয়া পাউচ সহ লাল হ্যান্ডব্যাগ সেট।",
-61:"প্রিন্টেড জ্যাকেট ওভারলে সহ বেগুনি কুর্তি।"
+61:"প্রিন্টেড জ্যাকেট ওভারলে সহ বেগুনি কুর্তি।",
+62:"প্রিমিয়াম স্লাব কটন কো-অর্ড সেট — থ্রি-কোয়ার্টার হাতা সহ শর্ট কামিজ ও লং প্যান্ট।"
 };
 const benefitOf=p=>LANG==="bn"?(BENEFIT_BN[p.id]||bnName(p.benefit)):p.benefit;
 function bnName(name){ let s=name; for(let i=0;i<NAME_BN.length;i++){ const a=NAME_BN[i][0],b=NAME_BN[i][1]; if(s.indexOf(a)>=0) s=s.split(a).join(b); } return s; }
@@ -1377,7 +1381,7 @@ try{ wishlist=JSON.parse(localStorage.getItem("jeju_wish_preview")||"[]")||[]; }
 /* Drop ids that are not in this demo's catalogue (a cart saved by the live demo on the same origin used to leak in here and crash the bag drawer). */
 cart=Object.fromEntries(Object.entries(cart).filter(([id,q])=>byId(id)&&q>0));
 wishlist=wishlist.filter(id=>byId(id));
-let featSize={}; FEATURED.forEach(f=>featSize[f.id]="M");
+let featSize={}; FEATURED.forEach(f=>featSize[f.id]=(f.sizes&&f.sizes[0])||"M");
 /* Gallery photo selected when an item was added to the bag (id -> image path), so the drawer thumbnail matches. */
 let cartImg={};
 try{ cartImg=JSON.parse(localStorage.getItem("jeju_cart_preview_imgs")||"{}")||{}; }catch(e){ cartImg={}; }
@@ -1594,6 +1598,7 @@ const COLOURS=[
  ["Navy","#24365E",["Navy"]],
  ["Lavender","#B7A6D9",["Lavender"]],
  ["Teal","#0E7C7B",["Teal"]],
+ ["Parrot Green","#9ACD32",["Parrot Green"]],
  ["Green","#2E7D5B",["Green"]],
  ["Purple","#7B5EA7",["Purple"]],
  ["Pink","#E8A0B4",["Pink"]],
@@ -1616,13 +1621,15 @@ function colourOptionsFor(gal){
   const seen=new Map();
   gal.forEach(g=>{
     const prod=PRODUCTS.find(x=>x.local===g.local);
-    const c=prod?colourOf(prod):null;
-    if(c && !seen.has(c)) seen.set(c,{colour:c,hex:colourHex(c),id:prod.id});
+    const c=g.colour||(prod?colourOf(prod):null);
+    const id=g.id||(prod?prod.id:null);
+    if(c && !seen.has(c)) seen.set(c,{colour:c,hex:g.hex||colourHex(c),id});
   });
   return [...seen.values()];
 }
-function sizePillsHTML(pre){
-  return SIZES.map(s=>`<button type="button" class="size-pill${pre===s?" on":""}" data-size-pill="${s}">${s}</button>`).join("");
+function sizePillsHTML(pre,sizes){
+  const list=(sizes&&sizes.length)?sizes:SIZES;
+  return list.map(s=>`<button type="button" class="size-pill${pre===s?" on":""}" data-size-pill="${s}">${s}</button>`).join("");
 }
 function swatchesHTML(opts, current){
   return opts.map(o=>`<button type="button" class="swatch${o.colour===current?" on":""}" style="background:${o.hex}" data-colour="${o.colour}" data-colour-id="${o.id}" aria-label="Colour ${o.colour}" title="${o.colour}"></button>`).join("");
@@ -1747,7 +1754,7 @@ function cardHTML(p){
     <button class="heart-btn${wished?" on":""}" data-wish="${p.id}" aria-label="${t('saveWishAria')}">${wished?"♥":"♡"}</button>
     <button class="qv-bar" data-qv="${p.id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.6"/></svg>${t('quickView')}</button></div>
     <div class="bd"><h3>${esc(displayName(p))}</h3>
-    <p class="price">${f?priceFmt(f.price)+' <span class="demo-tag">'+t('demoPrice')+'</span>':t('priceEnquiry')}</p></div></article>`;
+    <p class="price">${f?priceFmt(f.price)+(f.real?'':' <span class="demo-tag">'+t('demoPrice')+'</span>'):t('priceEnquiry')}</p></div></article>`;
 }
 
 /* ================= Shop — filters, sort, grid, infinite scroll ================= */
@@ -1860,6 +1867,7 @@ function galleryFor(p){
   const f=featOf(p.id);
   const key=p.name.split("·")[0].trim();
   const sibs=PRODUCTS.filter(x=>x.id!==p.id && x.name.split("·")[0].trim()===key);
+  if(p.variants) return [{local:p.local,name:p.name+" — all three colours"},...p.variants.map(v=>({local:v.local,name:p.name+" — "+v.colour,colour:v.colour,hex:v.hex,id:p.id}))];
   if(f) return [{local:f.studio,name:p.name+" — premium studio photo (demo)"},{local:f.fabricImg,name:p.name+" — fabric close-up (demo)"},p,...sibs.slice(0,1)];
   return [p,...sibs.slice(0,3)];
 }
@@ -1889,11 +1897,11 @@ function openProduct(id){
     <div class="pd-info">
       <h1>${esc(displayName(p))}</h1>
       ${f?`<p class="pd-line">“${esc(F(f,'line'))}”</p>`:""}
-      <p class="pd-price">${f?priceFmt(f.price)+' <span class="demo-tag">'+t('demoPrice')+'</span>':t('priceEnquiry')+' <span class="enq-note">'+t('askPrice')+'</span>'}</p>
+      <p class="pd-price">${f?priceFmt(f.price)+(f.real?'':' <span class="demo-tag">'+t('demoPrice')+'</span>'):t('priceEnquiry')+' <span class="enq-note">'+t('askPrice')+'</span>'}</p>
       <div class="qty-row"><label>${t('qtyLbl')}</label>
         <span class="qty"><button id="pdDec" aria-label="Decrease quantity">−</button><span id="pdQty">1</span><button id="pdInc" aria-label="Increase quantity">+</button></span>
       </div>
-      ${hasSize?`<div class="opt-row"><label>${t('size')}</label><div class="size-pills" data-size-pills>${sizePillsHTML("")}</div><label>${t('colour')}</label><div class="colour-swatches">${swatchesHTML(colourOptionsFor(gal),colourOf(p))}</div>${fabName?`<label>${t('specFabric')}</label><div class="fabric-sample" data-fabric-sample><span class="fabric-swatch" style="background-color:${colourHex(colourOf(p))}"></span><span class="fabric-name">${esc(fabName)}</span></div>`:""}</div>`:""}
+      ${hasSize?`<div class="opt-row"><label>${t('size')}</label><div class="size-pills" data-size-pills>${sizePillsHTML("",f&&f.sizes?f.sizes:null)}</div><label>${t('colour')}</label><div class="colour-swatches">${swatchesHTML(colourOptionsFor(gal),colourOf(p))}</div>${fabName?`<label>${t('specFabric')}</label><div class="fabric-sample" data-fabric-sample><span class="fabric-swatch" style="background-color:${colourHex(colourOf(p))}"></span><span class="fabric-name">${esc(fabName)}</span></div>`:""}</div>`:""}
       <p class="pd-code">${t('productCode')}: <b>JS-${String(p.id).padStart(3,"0")}</b></p>
       <button class="find-store" id="pdFindStore"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.1-7-11a7 7 0 0 1 14 0c0 5.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>${t('findInStore')}</button>
       <div class="pd-actions">
@@ -1947,9 +1955,9 @@ function openQuickView(id){
     <div class="qv-media"><img src="${gal[0].local}" alt="${esc(displayName(p))}"><button class="zoom-btn" data-qv-zoom="${p.id}" aria-label="${t('zoomHint')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>${t('zoomHint')}</button></div>
     <div class="qv-info">
       <h3>${esc(displayName(p))}</h3>
-      <p class="qv-price">${f?priceFmt(f.price)+' <span class="demo-tag">'+t('demoPrice')+'</span>':t('priceEnquiry')+' <span class="enq-note">'+t('askPrice')+'</span>'}</p>
+      <p class="qv-price">${f?priceFmt(f.price)+(f.real?'':' <span class="demo-tag">'+t('demoPrice')+'</span>'):t('priceEnquiry')+' <span class="enq-note">'+t('askPrice')+'</span>'}</p>
       <p class="qv-note">${esc(benefitOf(p))}</p>
-      ${hasSize?`<div class="opt-row"><label>${t('size')}</label><div class="size-pills" data-size-pills>${sizePillsHTML(preSize)}</div><label>${t('colour')}</label><div class="colour-swatches">${swatchesHTML(colourOptionsFor(gal),colourOf(p))}</div>${fabName?`<label>${t('specFabric')}</label><div class="fabric-sample" data-fabric-sample><span class="fabric-swatch" style="background-color:${colourHex(colourOf(p))}"></span><span class="fabric-name">${esc(fabName)}</span></div>`:""}</div>`:""}
+      ${hasSize?`<div class="opt-row"><label>${t('size')}</label><div class="size-pills" data-size-pills>${sizePillsHTML(preSize,f&&f.sizes?f.sizes:null)}</div><label>${t('colour')}</label><div class="colour-swatches">${swatchesHTML(colourOptionsFor(gal),colourOf(p))}</div>${fabName?`<label>${t('specFabric')}</label><div class="fabric-sample" data-fabric-sample><span class="fabric-swatch" style="background-color:${colourHex(colourOf(p))}"></span><span class="fabric-name">${esc(fabName)}</span></div>`:""}</div>`:""}
       <p class="pd-code">${t('productCode')}: <b>JS-${String(p.id).padStart(3,"0")}</b></p>
       <div class="qv-actions"><button class="btn" id="qvAdd" data-qv-add="${p.id}">${t('addToBag')}</button>
       <button class="sq-btn${wished?" on":""}" id="qvWish" data-qv-wish="${p.id}" aria-label="${t('saveWishAria')}">${wished?"♥":"♡"}</button></div>
@@ -2124,7 +2132,7 @@ window.addEventListener("scroll",()=>{
 },{passive:true});
 
 /* ================= Hero slideshow — 5 featured dresses, full-bleed ================= */
-const HERO_SLIDES=FEATURED.map(f=>({f,p:byId(f.id)})).filter(s=>s.p);
+const HERO_SLIDES=FEATURED.filter(f=>!f.real).map(f=>({f,p:byId(f.id)})).filter(s=>s.p);
 let heroIdx=0,heroTimer=null,heroPaused=false,heroTouchX=0,heroTouchY=0,heroAuto=true;
 function heroBuild(){
   const box=$("#heroSlides"); if(!box||!HERO_SLIDES.length) return;
@@ -2144,7 +2152,7 @@ function heroBuild(){
 function heroCaption(){
   const s=HERO_SLIDES[heroIdx]; if(!s) return;
   $("#heroH1").textContent=displayName(s.p);
-  $("#heroSub").textContent=priceFmt(s.f.price)+" · "+t('demoPrice');
+  $("#heroSub").textContent=priceFmt(s.f.price)+(s.f.real?"":" · "+t('demoPrice'));
 }
 /* Autoplay stops the moment the user takes control (dot / arrow / swipe):
    the 5s timer once advanced the slide between reading the caption and
@@ -2225,10 +2233,11 @@ document.addEventListener("click",e=>{
   if(sw){ const cid=+sw.dataset.colourId;
     const row=sw.closest(".colour-swatches"); if(row){ row.querySelectorAll(".swatch").forEach(b=>b.classList.toggle("on",b===sw)); }
     if(sw.closest("#qvBody")){ const qa=$("#qvAdd"); const qid=qa?+qa.dataset.qvAdd:0;
-      if(qid && cid && cid!==qid){ closeQuickView(); openProduct(cid); } return; }
+      if(qid && cid && cid!==qid){ closeQuickView(); openProduct(cid); return; }
+      if(qid){ const qp=byId(qid); const g2=galleryFor(qp); const idx=g2.findIndex(g=>g.colour&&g.colour===sw.dataset.colour); if(idx>=0){ const im=$("#qvBody .qv-media img"); if(im) im.src=g2[idx].local; } } return; }
     const cur=currentProduct;
     if(cur && cid && cid!==cur.id){ openProduct(cid); return; }
-    if(cur){ const g2=galleryFor(cur); const idx=g2.findIndex(g=>g.id===cid);
+    if(cur){ const g2=galleryFor(cur); let idx=g2.findIndex(g=>g.colour&&g.colour===sw.dataset.colour); if(idx<0) idx=g2.findIndex(g=>g.id===cid);
       if(idx>=0){ const img=$("#pdMainImg"); if(img) img.src=g2[idx].local; $$("#pdWrap [data-thumb]").forEach((b,i)=>b.classList.toggle("on",i===idx)); } }
     return; }
   if(e.target.closest("#pdExpand")){ const thumbs=$$("#pdWrap [data-thumb]"); let idx=0; thumbs.forEach((b,i)=>{ if(b.classList.contains("on")) idx=i; }); openLightbox(idx); return; }
